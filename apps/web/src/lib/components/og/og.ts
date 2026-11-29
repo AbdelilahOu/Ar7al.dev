@@ -1,18 +1,18 @@
 import background from "$lib/assets/og/dither-light.png?inline";
 
-const assets = import.meta.glob<string>("/static/logos/*", {
+const assets = import.meta.glob<string>("/src/lib/assets/og/logos/*", {
   query: "?inline",
   import: "default",
   eager: true,
 });
 
-export const asset = (path?: string) => (path ? assets[`/static${path}`] : undefined);
+export const asset = (path?: string) => (path ? assets[`/src/lib/assets/og${path}`] : undefined);
 
 export const ditherBackground = background;
 
 export const colors = {
   page: "#faf9f6",
-  card: "#1c1b19",
+  card: "#f3f2ee",
   line: "#dcd9d1",
   ink: "#1c1b19",
   inkSoft: "#55524c",
