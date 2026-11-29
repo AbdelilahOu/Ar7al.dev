@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { colors, iconFor, truncate } from "./og";
+  import { colors, serif, truncate } from "./og";
   import OgFrame from "./OgFrame.svelte";
   import OgLogo from "./OgLogo.svelte";
 
@@ -16,31 +16,26 @@
 </script>
 
 <OgFrame label="Experience" path="ar7al.dev/career">
-  <div style="display: flex; align-items: center; gap: 28px;">
-    <OgLogo {company} {logo} size={76} />
+  <div style="display: flex; align-items: center; gap: 24px;">
+    <OgLogo {company} {logo} size={72} />
     <div style="display: flex; flex-direction: column;">
-      <span style="display: flex; font-size: 52px; line-height: 1.1; color: {colors.ink};"
+      <span style="display: flex; {serif} font-size: 64px; line-height: 1; color: {colors.ink};"
         >{company}</span
       >
-      <span style="display: flex; margin-top: 8px; font-size: 28px; color: {colors.inkSoft};"
+      <span style="display: flex; margin-top: 8px; font-size: 24px; color: {colors.inkSoft};"
         >{title}</span
       >
     </div>
   </div>
   <div
-    style="display: flex; margin-top: 24px; font-size: 24px; line-height: 1.5; color: {colors.inkSoft};"
+    style="display: flex; margin-top: 24px; font-size: 22px; line-height: 1.5; color: {colors.inkSoft};"
   >
-    {truncate(description, 150)}
+    {truncate(description, 140)}
   </div>
-  <div style="display: flex; gap: 18px; margin-top: 28px;">
-    {#each technologies as tech}
-      {@const src = iconFor(tech)}
-      {#if src}
-        <img {src} width="34" height="34" alt="" />
-      {/if}
-    {/each}
+  <div style="display: flex; margin-top: 20px; font-size: 19px; color: {colors.inkSoft};">
+    {truncate(technologies.slice(0, 5).join(" · "), 60)}
   </div>
-  <div style="display: flex; margin-top: 24px; font-size: 20px; color: {colors.inkMute};">
-    {meta}
+  <div style="display: flex; margin-top: 10px; font-size: 18px; color: {colors.inkMute};">
+    {truncate(meta, 60)}
   </div>
 </OgFrame>

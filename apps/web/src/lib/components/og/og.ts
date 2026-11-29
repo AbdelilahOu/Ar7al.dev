@@ -1,6 +1,6 @@
-import { skillIcon } from "$lib/data/skills";
+import background from "$lib/assets/og/dither-light.png?inline";
 
-const assets = import.meta.glob<string>(["/static/icons/skills/*", "/static/logos/*"], {
+const assets = import.meta.glob<string>("/static/logos/*", {
   query: "?inline",
   import: "default",
   eager: true,
@@ -8,15 +8,18 @@ const assets = import.meta.glob<string>(["/static/icons/skills/*", "/static/logo
 
 export const asset = (path?: string) => (path ? assets[`/static${path}`] : undefined);
 
-export const iconFor = (skill: string) => asset(skillIcon(skill));
+export const ditherBackground = background;
 
 export const colors = {
-  page: "#0a0a0a",
-  line: "#2a2a28",
-  ink: "#f5f3ee",
-  inkSoft: "#a5a29a",
-  inkMute: "#8a877f",
+  page: "#faf9f6",
+  card: "#1c1b19",
+  line: "#dcd9d1",
+  ink: "#1c1b19",
+  inkSoft: "#55524c",
+  inkMute: "#67645d",
 };
+
+export const serif = "font-family: InstrumentSerif; font-style: italic;";
 
 export function truncate(text: string, max: number) {
   if (text.length <= max) return text;
@@ -27,7 +30,7 @@ export function truncate(text: string, max: number) {
 }
 
 export function titleSize(title: string) {
-  if (title.length > 60) return 48;
-  if (title.length > 36) return 56;
-  return 64;
+  if (title.length > 60) return 54;
+  if (title.length > 36) return 62;
+  return 72;
 }

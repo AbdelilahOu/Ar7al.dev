@@ -1,25 +1,19 @@
-import { read } from "$app/server";
-import fontSource from "$lib/assets/fonts/JetBrainsMono-Regular.ttf";
+import { ogFonts } from "$lib/components/og/fonts.server";
 import OgBlog from "$lib/components/og/OgBlog.svelte";
 import { getPostBySlug, getPosts } from "$lib/data/posts";
 import { ImageResponse } from "@ethercorps/sveltekit-og";
-import { CustomFont, resolveFonts } from "@ethercorps/sveltekit-og/fonts";
-
-const fontData = read(fontSource).arrayBuffer();
 
 export const GET = async ({ params }) => {
   try {
     const meta = getPostBySlug(params.slug);
     if (!meta) return new Response("Not found", { status: 404 });
 
-    const fonts = [new CustomFont("JetBrainsMono", fontData, { weight: 400 })];
-
     return new ImageResponse(
       OgBlog,
       {
         width: 1200,
         height: 630,
-        fonts: await resolveFonts(fonts),
+        fonts: await ogFonts(),
       },
       {
         title: meta.title || "",

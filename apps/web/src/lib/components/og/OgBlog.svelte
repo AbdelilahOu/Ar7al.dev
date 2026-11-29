@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { colors, titleSize, truncate } from "./og";
+  import { colors, serif, titleSize, truncate } from "./og";
   import OgFrame from "./OgFrame.svelte";
 
   interface Props {
@@ -14,18 +14,24 @@
 
 <OgFrame label="Blog post" path="ar7al.dev/blog">
   <div
-    style="display: flex; font-size: {titleSize(title)}px; line-height: 1.15; color: {colors.ink};"
+    style="display: flex; {serif} font-size: {titleSize(
+      title,
+    )}px; line-height: 1.05; color: {colors.ink};"
   >
     {title}
   </div>
   <div
-    style="display: flex; margin-top: 24px; font-size: 24px; line-height: 1.5; color: {colors.inkSoft};"
+    style="display: flex; margin-top: 22px; font-size: 22px; line-height: 1.5; color: {colors.inkSoft};"
   >
-    {truncate(description, 200)}
+    {truncate(description, 170)}
   </div>
-  <div style="display: flex; margin-top: 28px; font-size: 22px; color: {colors.inkMute};">
-    {new Date(date).toLocaleDateString("en-US", { dateStyle: "medium" })} · {tags
-      .slice(0, 3)
-      .join(" · ")}
+  <div style="display: flex; margin-top: 22px; font-size: 19px; color: {colors.inkMute};">
+    {truncate(
+      [
+        new Date(date).toLocaleDateString("en-US", { dateStyle: "medium" }),
+        ...tags.slice(0, 3),
+      ].join(" · "),
+      56,
+    )}
   </div>
 </OgFrame>

@@ -1,5 +1,4 @@
-import { read } from "$app/server";
-import fontSource from "$lib/assets/fonts/JetBrainsMono-Regular.ttf";
+import { ogFonts } from "$lib/components/og/fonts.server";
 import OgExperience from "$lib/components/og/OgExperience.svelte";
 import {
   calculateDuration,
@@ -8,9 +7,6 @@ import {
   getExperiences,
 } from "$lib/data/experiences";
 import { ImageResponse } from "@ethercorps/sveltekit-og";
-import { CustomFont, resolveFonts } from "@ethercorps/sveltekit-og/fonts";
-
-const fontData = read(fontSource).arrayBuffer();
 
 export const GET = async ({ params }) => {
   const experience = getExperienceBySlug(params.slug);
@@ -19,14 +15,12 @@ export const GET = async ({ params }) => {
     return new Response("Not found", { status: 404 });
   }
 
-  const fonts = [new CustomFont("JetBrainsMono", fontData, { weight: 400 })];
-
   return new ImageResponse(
     OgExperience,
     {
       width: 1200,
       height: 630,
-      fonts: await resolveFonts(fonts),
+      fonts: await ogFonts(),
     },
     {
       title: experience.title,

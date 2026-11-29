@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { colors, iconFor, titleSize, truncate } from "./og";
+  import { colors, serif, titleSize, truncate } from "./og";
   import OgFrame from "./OgFrame.svelte";
 
   interface Props {
@@ -20,24 +20,21 @@
 
 <OgFrame label="Project" path="ar7al.dev/projects">
   <div
-    style="display: flex; font-size: {titleSize(title)}px; line-height: 1.15; color: {colors.ink};"
+    style="display: flex; {serif} font-size: {titleSize(
+      title,
+    )}px; line-height: 1.05; color: {colors.ink};"
   >
     {title}
   </div>
   <div
-    style="display: flex; margin-top: 22px; font-size: 24px; line-height: 1.5; color: {colors.inkSoft};"
+    style="display: flex; margin-top: 22px; font-size: 22px; line-height: 1.5; color: {colors.inkSoft};"
   >
-    {truncate(description, 170)}
+    {truncate(description, 150)}
   </div>
-  <div style="display: flex; gap: 18px; margin-top: 30px;">
-    {#each tech as t}
-      {@const src = iconFor(t)}
-      {#if src}
-        <img {src} width="36" height="36" alt="" />
-      {/if}
-    {/each}
+  <div style="display: flex; margin-top: 22px; font-size: 19px; color: {colors.inkSoft};">
+    {truncate(tech.slice(0, 5).join(" · "), 60)}
   </div>
-  <div style="display: flex; margin-top: 26px; font-size: 20px; color: {colors.inkMute};">
+  <div style="display: flex; margin-top: 10px; font-size: 19px; color: {colors.inkMute};">
     {meta}
   </div>
 </OgFrame>
