@@ -84,6 +84,9 @@
   <meta property="og:site_name" content="Abdelilah Ouaadouch" />
   <meta property="og:locale" content="en_US" />
   <meta property="article:published_time" content={meta.date} />
+  {#if meta.updatedAt}
+    <meta property="article:modified_time" content={meta.updatedAt} />
+  {/if}
   <meta property="article:author" content="Abdelilah Ouaadouch" />
   {#each meta.tags as tag}
     <meta property="article:tag" content={tag} />
@@ -142,6 +145,7 @@
         description: description,
         url: url,
         datePublished: meta.date,
+        ...(meta.updatedAt ? { dateModified: meta.updatedAt } : {}),
         author: {
           "@id": personId,
         },

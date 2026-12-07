@@ -42,6 +42,7 @@ imageAlt: "Mahalli's invoices page, listing invoices with their client, status, 
 web: https://mahalli-web.pages.dev/
 github: https://github.com/AbdelilahOu/Mahalli
 createdAt: "2026-01-15"
+updatedAt: "2026-12-07"
 published: true
 relatedPosts:
   - hello-world

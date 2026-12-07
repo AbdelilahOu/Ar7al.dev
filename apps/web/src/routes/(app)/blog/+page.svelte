@@ -7,9 +7,9 @@
 
   let props: { data: { posts: Post[] } } = $props();
 
-  const title = "Blog - Abdelilah Ouaadouch";
+  const title = "Go, MCP & Backend Engineering Blog | Abdelilah Ouaadouch";
   const description =
-    "Technical articles about Go, Rust, TypeScript, and backend development. Tips, tutorials, and insights from a backend engineer.";
+    "Practical engineering articles on Go concurrency, MCP servers, database driver patterns, TypeScript, and backend architecture.";
   const url = `${SITE_ORIGIN}/blog`;
   const image = `${SITE_ORIGIN}/blog/social.png`;
   const personId = `${SITE_ORIGIN}#person`;
@@ -184,13 +184,13 @@
   <SkillList
     skills={[
       "Go/Golang",
-      "Rust",
+      "Go Concurrency",
+      "MCP Servers",
       "TypeScript",
-      "APIs",
-      "System Design",
+      "Rust",
+      "Backend Architecture",
       "Developer Tools",
-      "Database Optimization",
-      "Desktop Apps",
+      "Database Systems",
     ]}
   />
 </section>

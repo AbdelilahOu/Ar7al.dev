@@ -6,9 +6,9 @@
 
   let props: { data: { experiences: Experience[] } } = $props();
 
-  const title = "Career - Abdelilah Ouaadouch";
+  const title = "Career & Experience — Senior Go Backend Engineer | Abdelilah Ouaadouch";
   const description =
-    "Professional experience as a senior backend engineer, building backend systems with Go and TypeScript across healthcare, education, and enterprise applications.";
+    "Work history of Abdelilah Ouaadouch, a senior Go and TypeScript backend engineer building event-driven services, APIs, and cross-platform apps across healthcare, education, and SaaS.";
   const url = `${SITE_ORIGIN}/career`;
   const image = `${SITE_ORIGIN}/career/social.png`;
   const personId = `${SITE_ORIGIN}#person`;

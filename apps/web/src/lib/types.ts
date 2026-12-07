@@ -11,6 +11,7 @@ export interface Post {
   seoDescription?: string;
   seoKeywords?: string[];
   date: string;
+  updatedAt?: string;
   tags: string[];
   published: boolean;
   postNumber: string;
@@ -26,6 +27,7 @@ export interface PostMetadata {
   seoDescription?: string;
   seoKeywords?: string[];
   date: string;
+  updatedAt?: string;
   tags: string[];
   published: boolean;
   relatedPosts?: string[];

@@ -33,6 +33,7 @@ tech:
 web: https://case-ecommerce.vercel.app/
 github: https://github.com/AbdelilahOu/Case-ecommerce
 createdAt: "2026-01-10"
+updatedAt: "2026-12-07"
 published: true
 relatedPosts:
   - hello-world

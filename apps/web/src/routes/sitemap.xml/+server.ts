@@ -42,8 +42,10 @@ export async function GET() {
   const projects = getProjects();
   const experiences = getExperiences();
 
-  const latestPost = latestDate(posts.map((post) => normalizeLastmod(post.date)));
-  const latestProject = latestDate(projects.map((project) => normalizeLastmod(project.createdAt)));
+  const latestPost = latestDate(posts.map((post) => normalizeLastmod(post.updatedAt ?? post.date)));
+  const latestProject = latestDate(
+    projects.map((project) => normalizeLastmod(project.updatedAt ?? project.createdAt)),
+  );
   const latestExperience = latestDate(
     experiences.map((experience) => normalizeLastmod(experience.endDate ?? experience.startDate)),
   );
@@ -59,7 +61,7 @@ export async function GET() {
     urls.push(
       urlEntry(
         `${origin}/blog/${post.slug}`,
-        normalizeLastmod(post.date),
+        normalizeLastmod(post.updatedAt ?? post.date),
         post.cover ? `${origin}${post.cover.img.src}` : undefined,
       ),
     );
@@ -69,7 +71,7 @@ export async function GET() {
     urls.push(
       urlEntry(
         `${origin}/projects/${project.slug}`,
-        normalizeLastmod(project.createdAt),
+        normalizeLastmod(project.updatedAt ?? project.createdAt),
         project.cover ? `${origin}${project.cover.img.src}` : undefined,
       ),
     );
