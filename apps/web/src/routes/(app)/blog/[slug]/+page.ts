@@ -1,4 +1,4 @@
-import { getPostBySlug, getPostContext, getPosts, getPostsBySlugs } from "$lib/data/posts";
+import { getPostBySlug, getPosts, getPostsBySlugs } from "$lib/data/posts";
 import { getProjectsBySlugs } from "$lib/data/projects";
 import { error } from "@sveltejs/kit";
 
@@ -11,8 +11,12 @@ export async function entries() {
 
 export async function load({ params }) {
   try {
-    const { previous, next, postNumber } = getPostContext(params.slug);
-    const post = await import(`@posts/${postNumber}.${params.slug}.md`);
+    const postEntry = getPostBySlug(params.slug);
+    if (!postEntry) {
+      throw error(404, `Post not found: ${params.slug}`);
+    }
+
+    const post = await import(`@posts/${postEntry.postNumber}.${params.slug}.md`);
     const relatedPosts = getPostsBySlugs(post.metadata.relatedPosts).filter(
       (related) => related.slug !== params.slug,
     );
@@ -21,11 +25,9 @@ export async function load({ params }) {
     return {
       content: post.default,
       meta: post.metadata,
-      cover: getPostBySlug(params.slug)?.cover ?? null,
-      coverLight: getPostBySlug(params.slug)?.coverLight ?? null,
+      cover: postEntry.cover ?? null,
+      coverLight: postEntry.coverLight ?? null,
       slug: params.slug,
-      previous,
-      next,
       relatedPosts,
       relatedProjects,
     };

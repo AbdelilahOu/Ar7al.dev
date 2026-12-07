@@ -1,7 +1,6 @@
 <script lang="ts">
   import ActionLink from "$lib/components/ActionLink.svelte";
   import BackLink from "$lib/components/BackLink.svelte";
-  import PrevNext from "$lib/components/PrevNext.svelte";
   import RelatedLinks, { type RelatedItem } from "$lib/components/RelatedLinks.svelte";
   import SignOff from "$lib/components/SignOff.svelte";
   import TechUsageList from "$lib/components/TechUsageList.svelte";
@@ -19,8 +18,6 @@
       cover: Picture | null;
       coverLight: Picture | null;
       slug: string;
-      previous: Project | null;
-      next: Project | null;
       relatedPosts: Post[];
       relatedProjects: Project[];
     };
@@ -243,18 +240,7 @@
 
       <RelatedLinks heading="Related articles & projects" items={relatedItems} />
 
-      <footer class="space-y-10 border-t border-line pt-10">
-        <PrevNext
-          label="More projects"
-          previous={props.data.previous && {
-            href: `/projects/${props.data.previous.slug}`,
-            title: props.data.previous.title,
-          }}
-          next={props.data.next && {
-            href: `/projects/${props.data.next.slug}`,
-            title: props.data.next.title,
-          }}
-        />
+      <footer class="border-t border-line pt-10">
         <SignOff message="Thanks for checking this out." />
       </footer>
     </div>

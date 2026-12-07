@@ -64,24 +64,3 @@ export function getPostsBySlugs(slugs?: string[]): Post[] {
 export function getLatestPosts(count: number): Post[] {
   return getPosts().slice(0, count);
 }
-
-type PostContext = {
-  previous: Post | null;
-  next: Post | null;
-  postNumber: string | null;
-};
-
-export function getPostContext(slug: string): PostContext {
-  const posts = getPosts();
-  const index = posts.findIndex((post) => post.slug === slug);
-
-  if (index === -1) {
-    return { previous: null, next: null, postNumber: null };
-  }
-
-  return {
-    previous: posts[index + 1] ?? null,
-    next: posts[index - 1] ?? null,
-    postNumber: posts[index].postNumber,
-  };
-}
