@@ -1,4 +1,10 @@
-import { getAdjacentProjects, getProjectBySlug, getProjects } from "$lib/data/projects";
+import { getPostsBySlugs } from "$lib/data/posts";
+import {
+  getAdjacentProjects,
+  getProjectBySlug,
+  getProjects,
+  getProjectsBySlugs,
+} from "$lib/data/projects";
 import { error } from "@sveltejs/kit";
 
 export const prerender = true;
@@ -12,6 +18,10 @@ export async function load({ params }) {
     const project = await import(`@projects/${params.slug}.md`);
 
     const { previous, next } = getAdjacentProjects(params.slug);
+    const relatedPosts = getPostsBySlugs(project.metadata.relatedPosts);
+    const relatedProjects = getProjectsBySlugs(project.metadata.relatedProjects).filter(
+      (related) => related.slug !== params.slug,
+    );
 
     return {
       content: project.default,
@@ -21,6 +31,8 @@ export async function load({ params }) {
       slug: params.slug,
       previous,
       next,
+      relatedPosts,
+      relatedProjects,
     };
   } catch {
     throw error(404, `Project not found: ${params.slug}`);

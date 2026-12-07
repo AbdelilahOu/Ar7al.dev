@@ -13,7 +13,10 @@ export interface ProjectTech {
 
 export interface ProjectMetadata {
   title: string;
+  seoTitle?: string;
   description: string;
+  seoDescription?: string;
+  seoKeywords?: string[];
   tech: ProjectTech[];
   image?: string;
   imageAlt?: string;
@@ -21,6 +24,8 @@ export interface ProjectMetadata {
   web?: string;
   createdAt: string;
   published: boolean;
+  relatedPosts?: string[];
+  relatedProjects?: string[];
 }
 
 export interface Project extends ProjectMetadata {
@@ -72,6 +77,14 @@ export function getProjects(): Project[] {
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return getProjects().find((p) => p.slug === slug);
+}
+
+export function getProjectsBySlugs(slugs?: string[]): Project[] {
+  if (!slugs || slugs.length === 0) return [];
+  const projects = getProjects();
+  return slugs
+    .map((slug) => projects.find((project) => project.slug === slug))
+    .filter((project): project is Project => Boolean(project));
 }
 
 export function getLatestProjects(count: number): Project[] {

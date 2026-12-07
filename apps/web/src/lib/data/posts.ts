@@ -53,6 +53,14 @@ export function getPostBySlug(slug: string): Post | undefined {
   return getPosts().find((post) => post.slug === slug);
 }
 
+export function getPostsBySlugs(slugs?: string[]): Post[] {
+  if (!slugs || slugs.length === 0) return [];
+  const posts = getPosts();
+  return slugs
+    .map((slug) => posts.find((post) => post.slug === slug))
+    .filter((post): post is Post => Boolean(post));
+}
+
 export function getLatestPosts(count: number): Post[] {
   return getPosts().slice(0, count);
 }

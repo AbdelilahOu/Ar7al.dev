@@ -1,8 +1,10 @@
 <script lang="ts">
   import BackLink from "$lib/components/BackLink.svelte";
   import PrevNext from "$lib/components/PrevNext.svelte";
+  import RelatedLinks, { type RelatedItem } from "$lib/components/RelatedLinks.svelte";
   import SignOff from "$lib/components/SignOff.svelte";
   import ThemedImage from "$lib/components/ThemedImage.svelte";
+  import type { Project } from "$lib/data/projects";
   import { SITE_ORIGIN } from "$lib/site";
   import type { Post, PostMetadata } from "$lib/types";
   import type { Picture } from "@sveltejs/enhanced-img";
@@ -17,6 +19,8 @@
       slug: string;
       previous: Post | null;
       next: Post | null;
+      relatedPosts: Post[];
+      relatedProjects: Project[];
     };
   } = $props();
 
@@ -43,6 +47,20 @@
   let webpageId = $derived(`${url}#webpage`);
   let breadcrumbId = $derived(`${url}#breadcrumb`);
   let postingId = $derived(`${url}#blogposting`);
+  let relatedItems = $derived<RelatedItem[]>([
+    ...props.data.relatedProjects.map((project) => ({
+      href: `/projects/${project.slug}`,
+      title: project.title,
+      description: project.description,
+      kind: "Project" as const,
+    })),
+    ...props.data.relatedPosts.map((post) => ({
+      href: `/blog/${post.slug}`,
+      title: post.title,
+      description: post.description,
+      kind: "Article" as const,
+    })),
+  ]);
 
   function formatDate(dateStr: string): string {
     return new Date(dateStr).toLocaleDateString("en-US", {
@@ -225,6 +243,8 @@
       <article class="prose">
         <props.data.content />
       </article>
+
+      <RelatedLinks heading="Related reading & projects" items={relatedItems} />
 
       <footer class="space-y-10 border-t border-line pt-10">
         <PrevNext

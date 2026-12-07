@@ -2,11 +2,13 @@
   import ActionLink from "$lib/components/ActionLink.svelte";
   import BackLink from "$lib/components/BackLink.svelte";
   import PrevNext from "$lib/components/PrevNext.svelte";
+  import RelatedLinks, { type RelatedItem } from "$lib/components/RelatedLinks.svelte";
   import SignOff from "$lib/components/SignOff.svelte";
   import TechUsageList from "$lib/components/TechUsageList.svelte";
   import ThemedImage from "$lib/components/ThemedImage.svelte";
   import { type Project, type ProjectMetadata, techNames } from "$lib/data/projects";
   import { SITE_ORIGIN } from "$lib/site";
+  import type { Post } from "$lib/types";
   import type { Picture } from "@sveltejs/enhanced-img";
   import type { Component } from "svelte";
 
@@ -19,6 +21,8 @@
       slug: string;
       previous: Project | null;
       next: Project | null;
+      relatedPosts: Post[];
+      relatedProjects: Project[];
     };
   } = $props();
 
@@ -34,8 +38,11 @@
       caption: meta.imageAlt ?? `Screenshot of ${meta.title}`,
     },
   );
-  let title = $derived(`${meta.title} - Abdelilah Ouaadouch`);
-  let description = $derived(meta.description);
+  let title = $derived(meta.seoTitle ?? `${meta.title} - Abdelilah Ouaadouch`);
+  let description = $derived(meta.seoDescription ?? meta.description);
+  let keywords = $derived(
+    meta.seoKeywords && meta.seoKeywords.length > 0 ? meta.seoKeywords : techNames(meta.tech),
+  );
   let personId = $derived(`${SITE_ORIGIN}#person`);
   let websiteId = $derived(`${SITE_ORIGIN}#website`);
   let webpageId = $derived(`${url}#webpage`);
@@ -44,6 +51,20 @@
   let created = $derived(
     new Date(meta.createdAt).toLocaleDateString("en-US", { month: "long", year: "numeric" }),
   );
+  let relatedItems = $derived<RelatedItem[]>([
+    ...props.data.relatedPosts.map((post) => ({
+      href: `/blog/${post.slug}`,
+      title: post.title,
+      description: post.description,
+      kind: "Article" as const,
+    })),
+    ...props.data.relatedProjects.map((project) => ({
+      href: `/projects/${project.slug}`,
+      title: project.title,
+      description: project.description,
+      kind: "Project" as const,
+    })),
+  ]);
 </script>
 
 <svelte:head>
@@ -97,7 +118,7 @@
         "@type": "SoftwareApplication",
         "@id": projectId,
         name: meta.title,
-        description: meta.description,
+        description: description,
         ...(coverImage && { image: coverImage, screenshot: coverImage }),
         applicationCategory: "DeveloperApplication",
         operatingSystem: "Cross-platform",
@@ -110,6 +131,7 @@
         },
         dateCreated: meta.createdAt,
         softwareRequirements: techNames(meta.tech),
+        keywords: keywords,
         ...(meta.github ? { codeRepository: meta.github } : {}),
         ...(meta.web ? { sameAs: [meta.web] } : {}),
         offers: {
@@ -217,6 +239,8 @@
           <TechUsageList tech={meta.tech} />
         </section>
       {/if}
+
+      <RelatedLinks heading="Related articles & projects" items={relatedItems} />
 
       <footer class="space-y-10 border-t border-line pt-10">
         <PrevNext
