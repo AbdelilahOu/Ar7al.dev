@@ -130,6 +130,7 @@
           "@id": personId,
         },
         dateCreated: meta.createdAt,
+        ...(meta.updatedAt ? { dateModified: meta.updatedAt } : {}),
         softwareRequirements: techNames(meta.tech),
         keywords: keywords,
         ...(meta.github ? { codeRepository: meta.github } : {}),

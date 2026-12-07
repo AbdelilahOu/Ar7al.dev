@@ -43,6 +43,7 @@ imageAlt: "AttijariFlare's dashboard with sample data, showing money in, money o
 web: https://finance.ar7al.dev
 github: https://github.com/AbdelilahOu/AttijariFlare
 createdAt: "2026-11-25"
+updatedAt: "2026-12-07"
 published: true
 relatedPosts:
   - go-driver-interface-pattern

@@ -6,9 +6,9 @@
 
   let props: { data: { projects: Project[] } } = $props();
 
-  const title = "Projects - Abdelilah Ouaadouch";
+  const title = "Go, Rust & TypeScript Projects | Abdelilah Ouaadouch";
   const description =
-    "Portfolio of software projects including cross-platform apps, web applications, and developer tools. Built with Go, Rust, TypeScript, and modern frameworks.";
+    "Open-source and personal software projects including a Go database MCP server, Cloudflare Workers personal finance tracker, and local-first Tauri business software.";
   const url = `${SITE_ORIGIN}/projects`;
   const image = `${SITE_ORIGIN}/projects/social.png`;
   const personId = `${SITE_ORIGIN}#person`;

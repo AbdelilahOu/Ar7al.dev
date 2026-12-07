@@ -23,6 +23,7 @@ export interface ProjectMetadata {
   github?: string;
   web?: string;
   createdAt: string;
+  updatedAt?: string;
   published: boolean;
   relatedPosts?: string[];
   relatedProjects?: string[];

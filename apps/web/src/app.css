@@ -265,6 +265,14 @@ body {
   @apply rounded bg-raised px-1.5 py-0.5 text-[0.9em] text-ink;
 }
 
+.project-body pre {
+  @apply mt-4 mb-2 ml-9 overflow-x-auto rounded-md border border-line bg-card p-5 text-sm leading-relaxed sm:ml-12;
+}
+
+.project-body pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+
 ::view-transition-group(*) {
   animation-duration: 350ms;
   animation-timing-function: cubic-bezier(0.2, 0, 0, 1);

@@ -31,6 +31,7 @@ image: ./images/DBMcp.png
 imageAlt: "Claude Code using DBMcp to find the clients table in the Mahalli database and count its 150 clients"
 github: https://github.com/AbdelilahOu/DBMcp
 createdAt: "2026-01-20"
+updatedAt: "2026-12-07"
 published: true
 relatedPosts:
   - go-driver-interface-pattern
@@ -60,6 +61,63 @@ The tools list schemas, tables, and views, describe columns and indexes, and dig
 ### Core or full tool set
 
 All 27 tools load by default. Setting `advanced` to `false` in the config keeps only the 10 core ones, so the assistant has fewer tools to pick from.
+
+## Quickstart and configuration
+
+### Configure connections in `connections.json`
+
+Define your PostgreSQL, MySQL, and SQLite databases once in `connections.json`. Set `settings.advanced` to `false` if you only want the 10 core tools registered instead of all 27.
+
+```json
+{
+  "connections": {
+    "APP_PG": {
+      "name": "App-PostgreSQL",
+      "type": "postgres",
+      "url": "postgresql://user:password@localhost:5432/appdb?sslmode=disable",
+      "description": "Primary application PostgreSQL database"
+    },
+    "LEGACY_MYSQL": {
+      "name": "Legacy-MySQL",
+      "type": "mysql",
+      "url": "user:password@tcp(localhost:3306)/legacy?parseTime=true&timeout=30s",
+      "description": "Legacy MySQL reporting database"
+    },
+    "LOCAL_SQLITE": {
+      "name": "Local-SQLite",
+      "type": "sqlite",
+      "url": "./data/local.sqlite",
+      "description": "Local SQLite workspace database"
+    }
+  },
+  "default_connection": "APP_PG",
+  "settings": {
+    "advanced": false
+  }
+}
+```
+
+### Connect from Claude Code or an MCP client
+
+Point your client's `.mcp.json` at the compiled `DBMcp` binary running in `stdio` mode with `--config`. You can also override the starting connection through `DB_CONN_STRING` or `--connection`.
+
+```json
+{
+  "mcpServers": {
+    "database": {
+      "command": "/path/to/DBMcp",
+      "args": ["stdio", "--config", "./connections.json"],
+      "env": {
+        "DB_CONN_STRING": "APP_PG"
+      }
+    }
+  }
+}
+```
+
+### Available MCP tools
+
+The 10 core tools cover connection management (`list_connections`, `switch_connection`, `test_connection`), discovery (`get_db_info`, `list_schemas`, `list_tables`, `describe_table`), guarded queries (`select_query`, `execute_query`), and ID generation (`generate_id`). Enabling `advanced: true` adds 17 deeper introspection tools for foreign keys and table relationships, constraints, `find_column`, views and materialized views, triggers, stored functions, sequences, PostgreSQL enums, `analyze_table`, and `show_query`.
 
 ## What was hard
 
