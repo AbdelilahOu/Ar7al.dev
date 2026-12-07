@@ -14,6 +14,8 @@ export interface Post {
   tags: string[];
   published: boolean;
   postNumber: string;
+  relatedPosts?: string[];
+  relatedProjects?: string[];
 }
 
 export interface PostMetadata {
@@ -26,6 +28,8 @@ export interface PostMetadata {
   date: string;
   tags: string[];
   published: boolean;
+  relatedPosts?: string[];
+  relatedProjects?: string[];
 }
 
 export interface ContributionData {

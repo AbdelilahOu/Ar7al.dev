@@ -1,6 +1,12 @@
 ---
 title: Cobracase
+seoTitle: "Cobracase: Custom Phone Case E-Commerce Store | Abdelilah Ouaadouch"
 description: "Custom phone case store where customers upload an image, place it on their phone model, pick a color, material and finish, and pay with Stripe."
+seoKeywords:
+  - custom phone case ecommerce
+  - Next.js Stripe storefront
+  - Drizzle ORM PostgreSQL
+  - Cobracase
 tech:
   - name: Next.js
     use: "The App Router storefront, the case configurator, server actions, and the auth, upload and webhook routes"
@@ -28,6 +34,11 @@ web: https://case-ecommerce.vercel.app/
 github: https://github.com/AbdelilahOu/Case-ecommerce
 createdAt: "2026-01-10"
 published: true
+relatedPosts:
+  - hello-world
+relatedProjects:
+  - attijariflare
+  - mahalli
 ---
 
 Cobracase is an online store for custom phone cases. Customers upload an image, place it on their phone, and order the case. It's a Next.js app with PostgreSQL through Drizzle ORM, Kinde for sign-in, and Stripe for payments.
@@ -55,3 +66,13 @@ An admin account sees every paid order, can change each order's status, and trac
 ### Cropping the design to the case
 
 The customer positions the image on screen, but the order needs an image cut to the exact case area. The configurator redraws the image on a canvas at the position and size the customer chose, crops it to the case, and uploads the result as the final design.
+
+## Technical decisions and results
+
+### Client-side canvas cropping before upload
+
+Rendering and cropping the customized design on an HTML canvas in the browser before uploading via UploadThing avoids running heavy image-processing jobs on serverless functions and guarantees that what the customer previewed matches the print-ready asset saved on the order.
+
+### Webhook-driven order fulfillment
+
+Marking orders as paid only from the verified Stripe Checkout webhook—rather than trusting the client-side success redirect—ensures shipping addresses, billing details, order status, and the Resend confirmation email stay consistent even if the customer closes the tab immediately after payment.

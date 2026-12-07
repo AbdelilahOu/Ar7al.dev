@@ -20,9 +20,9 @@
     };
   } = $props();
 
-  const title = "Abdelilah Ouaadouch - Senior Backend Engineer";
+  const title = "Abdelilah Ouaadouch - Senior Go & TypeScript Backend Engineer";
   const description =
-    "Senior backend engineer with 3+ years of building and running backend systems end to end, mostly in Go and TypeScript.";
+    "Senior Go and TypeScript backend engineer with 3+ years of experience building production APIs, event-driven systems, MCP developer tools, and cross-platform apps.";
   const url = `${SITE_ORIGIN}/`;
   const image = `${SITE_ORIGIN}/social.png`;
   const personId = `${SITE_ORIGIN}#person`;
@@ -92,26 +92,32 @@
         knowsAbout: [
           "Go",
           "Golang",
-          "Typescript",
+          "Go Concurrency",
+          "TypeScript",
           "Rust",
           "Backend Development",
+          "Model Context Protocol (MCP)",
+          "Event-Driven Architecture",
+          "Kafka",
           "Cross-platform Apps",
           "Next.js",
           "Hono.js",
           "Gin",
+          "Cloudflare Workers",
           "Docker",
           "Tauri",
           "PostgreSQL",
           "MySQL",
+          "SQLite",
         ],
       },
       {
         "@type": "WebSite",
         "@id": websiteId,
-        name: "Abdelilah Ouaadouch - Senior Backend Engineer Portfolio",
+        name: "Abdelilah Ouaadouch - Senior Go Backend Engineer Portfolio",
         url: url,
         description:
-          "Portfolio of Abdelilah Ouaadouch, a senior backend engineer working in Go and TypeScript.",
+          "Portfolio and technical blog of Abdelilah Ouaadouch, a senior Go and TypeScript backend engineer building APIs, MCP servers, and backend systems.",
         publisher: {
           "@id": personId,
         },

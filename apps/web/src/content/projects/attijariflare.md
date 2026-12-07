@@ -1,6 +1,14 @@
 ---
 title: AttijariFlare
+seoTitle: "AttijariFlare: Personal Finance Tracker for Bank Statements | Abdelilah Ouaadouch"
 description: "Personal finance tracker that turns monthly Attijariwafa bank PDF statements into a categorized ledger, built entirely on Cloudflare's free tier."
+seoKeywords:
+  - personal finance tracker
+  - bank statement PDF parser
+  - Cloudflare Workers AI
+  - Cloudflare Queues
+  - Vectorize merchant categorization
+  - AttijariFlare
 tech:
   - name: Cloudflare Workers
     use: "Runs the API, the two queue consumers, and the frontend as static assets"
@@ -36,6 +44,12 @@ web: https://finance.ar7al.dev
 github: https://github.com/AbdelilahOu/AttijariFlare
 createdAt: "2026-11-25"
 published: true
+relatedPosts:
+  - go-driver-interface-pattern
+  - ai-agents-remote-control-for-dummies
+relatedProjects:
+  - dbmcp
+  - mahalli
 ---
 
 AttijariFlare reads the monthly PDF statements from my Moroccan bank and turns them into a ledger I can trust. My bank only gives me a PDF each month, no export, no API, and every budgeting app wants a bank connection that doesn't exist for it. So the app works from the PDF I already get: upload it, let AI read it, fix the few rows it got wrong, split the cash, and read the totals. It's a personal tool with one owner, so sign-ups are closed and the live site is a landing page with the app behind sign-in.
@@ -75,3 +89,21 @@ Extraction and categorization run as two separate queues, each with its own dead
 ### Previews with their own database
 
 The infrastructure is TypeScript through Alchemy, with three stages: local dev, a preview per pull request on its own subdomain with a fresh database, and production. GitHub Actions deploys a preview on every pull request and production on every push to main, and all of it stays inside Cloudflare's free tier.
+
+## Technical decisions and results
+
+### Deterministic balance verification around LLM extraction
+
+LLMs are good at reading messy bank PDFs, but you cannot trust them blindly with financial numbers. Rather than hoping Llama 3.3 70B gets every row right, the pipeline validates two invariants after extraction: the opening balance plus all signed transactions must equal the closing balance, and every row's running balance must follow from the row before it. Failed chunks bisect and retry automatically, row fingerprints make re-ingestion idempotent, and any mismatch flags the statement for review instead of silently corrupting totals.
+
+### Vector similarity before LLM fallback for categorization
+
+Categorizing every transaction with a 70B model is slow, inconsistent, and burns free-tier neuron quota. Embedding merchant names with multilingual `bge-m3` (which handles French and Arabic merchant strings from Moroccan statements) and querying Vectorize first lets confirmed merchants classify future transactions deterministically, reserving the LLM for genuinely unseen merchants. Every manual correction updates the merchant's vector memory and can backfill past rows.
+
+### Decoupled queues and zero-cost Cloudflare architecture
+
+Splitting PDF ingestion and merchant enrichment into two independent Cloudflare Queues with dedicated dead-letter queues prevents a malformed PDF from stalling categorization or losing messages. Keeping D1 and R2 in the EU jurisdiction, wiring typed Hono + oRPC procedures, and defining dev, per-PR preview, and production stages in Alchemy means the whole stack runs on Cloudflare's free tier with isolated preview databases on every pull request.
+
+### Personal contribution
+
+I built AttijariFlare end to end: the Cloudflare Workers API and queue consumers, the PDF-to-markdown and chunked LLM extraction pipeline, the balance-verification and merchant-embedding logic, the Solid 2 frontend, and the Alchemy + GitHub Actions deployment setup.
