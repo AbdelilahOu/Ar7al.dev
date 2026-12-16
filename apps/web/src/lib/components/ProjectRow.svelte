@@ -24,41 +24,42 @@
   title="{project.title} - {project.description}"
   class="group block transition-opacity duration-300 group-hover/list:opacity-40 hover:opacity-100"
 >
+  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+    <div class="flex items-center gap-3">
+      <h3
+        class="text-xl leading-snug text-ink sm:text-2xl"
+        style:view-transition-name="project-{project.slug}"
+      >
+        {project.title}
+      </h3>
+      <HoverArrow />
+    </div>
+    <p class="text-xs whitespace-nowrap text-ink-mute tabular-nums sm:text-sm">
+      {metaLine}
+    </p>
+  </div>
+
   {#if showImage && project.cover}
     <div
-      class="aspect-[16/10] w-full max-w-lg overflow-hidden rounded-md border border-line"
+      class="mt-4 w-full max-w-xl overflow-hidden rounded-md border border-line"
       style:view-transition-name="project-{project.slug}-image"
     >
       <ThemedImage
         src={project.cover}
         light={project.coverLight}
         alt={project.imageAlt ?? `Screenshot of ${project.title}`}
-        sizes="(min-width: 34rem) 32rem, calc(100vw - 2rem)"
-        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+        sizes="(min-width: 38rem) 36rem, calc(100vw - 2rem)"
+        class="h-auto w-full transition-transform duration-500 group-hover:scale-[1.015]"
         eager={eagerImage}
       />
     </div>
   {/if}
 
-  <p class="text-xs text-ink-mute tabular-nums {showImage && project.cover ? 'mt-4' : ''}">
-    {metaLine}
-  </p>
-
-  <div class="mt-1 flex items-center gap-3">
-    <h3
-      class="text-xl leading-snug text-ink sm:text-2xl"
-      style:view-transition-name="project-{project.slug}"
-    >
-      {project.title}
-    </h3>
-    <HoverArrow />
-  </div>
+  <p class="mt-3 max-w-xl text-[15px] leading-6 text-ink-soft">{project.description}</p>
 
   {#if cardTech.length > 0}
     <div class="mt-3">
       <TechList tech={cardTech} size="sm" />
     </div>
   {/if}
-
-  <p class="mt-3 max-w-xl text-[15px] leading-6 text-ink-soft">{project.description}</p>
 </a>
