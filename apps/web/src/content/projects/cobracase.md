@@ -33,7 +33,7 @@ tech:
 web: https://case-ecommerce.vercel.app/
 github: https://github.com/AbdelilahOu/Case-ecommerce
 createdAt: "2026-01-10"
-updatedAt: "2026-12-07"
+updatedAt: "2026-12-16"
 published: true
 relatedPosts:
   - hello-world
@@ -42,38 +42,24 @@ relatedProjects:
   - mahalli
 ---
 
-Cobracase is an online store for custom phone cases. Customers upload an image, place it on their phone, and order the case. It's a Next.js app with PostgreSQL through Drizzle ORM, Kinde for sign-in, and Stripe for payments.
+Cobracase is an online store for custom phone cases built with Next.js, PostgreSQL through Drizzle ORM, Kinde for sign-in, and Stripe for payments. Customers upload an image, position it on their phone model, pick a color, material, and finish, and check out.
 
-## What it does
+## The interesting parts
 
-### Case configurator
+### Cropping the preview to the exact case in the browser
 
-Customers drag in an image, then move and resize it over a mockup of the phone. They pick the case color, the phone model, the material, and the finish, and see the result before they check out.
+Customers drag and resize their image freely over a phone mockup with `react-rnd`, but fulfillment needs a print-ready file cropped to the exact case area—and running image-processing jobs on serverless functions adds latency and cost.
 
-### Checkout
+Instead, the configurator redraws the image onto an HTML canvas at the exact coordinates and scale the customer chose, crops it to the case bounds in the browser, and uploads the result through UploadThing. What the customer saw on screen is byte-for-byte what gets attached to the order.
 
-Stripe Checkout takes card payments and collects a shipping address for Morocco or the US. A webhook listens for completed sessions, marks the order as paid, and saves the shipping and billing addresses.
+### Webhook-driven fulfillment instead of trusting redirects
 
-### Confirmation email
+Marking an order as paid from a client-side Stripe success redirect breaks the moment a customer closes the tab or loses connection right after paying.
 
-Once an order is paid, Resend sends a thank-you email built with React Email.
+Checkout only collects payment and shipping details (for Morocco or the US). A verified Stripe webhook handles the actual state transition—marking the order paid, saving shipping and billing addresses to PostgreSQL, and triggering the order confirmation email through Resend and React Email.
+
+## Also in the app
 
 ### Admin dashboard
 
-An admin account sees every paid order, can change each order's status, and tracks revenue for the last week and month against a goal.
-
-## What was hard
-
-### Cropping the design to the case
-
-The customer positions the image on screen, but the order needs an image cut to the exact case area. The configurator redraws the image on a canvas at the position and size the customer chose, crops it to the case, and uploads the result as the final design.
-
-## Technical decisions and results
-
-### Client-side canvas cropping before upload
-
-Rendering and cropping the customized design on an HTML canvas in the browser before uploading via UploadThing avoids running heavy image-processing jobs on serverless functions and guarantees that what the customer previewed matches the print-ready asset saved on the order.
-
-### Webhook-driven order fulfillment
-
-Marking orders as paid only from the verified Stripe Checkout webhook—rather than trusting the client-side success redirect—ensures shipping addresses, billing details, order status, and the Resend confirmation email stay consistent even if the customer closes the tab immediately after payment.
+An admin view gated by Kinde lists every paid order, updates fulfillment status, and tracks weekly and monthly revenue against a target.

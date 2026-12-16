@@ -154,9 +154,26 @@
     </span>
   </h1>
   <p class="text-base text-ink-soft md:text-lg">
-    I've spent over 3 years building and running backend systems end to end, from design to
-    production. I work mostly in Go and TypeScript, and also build cross-platform desktop and mobile
-    apps.
+    I've spent over 3 years building and running backend systems end to end in Go and TypeScript,
+    plus cross-platform desktop and mobile apps. Recently I've been shipping
+    <a
+      href="/projects/attijariflare"
+      class="text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink-mute"
+    >
+      AttijariFlare</a
+    >,
+    <a
+      href="/projects/dbmcp"
+      class="text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink-mute"
+    >
+      DBMcp</a
+    >, and
+    <a
+      href="/projects/mahalli"
+      class="text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink-mute"
+    >
+      Mahalli</a
+    >.
   </p>
   <p class="text-sm text-ink-soft md:text-base">
     Currently working at

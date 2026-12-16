@@ -42,7 +42,7 @@ imageAlt: "Mahalli's invoices page, listing invoices with their client, status, 
 web: https://mahalli-web.pages.dev/
 github: https://github.com/AbdelilahOu/Mahalli
 createdAt: "2026-01-15"
-updatedAt: "2026-12-07"
+updatedAt: "2026-12-16"
 published: true
 relatedPosts:
   - hello-world
@@ -52,46 +52,28 @@ relatedProjects:
   - attijariflare
 ---
 
-Mahalli is a desktop app for inventory and invoicing, built around the B2B document chain Moroccan businesses use. The name means "local" in Arabic. It runs on Tauri v2, with a Nuxt 4 frontend on a Rust backend that uses SeaORM and SQLite.
+Mahalli (Arabic for "local") is a local-first desktop app for inventory and invoicing, built around the B2B document chain Moroccan businesses use. Small businesses need invoicing software that works offline without a monthly server to maintain, so I built it on Tauri v2 with a Nuxt 4 frontend and a Rust backend using SeaORM and SQLite—shipping signed native installers for Windows, macOS, and Linux.
 
-## What it does
+## The interesting parts
 
-### Document chain
+### Live workspace switching across two layers of SQLite
 
-It covers every step of a B2B sale: quote, customer order, delivery note, invoice, payment, and credit note. An approved quote turns into an order, and invoices can't be edited once finalized, so corrections go through a credit note instead. Payments can be partial or full, and the app tracks what each client still owes.
+Users often manage more than one business entity or want a sandbox to test pricing without mixing data, and they shouldn't have to restart the app or run a server to switch between them.
 
-### Moroccan paperwork
+Each workspace lives in its own SQLite tenant database, while a separate catalog database tracks every workspace and which one is active. Splitting SeaORM entities and migrations into separate catalog and tenant crates keeps workspace metadata cleanly decoupled from business documents: switching workspaces hot-swaps the tenant connection live, and backing up or cloning a workspace is just copying a file.
 
-Every printed document carries the legal identity fields Moroccan businesses need, for both the client and the seller: ICE, IF, RC, and Patente.
+### Immutable invoices and Moroccan legal compliance
 
-### Workspaces
+In real B2B accounting, you can't silently edit an invoice after it's issued, and every Moroccan business document has to carry legal identifiers for both the seller and the client.
 
-You can create, clone, and switch between separate workspaces without restarting the app.
+Mahalli models the full document chain: quote, customer order, delivery note, invoice, partial or full payment, and credit note. An approved quote turns into an order, and once an invoice is finalized the Rust backend blocks direct edits so corrections have to go through a credit note. ICE, IF, RC, and Patente are baked into both the data model and the printable PDF templates out of the box.
 
-### Inventory, clients and dashboard
+### Typed Rust-to-Nuxt IPC without Electron's overhead
 
-It tracks stock and products, keeps each client's documents together, and has a dashboard with charts.
+Pairing Tauri v2 with `tauri-specta` generates TypeScript bindings directly from the Rust commands, so every frontend call across the document types is type-checked at compile time instead of failing at runtime—without bundling Chromium.
 
-### Works offline
+## Also in the app
 
-Everything is stored locally in SQLite, so there's no server to run.
+### Inventory, clients, and dashboard
 
-## What was hard
-
-### Two layers of SQLite
-
-Each workspace is its own SQLite tenant database. A separate catalog database tracks every workspace and which one is active, and the app hot-swaps the tenant connection when you switch.
-
-## Technical decisions and results
-
-### Local-first desktop architecture with Tauri v2 and SQLite
-
-Small B2B businesses need invoicing and inventory software that works without an internet connection or a monthly cloud server to maintain. Choosing Tauri v2 with a Rust backend and per-workspace SQLite files avoids Electron's memory overhead, ships signed native installers for Windows, macOS, and Linux, and makes backing up or cloning a workspace as simple as copying a database file.
-
-### Isolated catalog and tenant crates with typed IPC
-
-Splitting SeaORM entities and migrations into separate catalog and tenant crates keeps workspace metadata cleanly decoupled from business documents, allowing live workspace switching without restarting the app. Pairing Rust Tauri commands with `tauri-specta` generates end-to-end TypeScript bindings for the Nuxt 4 frontend, catching schema or command mismatches at compile time instead of runtime.
-
-### Immutable finalized invoices and compliance fields
-
-Once an invoice is finalized, the backend prevents direct edits and requires a credit note for adjustments, matching real accounting rules. Baking Moroccan legal identifiers (ICE, IF, RC, Patente) into both the data model and printable PDF templates ensures every generated quote, delivery note, and invoice is compliant out of the box.
+Tracks stock and products, groups each client's documents and unpaid balances together, and renders a dashboard with Unovis charts and multi-language UI support via Nuxt i18n.

@@ -31,7 +31,7 @@ image: ./images/DBMcp.png
 imageAlt: "Claude Code using DBMcp to find the clients table in the Mahalli database and count its 150 clients"
 github: https://github.com/AbdelilahOu/DBMcp
 createdAt: "2026-01-20"
-updatedAt: "2026-12-07"
+updatedAt: "2026-12-16"
 published: true
 relatedPosts:
   - go-driver-interface-pattern
@@ -42,25 +42,27 @@ relatedProjects:
   - mahalli
 ---
 
-DBMcp is a Model Context Protocol (MCP) server, written in Go, that lets AI assistants like Claude look inside relational databases and query them. It started with PostgreSQL and later picked up MySQL and SQLite. You list your databases once in a `connections.json` file, and the assistant can switch between them in the middle of a session.
+DBMcp is a Model Context Protocol (MCP) server I built solo in Go that lets AI assistants like Claude Code and Cursor inspect and query PostgreSQL, MySQL, and SQLite databases. It started as a PostgreSQL-only tool and grew to support all three engines behind one `connections.json` file, letting the assistant switch databases mid-session without restarting.
 
-## What it does
+## The interesting parts
 
-### Named connections
+### Replacing scattered database branches with one Driver interface
 
-Each connection in `connections.json` has a name, a type, a URL, and a description. The server opens the default one on startup, and the `list_connections`, `switch_connection`, and `test_connection` tools let the assistant see the others and move between them.
+The first version hard-coded the database type as a string on the session, so every tool handler branched on `if dbType == ...` to pick the right metadata queries. Adding MySQL and SQLite that way meant leaking engine quirks across all 27 tools.
 
-### Schema introspection
+I moved every database-specific query behind a single `Driver` interface backed by Go's `database/sql`. Each engine declares what it supports through capability flags (SQLite has no enums or sequences, for example), so unsupported introspection calls return clean, predictable responses instead of SQL errors. Adding a fourth SQL dialect now means writing one file. I wrote up the refactor in [Go Driver Interface Pattern: Refactoring DBMcp](/blog/go-driver-interface-pattern).
 
-The tools list schemas, tables, and views, describe columns and indexes, and dig into foreign keys, table relationships, constraints, triggers, stored functions, sequences, materialized views, and enums wherever the database has them. `find_column` looks up a column by name across every table.
+### Keeping LLM database access fast and safe (27 tools, or 10)
 
-### Queries with guard rails
+Giving an LLM raw database access fails in two common ways: unbounded queries that flood the context window or hang, and too many tool definitions competing for the model's attention.
 
-`select_query` only accepts `SELECT` and `WITH` statements, adds `LIMIT 100` when there is no limit, and stops after 30 seconds. `execute_query` handles writes and schema changes but refuses `DROP DATABASE`, `DROP SCHEMA`, and `TRUNCATE`.
+`select_query` only accepts `SELECT` and `WITH` statements, injects `LIMIT 100` when no limit is given, and times out after 30 seconds. `execute_query` allows writes and schema changes while blocking destructive DDL (`DROP DATABASE`, `DROP SCHEMA`, `TRUNCATE`). All 27 tools load by default, and setting `advanced: false` trims the surface down to the 10 core tools for leaner day-to-day sessions.
 
-### Core or full tool set
+### Shipping one static binary over stdio
 
-All 27 tools load by default. Setting `advanced` to `false` in the config keeps only the 10 core ones, so the assistant has fewer tools to pick from.
+AI clients launch local MCP servers as child processes over stdio, so startup time and runtime dependencies show up on every session. Writing DBMcp in Go with the pure-Go `modernc.org/sqlite` driver produces a single cross-compiled binary with no cgo and no Node or Python runtime to manage.
+
+Named connections live in one `connections.json` file with a name, engine type, URL, and description. The server opens the default connection on startup, and `list_connections`, `switch_connection`, and `test_connection` let the assistant move between databases mid-session.
 
 ## Quickstart and configuration
 
@@ -118,27 +120,3 @@ Point your client's `.mcp.json` at the compiled `DBMcp` binary running in `stdio
 ### Available MCP tools
 
 The 10 core tools cover connection management (`list_connections`, `switch_connection`, `test_connection`), discovery (`get_db_info`, `list_schemas`, `list_tables`, `describe_table`), guarded queries (`select_query`, `execute_query`), and ID generation (`generate_id`). Enabling `advanced: true` adds 17 deeper introspection tools for foreign keys and table relationships, constraints, `find_column`, views and materialized views, triggers, stored functions, sequences, PostgreSQL enums, `analyze_table`, and `show_query`.
-
-## What was hard
-
-### Moving to a driver interface
-
-The first version hard-coded the database type as a string in the session, and every tool branched on it to pick which queries to run. I moved all the database-specific queries behind a Driver interface, so the session now holds a Driver and the tools just call through to it. Capability flags on the interface say what each database supports (SQLite has no enums or sequences, for example), and adding a fourth database means writing exactly one file. I wrote up the refactor in [Go Driver Interface Pattern: Refactoring DBMcp](/blog/go-driver-interface-pattern).
-
-## Technical decisions and results
-
-### Single static Go binary over stdio
-
-AI clients like Claude Code and Cursor launch local MCP servers as child processes over stdio, so startup overhead and runtime dependencies matter immediately. Writing DBMcp in Go with `database/sql` and the pure-Go `modernc.org/sqlite` driver produces a single cross-compiled binary with no cgo, no Node/Python runtime, and no per-machine setup beyond `connections.json`.
-
-### Driver interface with capability flags
-
-Instead of leaking PostgreSQL, MySQL, and SQLite metadata quirks into 27 tool handlers, each engine implements one `Driver` interface backed by `database/sql`. Engines declare optional features through capability flags (such as enums, sequences, and materialized views) so unsupported introspection calls return clean, predictable responses rather than SQL errors. The refactor eliminated the scattered `if dbType == ...` branches across the tool layer and reduced adding a new SQL dialect to a single driver file.
-
-### Guard rails and bounded tool surface
-
-Giving an LLM raw database access fails in two common ways: unbounded queries that flood context or hang, and too many tool definitions competing for the model's attention. Enforcing a default `LIMIT 100` and 30-second timeout on `select_query`, blocking destructive DDL (`DROP DATABASE`, `DROP SCHEMA`, `TRUNCATE`) in `execute_query`, and exposing an `advanced: false` mode that trims the surface from 27 tools down to 10 core tools keeps day-to-day database sessions fast and safe.
-
-### Personal contribution
-
-I designed and built DBMcp solo from scratch: the CLI and connection-switching session layer, the `Driver` abstraction and all three engine implementations (PostgreSQL, MySQL, SQLite), the 27 typed MCP tools on the official Go SDK, and the guard-rail query validation.

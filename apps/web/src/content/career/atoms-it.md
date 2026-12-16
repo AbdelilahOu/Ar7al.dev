@@ -4,7 +4,7 @@ company: Atoms IT
 companyUrl: https://www.linkedin.com/company/96692614/
 logo: /logos/atoms-it.png
 type: Full-time
-description: "Built the Next.js and Tauri staff app for Woulouj, a school management system with RFID attendance, and ran it all on local servers."
+description: "Built the Next.js and Tauri desktop app for Woulouj, an on-premise school management system with RFID attendance, running entirely on the school's local network."
 startDate: "2023-01"
 endDate: "2023-04"
 location: "Marrakesh, Morocco"
@@ -16,20 +16,20 @@ technologies:
   - Go
   - PostgreSQL
   - GitHub Actions
-intro: "Woulouj is a school management system, with an app for staff and a mobile app for parents and students. At Atoms IT I built the staff app and got everything running on local servers."
+intro: "Woulouj is a school management system with a desktop app for staff and a mobile app for parents and students. At Atoms IT I built the staff app and deployed the whole stack on local school servers so no data ever left the building."
 work:
-  - name: Staff app
-    summary: "I built it as a desktop app with Next.js and Tauri. Staff used it to manage student and teacher records, enrollment, classes and groups, grades, and timetables."
+  - name: Running everything on-premise with zero cloud dependency
+    summary: "The school wanted all student and attendance data kept inside the building. Aside from GitHub Actions building and delivering Tauri desktop updates, nothing ran in the cloud—I installed the staff app, ran the Go backend and PostgreSQL database on their own servers, and wired everything over the local network."
+    tech:
+      - GitHub Actions
+      - Tauri
+      - Go
+      - PostgreSQL
+  - name: Desktop staff app and RFID attendance
+    summary: "Built the staff desktop app with Next.js and Tauri for student and teacher records, enrollment, classes, grades, and timetables. Each student and teacher checked in with an RFID bracelet mapped to their ID, logging attendance straight to the local database so staff could track absences and export reports instead of taking roll by hand."
     tech:
       - Next.js
       - Tauri
       - TypeScript
-  - name: RFID attendance
-    summary: "This was the most fun part to build. Students scanned RFID bracelets as they walked in, and teachers checked in with RFID too, so the system took attendance instead of someone ticking names off a list. Staff could see who was absent or late, and export the data when they needed it."
-  - name: Builds and local setup
-    summary: "I set up GitHub Actions to build the app. Apart from that pipeline, nothing ran in the cloud: I installed the app and ran the Go backend on local servers."
-    tech:
-      - GitHub Actions
-      - Go
 published: true
 ---

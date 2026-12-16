@@ -6,7 +6,7 @@ companyUrl: https://www.linkedin.com/company/102614308/
 logo: /logos/modoock.png
 logoMono: true
 type: Full-time
-description: "Built backend services for an electronic medical record and hospital management platform, with an event-driven core."
+description: "Replaced a brittle custom sync engine with Kafka on an EMR and hospital management platform, and built Go and Node.js backend services on PostgreSQL."
 startDate: "2023-06"
 endDate: "2025-04"
 location: "Marrakesh, Morocco"
@@ -18,16 +18,16 @@ technologies:
   - PostgreSQL
   - Kafka
   - REST APIs
-intro: "Modoock builds an electronic medical record (EMR) and hospital management platform. I worked on its backend in Node.js and Go."
+intro: "Modoock builds an electronic medical record (EMR) and hospital management platform. I worked on its backend in Go and Node.js for nearly two years, mostly untangling how core services stayed in sync."
 work:
-  - name: Kafka sync between services
-    summary: "I designed and ran the Kafka pipeline that kept patient data, billing, and appointments in sync between services."
+  - name: Replacing a brittle sync engine with Kafka
+    summary: "The platform originally relied on a legacy custom syncing engine that broke constantly. Because it was tightly coupled across the database, frontend, and multiple microservices, it was hard to even tell where a failure started, and shipping changes was slow. I helped move patient data, billing, and appointments off the old sync service onto Kafka so each service and listener could run independently—making changes faster and making failures clear and isolated."
     tech:
       - Kafka
       - Go
       - Node.js
-  - name: Backend services
-    summary: "The backend ran as Dockerized microservices on PostgreSQL, and I exposed them to the frontend through REST APIs. When something weird happened in production, I dug into it with the frontend and DevOps teams."
+  - name: Dockerized microservices and production debugging
+    summary: "Built and maintained the Dockerized Go and Node.js services on PostgreSQL and exposed them through REST APIs. Whenever something broke in production, I debugged it across the stack with the frontend and DevOps teams."
     tech:
       - Node.js
       - Go

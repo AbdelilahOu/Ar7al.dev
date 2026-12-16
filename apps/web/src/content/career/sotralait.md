@@ -4,7 +4,7 @@ company: SOTRALAIT
 companyUrl: https://www.linkedin.com/company/3280125/
 logo: /logos/sotralait.png
 type: Internship
-description: "Migrated a legacy AngularJS app to modern Angular and TypeScript, and added multi-language support along the way."
+description: "Migrated a legacy AngularJS app to modern Angular and TypeScript, helped teammates ramp up on TypeScript, and added Angular i18n multi-language support."
 startDate: "2022-07"
 endDate: "2022-08"
 location: Morocco
@@ -15,15 +15,15 @@ technologies:
   - Java
   - SpringBoot
   - i18n
-intro: "I joined the team in the middle of a big migration from an old AngularJS codebase to modern Angular with TypeScript."
+intro: "A two-month internship joining the team mid-migration from a legacy AngularJS app to modern Angular with TypeScript—and my first hands-on look at a Java and Spring Boot backend."
 work:
-  - name: AngularJS to Angular migration
-    summary: "Most days I was turning controllers into components, cleaning up templates, and fixing the UI bugs the migration kept turning up."
+  - name: AngularJS to Angular migration and TypeScript onboarding
+    summary: "Converted old AngularJS controllers into Angular components, cleaned up templates, and fixed UI regressions along the way. Since I was the only one on the team with solid TypeScript experience, I also helped teammates ramp up on typing and the new codebase."
     tech:
       - AngularJS
       - TypeScript
   - name: Multi-language support
-    summary: "I helped add multi-language support with Angular's i18n tools, so the app worked in more than one language without duplicating views."
+    summary: "Added multi-language support with Angular's i18n tooling so the app supported multiple languages without duplicating views."
     tech:
       - i18n
 published: true

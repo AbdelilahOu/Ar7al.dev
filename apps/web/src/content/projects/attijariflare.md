@@ -43,7 +43,7 @@ imageAlt: "AttijariFlare's dashboard with sample data, showing money in, money o
 web: https://finance.ar7al.dev
 github: https://github.com/AbdelilahOu/AttijariFlare
 createdAt: "2026-11-25"
-updatedAt: "2026-12-07"
+updatedAt: "2026-12-16"
 published: true
 relatedPosts:
   - go-driver-interface-pattern
@@ -53,58 +53,38 @@ relatedProjects:
   - mahalli
 ---
 
-AttijariFlare reads the monthly PDF statements from my Moroccan bank and turns them into a ledger I can trust. My bank only gives me a PDF each month, no export, no API, and every budgeting app wants a bank connection that doesn't exist for it. So the app works from the PDF I already get: upload it, let AI read it, fix the few rows it got wrong, split the cash, and read the totals. It's a personal tool with one owner, so sign-ups are closed and the live site is a landing page with the app behind sign-in.
+AttijariFlare reads the monthly PDF statements from my Moroccan bank and turns them into a ledger I can trust. My bank only gives me a PDF each month—no export, no API—and every budgeting app wants a bank connection that doesn't exist for it. I built it solo to work from the PDF I already get: upload it, let AI extract the rows, catch any mistakes automatically, split cash withdrawals, and read the totals. Sign-ups are closed since it's a personal tool, so the live URL is a landing page with the app behind sign-in.
 
-## What it does
+## The interesting parts
 
-### Statement upload
+### Catching LLM extraction errors before they corrupt balances
 
-Statements get dragged in as PDFs, deduplicated by file hash, and stored in R2. Each one shows its status as it moves through the pipeline: queued, extracting, parsed, needs review, or failed.
+LLMs are good at reading messy bank PDFs, but you cannot trust them blindly with financial numbers. If Llama 3.3 70B drops a row or flips a sign, a naive pipeline silently poisons every monthly total.
 
-### AI extraction
+The ingest consumer converts each PDF to markdown with Workers AI, splits it into chunks, and asks Llama 3.3 70B in JSON mode for every transaction's date, description, signed amount, and running balance. After extraction, the app enforces two deterministic invariants: the opening balance plus every signed transaction must equal the closing balance, and each row's running balance must follow from the one before it. Failed chunks automatically bisect and retry, row fingerprints make re-ingesting a statement a no-op, and any balance mismatch flags the statement for review instead of silently accepting bad totals.
 
-The ingest consumer converts the PDF to markdown with Workers AI, splits it into chunks, and asks Llama 3.3 70B in JSON mode for every transaction with its date, description, signed amount, and running balance. A chunk that keeps failing gets split in half and retried. Row fingerprints make re-ingesting a statement a no-op.
+### Categorizing French & Arabic merchants without burning LLM quota
 
-### Balances that have to add up
+Calling a 70B model on every transaction is slow, inconsistent, and burns through Cloudflare's free-tier neuron quota. Moroccan bank statements also mix French and Arabic merchant strings, which trips up simple keyword rules.
 
-After extraction, the app checks that the opening balance plus every transaction equals the closing balance, and that each running balance follows from the one before. If the numbers don't match, the statement is marked as needing review so I can find the row the model got wrong.
+Instead of hitting the LLM first, the enrichment step embeds merchant names with multilingual `bge-m3` and queries Vectorize against confirmed merchants. Close matches get categorized deterministically without touching the LLM; only genuinely unseen merchants fall back to the model with a confidence score. Whenever I fix a category, the app updates that merchant's vector memory and offers to backfill its past transactions.
 
-### A categorizer that learns
+### Keeping one bad PDF from blocking the pipeline
 
-Merchant names get embedded with bge-m3, a multilingual model that handles French and Arabic, and stored in Vectorize. A new transaction takes the category of confirmed merchants that are similar enough, falls back to the LLM when nothing matches closely, and carries a confidence score. When I correct a category, the app learns it for that merchant and offers to apply it to the merchant's other transactions.
+A malformed statement or a slow LLM call shouldn't stall everything else in the queue. Statements are deduplicated by file hash, stored in R2, and tracked through explicit states (`queued`, `extracting`, `parsed`, `needs review`, `failed`).
+
+Extraction and merchant enrichment run on two separate Cloudflare Queues, each with its own dead-letter queue. If a PDF fails repeatedly, it lands in its DLQ without holding up categorization or losing messages for other statements.
+
+### Running dev, per-PR previews, and prod for $0 on Cloudflare
+
+The whole stack—Hono + oRPC API, both queue consumers, Solid 2 static frontend, EU-jurisdiction D1 and R2, Workers AI, and Vectorize—runs inside Cloudflare's free tier. Infrastructure is defined in TypeScript with Alchemy across three stages: local dev, an isolated preview per pull request on its own subdomain with a fresh database, and production deployed by GitHub Actions on every push to `main`.
+
+## Also in the app
 
 ### Split cash withdrawals
 
-A cash withdrawal, or any debit, can be split into parts, each with its own category and note, with helpers to split evenly or fill the remainder. Reports count the parts instead of the withdrawal, so they show where the cash actually went.
+A cash withdrawal (or any debit) can be split into parts with its own category and note, with helpers to split evenly or fill the remainder. Reports count the parts instead of the lump-sum withdrawal so they show where the cash actually went.
 
-### Dashboard
+### Dashboard & review queue
 
-It shows money in, money out, net and closing balance for any range of months, a monthly chart, spending by category, and a list of what needs review: uncategorized or low-confidence rows, cash that isn't fully split, and statements that need a look.
-
-## What was hard
-
-### A pipeline that doesn't block
-
-Extraction and categorization run as two separate queues, each with its own dead-letter queue, so one failed statement never holds up the rest.
-
-### Previews with their own database
-
-The infrastructure is TypeScript through Alchemy, with three stages: local dev, a preview per pull request on its own subdomain with a fresh database, and production. GitHub Actions deploys a preview on every pull request and production on every push to main, and all of it stays inside Cloudflare's free tier.
-
-## Technical decisions and results
-
-### Deterministic balance verification around LLM extraction
-
-LLMs are good at reading messy bank PDFs, but you cannot trust them blindly with financial numbers. Rather than hoping Llama 3.3 70B gets every row right, the pipeline validates two invariants after extraction: the opening balance plus all signed transactions must equal the closing balance, and every row's running balance must follow from the row before it. Failed chunks bisect and retry automatically, row fingerprints make re-ingestion idempotent, and any mismatch flags the statement for review instead of silently corrupting totals.
-
-### Vector similarity before LLM fallback for categorization
-
-Categorizing every transaction with a 70B model is slow, inconsistent, and burns free-tier neuron quota. Embedding merchant names with multilingual `bge-m3` (which handles French and Arabic merchant strings from Moroccan statements) and querying Vectorize first lets confirmed merchants classify future transactions deterministically, reserving the LLM for genuinely unseen merchants. Every manual correction updates the merchant's vector memory and can backfill past rows.
-
-### Decoupled queues and zero-cost Cloudflare architecture
-
-Splitting PDF ingestion and merchant enrichment into two independent Cloudflare Queues with dedicated dead-letter queues prevents a malformed PDF from stalling categorization or losing messages. Keeping D1 and R2 in the EU jurisdiction, wiring typed Hono + oRPC procedures, and defining dev, per-PR preview, and production stages in Alchemy means the whole stack runs on Cloudflare's free tier with isolated preview databases on every pull request.
-
-### Personal contribution
-
-I built AttijariFlare end to end: the Cloudflare Workers API and queue consumers, the PDF-to-markdown and chunked LLM extraction pipeline, the balance-verification and merchant-embedding logic, the Solid 2 frontend, and the Alchemy + GitHub Actions deployment setup.
+Shows money in, money out, net and closing balance across any range of months, a monthly totals chart, spending by category, and a focused review queue for uncategorized rows, low-confidence matches, unsplit cash, and flagged statements.
