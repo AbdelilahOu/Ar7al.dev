@@ -7,6 +7,7 @@ type: Internship
 description: "Migrated a legacy AngularJS app to modern Angular and TypeScript, helped teammates ramp up on TypeScript, and added Angular i18n multi-language support."
 startDate: "2022-07"
 endDate: "2022-08"
+updatedAt: "2026-12-16"
 location: Morocco
 locationType: Remote
 technologies:
@@ -15,7 +16,7 @@ technologies:
   - Java
   - SpringBoot
   - i18n
-intro: "A two-month internship joining the team mid-migration from a legacy AngularJS app to modern Angular with TypeScript—and my first hands-on look at a Java and Spring Boot backend."
+intro: "A two-month internship joining the team mid-migration from a legacy AngularJS app to modern Angular with TypeScript. It was also my first look at a Java and Spring Boot backend."
 work:
   - name: AngularJS to Angular migration and TypeScript onboarding
     summary: "Converted old AngularJS controllers into Angular components, cleaned up templates, and fixed UI regressions along the way. Since I was the only one on the team with solid TypeScript experience, I also helped teammates ramp up on typing and the new codebase."

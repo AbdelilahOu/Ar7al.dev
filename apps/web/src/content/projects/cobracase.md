@@ -49,15 +49,13 @@ Cobracase is an online store for custom phone cases built with Next.js, PostgreS
 
 ### Cropping the preview to the exact case in the browser
 
-Customers drag and resize their image freely over a phone mockup with `react-rnd`, but fulfillment needs a print-ready file cropped to the exact case area—and running image-processing jobs on serverless functions adds latency and cost.
-
-Instead, the configurator redraws the image onto an HTML canvas at the exact coordinates and scale the customer chose, crops it to the case bounds in the browser, and uploads the result through UploadThing. What the customer saw on screen is byte-for-byte what gets attached to the order.
+Customers drag and resize their image freely over a phone mockup with `react-rnd`, but fulfillment needs a print-ready file cropped to the exact case area. Running image processing on serverless functions adds latency and cost, so the configurator redraws the image onto an HTML canvas at the exact coordinates and scale the customer chose, crops it to the case bounds in the browser, and uploads the result through UploadThing. What the customer saw on screen is what gets attached to the order.
 
 ### Webhook-driven fulfillment instead of trusting redirects
 
 Marking an order as paid from a client-side Stripe success redirect breaks the moment a customer closes the tab or loses connection right after paying.
 
-Checkout only collects payment and shipping details (for Morocco or the US). A verified Stripe webhook handles the actual state transition—marking the order paid, saving shipping and billing addresses to PostgreSQL, and triggering the order confirmation email through Resend and React Email.
+Checkout only collects payment and shipping details (for Morocco or the US). A verified Stripe webhook handles the state change: it marks the order paid, saves shipping and billing addresses to PostgreSQL, and triggers the confirmation email through Resend and React Email.
 
 ## Also in the app
 

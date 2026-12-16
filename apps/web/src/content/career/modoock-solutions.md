@@ -9,6 +9,7 @@ type: Full-time
 description: "Replaced a brittle custom sync engine with Kafka on an EMR and hospital management platform, and built Go and Node.js backend services on PostgreSQL."
 startDate: "2023-06"
 endDate: "2025-04"
+updatedAt: "2026-12-16"
 location: "Marrakesh, Morocco"
 locationType: Hybrid
 technologies:
@@ -21,7 +22,7 @@ technologies:
 intro: "Modoock builds an electronic medical record (EMR) and hospital management platform. I worked on its backend in Go and Node.js for nearly two years, mostly untangling how core services stayed in sync."
 work:
   - name: Replacing a brittle sync engine with Kafka
-    summary: "The platform originally relied on a legacy custom syncing engine that broke constantly. Because it was tightly coupled across the database, frontend, and multiple microservices, it was hard to even tell where a failure started, and shipping changes was slow. I helped move patient data, billing, and appointments off the old sync service onto Kafka so each service and listener could run independently—making changes faster and making failures clear and isolated."
+    summary: "The platform originally relied on a legacy custom syncing engine that broke constantly. Because it was tightly coupled across the database, frontend, and multiple microservices, it was hard to even tell where a failure started, and shipping changes was slow. I helped move patient data, billing, and appointments off the old sync service onto Kafka so each service and listener could run independently. Changes got faster to ship, and when something broke we could actually see where."
     tech:
       - Kafka
       - Go

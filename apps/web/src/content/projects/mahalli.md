@@ -53,7 +53,7 @@ relatedProjects:
   - attijariflare
 ---
 
-Mahalli (Arabic for "local") is a local-first desktop app for inventory and invoicing, built around the B2B document chain Moroccan businesses use. Small businesses need invoicing software that works offline without a monthly server to maintain, so I built it on Tauri v2 with a Nuxt 4 frontend and a Rust backend using SeaORM and SQLite—shipping signed native installers for Windows, macOS, and Linux.
+Mahalli (Arabic for "local") is a local-first desktop app for inventory and invoicing, built around the B2B document chain Moroccan businesses use. Small businesses need invoicing software that works offline without a monthly server to maintain, so I built it on Tauri v2 with a Nuxt 4 frontend and a Rust backend using SeaORM and SQLite. It ships as signed native installers for Windows, macOS, and Linux.
 
 ## The interesting parts
 
@@ -61,7 +61,7 @@ Mahalli (Arabic for "local") is a local-first desktop app for inventory and invo
 
 Users often manage more than one business entity or want a sandbox to test pricing without mixing data, and they shouldn't have to restart the app or run a server to switch between them.
 
-Each workspace lives in its own SQLite tenant database, while a separate catalog database tracks every workspace and which one is active. Splitting SeaORM entities and migrations into separate catalog and tenant crates keeps workspace metadata cleanly decoupled from business documents: switching workspaces hot-swaps the tenant connection live, and backing up or cloning a workspace is just copying a file.
+Each workspace lives in its own SQLite tenant database, while a separate catalog database tracks every workspace and which one is active. Splitting SeaORM entities and migrations into separate catalog and tenant crates keeps workspace metadata separate from business documents: switching workspaces hot-swaps the tenant connection live, and backing up or cloning a workspace is just copying a file.
 
 ### Immutable invoices and Moroccan legal compliance
 
@@ -71,7 +71,7 @@ Mahalli models the full document chain: quote, customer order, delivery note, in
 
 ### Typed Rust-to-Nuxt IPC without Electron's overhead
 
-Pairing Tauri v2 with `tauri-specta` generates TypeScript bindings directly from the Rust commands, so every frontend call across the document types is type-checked at compile time instead of failing at runtime—without bundling Chromium.
+Pairing Tauri v2 with `tauri-specta` generates TypeScript bindings directly from the Rust commands, so frontend calls across every document type are checked at compile time without bundling Chromium.
 
 ## Also in the app
 

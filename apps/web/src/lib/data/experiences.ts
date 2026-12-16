@@ -11,6 +11,7 @@ export interface ExperienceMetadata {
   description: string;
   startDate: string;
   endDate: string | null;
+  updatedAt?: string;
   location: string;
   locationType: "Remote" | "Hybrid" | "On-site";
   technologies: string[];

@@ -47,7 +47,9 @@ export async function GET() {
     projects.map((project) => normalizeLastmod(project.updatedAt ?? project.createdAt)),
   );
   const latestExperience = latestDate(
-    experiences.map((experience) => normalizeLastmod(experience.endDate ?? experience.startDate)),
+    experiences.map((experience) =>
+      normalizeLastmod(experience.updatedAt ?? experience.endDate ?? experience.startDate),
+    ),
   );
 
   const urls: string[] = [];
@@ -78,7 +80,7 @@ export async function GET() {
   }
 
   for (const experience of experiences) {
-    const lastmod = experience.endDate ?? experience.startDate;
+    const lastmod = experience.updatedAt ?? experience.endDate ?? experience.startDate;
     urls.push(urlEntry(`${origin}/career/${experience.slug}`, normalizeLastmod(lastmod)));
   }
 

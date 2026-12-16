@@ -51,13 +51,13 @@ DBMcp is a Model Context Protocol (MCP) server I built solo in Go that lets AI a
 
 The first version hard-coded the database type as a string on the session, so every tool handler branched on `if dbType == ...` to pick the right metadata queries. Adding MySQL and SQLite that way meant leaking engine quirks across all 27 tools.
 
-I moved every database-specific query behind a single `Driver` interface backed by Go's `database/sql`. Each engine declares what it supports through capability flags (SQLite has no enums or sequences, for example), so unsupported introspection calls return clean, predictable responses instead of SQL errors. Adding a fourth SQL dialect now means writing one file. I wrote up the refactor in [Go Driver Interface Pattern: Refactoring DBMcp](/blog/go-driver-interface-pattern).
+I moved every database-specific query behind a single `Driver` interface backed by Go's `database/sql`. Each engine declares what it supports through capability flags (SQLite has no enums or sequences, for example), so unsupported introspection calls return predictable responses instead of SQL errors. Adding a fourth SQL dialect now means writing one file. I wrote up the refactor in [Go Driver Interface Pattern: Refactoring DBMcp](/blog/go-driver-interface-pattern).
 
 ### Keeping LLM database access fast and safe (27 tools, or 10)
 
 Giving an LLM raw database access fails in two common ways: unbounded queries that flood the context window or hang, and too many tool definitions competing for the model's attention.
 
-`select_query` only accepts `SELECT` and `WITH` statements, injects `LIMIT 100` when no limit is given, and times out after 30 seconds. `execute_query` allows writes and schema changes while blocking destructive DDL (`DROP DATABASE`, `DROP SCHEMA`, `TRUNCATE`). All 27 tools load by default, and setting `advanced: false` trims the surface down to the 10 core tools for leaner day-to-day sessions.
+`select_query` only accepts `SELECT` and `WITH` statements, injects `LIMIT 100` when no limit is given, and times out after 30 seconds. `execute_query` allows writes and schema changes while blocking destructive DDL (`DROP DATABASE`, `DROP SCHEMA`, `TRUNCATE`). All 27 tools load by default, and setting `advanced: false` trims that down to 10 core tools so the model has fewer tools to pick from.
 
 ### Shipping one static binary over stdio
 
