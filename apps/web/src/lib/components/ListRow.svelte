@@ -11,6 +11,7 @@
     meta?: string;
     icon?: Snippet;
     media?: Snippet;
+    footer?: Snippet;
     transitionName?: string;
     iconTransitionName?: string;
     subtitleTransitionName?: string;
@@ -25,6 +26,7 @@
     meta,
     icon,
     media,
+    footer,
     transitionName,
     iconTransitionName,
     subtitleTransitionName,
@@ -67,6 +69,11 @@
       {/if}
       {#if description}
         <p class="mt-3 max-w-xl text-[15px] leading-6 text-ink-soft">{description}</p>
+      {/if}
+      {#if footer}
+        <div class="mt-3">
+          {@render footer()}
+        </div>
       {/if}
     </div>
     {#if meta}

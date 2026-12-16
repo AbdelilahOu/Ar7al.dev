@@ -22,14 +22,14 @@
 }
 
 @theme static {
-  --color-page: light-dark(#faf9f6, #0a0a0a);
-  --color-card: light-dark(#f3f2ee, #0f0f0f);
-  --color-raised: light-dark(#e9e7e2, #1c1c1c);
-  --color-line: light-dark(#dcd9d1, #2a2a28);
-  --color-ink: light-dark(#1c1b19, #f5f3ee);
-  --color-ink-soft: light-dark(#55524c, #a5a29a);
-  --color-ink-mute: light-dark(#67645d, #8a877f);
-  --color-ink-faint: light-dark(#c4c1b9, #3f3e3a);
+  --color-page: light-dark(#f5f2eb, #151412);
+  --color-card: light-dark(#fbf9f5, #1c1b18);
+  --color-raised: light-dark(#ebe7dd, #252320);
+  --color-line: light-dark(#dcd7cc, #2d2b27);
+  --color-ink: light-dark(#1d1b17, #ece7de);
+  --color-ink-soft: light-dark(#4b4740, #bcb5a8);
+  --color-ink-mute: light-dark(#787268, #8a8478);
+  --color-ink-faint: light-dark(#c6c1b6, #43403a);
   --color-gh-1: light-dark(#9be9a8, #0e4429);
   --color-gh-2: light-dark(#40c463, #006d32);
   --color-gh-3: light-dark(#30a14e, #26a641);

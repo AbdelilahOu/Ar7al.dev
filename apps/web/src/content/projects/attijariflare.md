@@ -1,5 +1,6 @@
 ---
 title: AttijariFlare
+label: "Solo · Personal tool"
 seoTitle: "AttijariFlare: Personal Finance Tracker for Bank Statements | Abdelilah Ouaadouch"
 description: "Personal finance tracker that turns monthly Attijariwafa bank PDF statements into a categorized ledger, built entirely on Cloudflare's free tier."
 seoKeywords:

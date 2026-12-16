@@ -1,5 +1,6 @@
 ---
 title: DBMcp
+label: "Solo · Open source"
 seoTitle: "DBMcp: Go MCP Server for PostgreSQL, MySQL & SQLite | Abdelilah Ouaadouch"
 description: "MCP server in Go that gives AI assistants 27 tools to explore and query PostgreSQL, MySQL, and SQLite databases, with named connections you can switch between mid-session."
 seoKeywords:

@@ -13,24 +13,26 @@
   {#if label}
     <p class="pt-0.5 text-xs uppercase tracking-widest text-ink-mute">{label}</p>
   {/if}
-  <ul class="flex flex-wrap gap-x-6 gap-y-3">
+  <ul class="flex flex-wrap gap-2">
     {#each skills as skill}
       {@const icon = skillIcon(skill)}
-      <li class="flex items-center gap-2 text-sm text-ink-soft">
+      <li
+        class="inline-flex items-center gap-2 rounded border border-line bg-card px-2.5 py-1 text-xs text-ink"
+      >
         {#if icon}
           <img
             src={icon}
             alt=""
-            class="size-5 object-contain {isMonoIcon(skill) ? 'light:invert' : ''}"
+            class="size-3.5 shrink-0 object-contain {isMonoIcon(skill) ? 'light:invert' : ''}"
           />
         {:else}
           <span
-            class="flex size-5 items-center justify-center rounded-sm border border-line text-[10px] text-ink-mute"
+            class="flex size-3.5 shrink-0 items-center justify-center rounded-sm border border-line text-[9px] text-ink-mute"
           >
             {skill.charAt(0)}
           </span>
         {/if}
-        {skill}
+        <span>{skill}</span>
       </li>
     {/each}
   </ul>

@@ -1,5 +1,6 @@
 ---
 title: Mahalli
+label: "Solo · Local-first desktop"
 seoTitle: "Mahalli: Local-First Business Management Software | Abdelilah Ouaadouch"
 description: "Local-first desktop app for Moroccan B2B businesses that handles the whole document chain, from quotes and orders to invoices, payments and credit notes."
 seoKeywords:

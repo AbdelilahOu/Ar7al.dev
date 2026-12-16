@@ -3,6 +3,7 @@
   import BackLink from "$lib/components/BackLink.svelte";
   import RelatedLinks, { type RelatedItem } from "$lib/components/RelatedLinks.svelte";
   import SignOff from "$lib/components/SignOff.svelte";
+  import TechList from "$lib/components/TechList.svelte";
   import TechUsageList from "$lib/components/TechUsageList.svelte";
   import ThemedImage from "$lib/components/ThemedImage.svelte";
   import { type Project, type ProjectMetadata, techNames } from "$lib/data/projects";
@@ -213,18 +214,24 @@
           </div>
         {/if}
         <p class="text-sm text-ink-mute">
-          <time datetime={meta.createdAt}>{created}</time>
+          {#if meta.label}{meta.label} ·
+          {/if}<time datetime={meta.createdAt}>{created}</time>
         </p>
-        {#if meta.github || meta.web}
-          <div class="flex items-center gap-5 pt-2">
-            {#if meta.github}
-              <ActionLink href={meta.github}>GitHub</ActionLink>
-            {/if}
-            {#if meta.web}
-              <ActionLink href={meta.web}>Live demo</ActionLink>
-            {/if}
-          </div>
-        {/if}
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pt-2">
+          {#if meta.tech?.length}
+            <TechList tech={techNames(meta.tech).slice(0, 6)} />
+          {/if}
+          {#if meta.github || meta.web}
+            <div class="flex items-center gap-5">
+              {#if meta.github}
+                <ActionLink href={meta.github}>GitHub</ActionLink>
+              {/if}
+              {#if meta.web}
+                <ActionLink href={meta.web}>Live demo</ActionLink>
+              {/if}
+            </div>
+          {/if}
+        </div>
       </header>
 
       <article class="project-body">

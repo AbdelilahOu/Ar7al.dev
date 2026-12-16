@@ -13,6 +13,7 @@ export interface ProjectTech {
 
 export interface ProjectMetadata {
   title: string;
+  label?: string;
   seoTitle?: string;
   description: string;
   seoDescription?: string;

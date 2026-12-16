@@ -53,7 +53,12 @@ const iconFiles: Record<string, string> = {
   kinde: "kinde.svg",
   expo: "expo.svg",
   mcp: "mcp.png",
+  "mcp go sdk": "mcp.png",
   seaorm: "seaorm.png",
+  "lib/pq": "postgresql.svg",
+  "go-sql-driver/mysql": "mysql.svg",
+  "modernc.org/sqlite": "sqlite.svg",
+  "nuxt i18n": "nuxtjs.svg",
 };
 
 const monoIcons = new Set([

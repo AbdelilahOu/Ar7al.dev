@@ -1,7 +1,8 @@
 <script lang="ts">
-  import ListRow from "$lib/components/ListRow.svelte";
+  import HoverArrow from "$lib/components/HoverArrow.svelte";
+  import TechList from "$lib/components/TechList.svelte";
   import ThemedImage from "$lib/components/ThemedImage.svelte";
-  import type { Project } from "$lib/data/projects";
+  import { type Project, techNames } from "$lib/data/projects";
 
   interface Props {
     project: Project;
@@ -14,29 +15,50 @@
   let created = $derived(
     new Date(project.createdAt).toLocaleDateString("en-US", { month: "short", year: "numeric" }),
   );
+  let metaLine = $derived(project.label ? `${project.label} · ${created}` : created);
+  let cardTech = $derived(techNames(project.tech).slice(0, 5));
 </script>
 
-{#snippet cover()}
-  {#if project.cover}
-    <div style:view-transition-name="project-{project.slug}-image">
+<a
+  href="/projects/{project.slug}"
+  title="{project.title} - {project.description}"
+  class="group block transition-opacity duration-300 group-hover/list:opacity-40 hover:opacity-100"
+>
+  {#if showImage && project.cover}
+    <div
+      class="overflow-hidden rounded-md border border-line"
+      style:view-transition-name="project-{project.slug}-image"
+    >
       <ThemedImage
         src={project.cover}
         light={project.coverLight}
         alt={project.imageAlt ?? `Screenshot of ${project.title}`}
         sizes="(min-width: 50rem) 42rem, calc(100vw - 2rem)"
-        class="h-auto w-full rounded-md border border-line"
+        class="h-auto w-full transition-transform duration-500 group-hover:scale-[1.015]"
         eager={eagerImage}
       />
     </div>
   {/if}
-{/snippet}
 
-<ListRow
-  href="/projects/{project.slug}"
-  title={project.title}
-  linkTitle="{project.title} - {project.description}"
-  description={project.description}
-  meta={created}
-  transitionName="project-{project.slug}"
-  media={showImage && project.cover ? cover : undefined}
-/>
+  <p class="text-xs text-ink-mute tabular-nums {showImage && project.cover ? 'mt-4' : ''}">
+    {metaLine}
+  </p>
+
+  <div class="mt-1 flex items-center gap-3">
+    <h3
+      class="text-xl leading-snug text-ink sm:text-2xl"
+      style:view-transition-name="project-{project.slug}"
+    >
+      {project.title}
+    </h3>
+    <HoverArrow />
+  </div>
+
+  {#if cardTech.length > 0}
+    <div class="mt-3">
+      <TechList tech={cardTech} size="sm" />
+    </div>
+  {/if}
+
+  <p class="mt-3 max-w-xl text-[15px] leading-6 text-ink-soft">{project.description}</p>
+</a>
