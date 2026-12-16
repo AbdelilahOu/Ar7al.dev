@@ -66,26 +66,25 @@ body {
   display: none;
 }
 
-.nav-fade {
-  background: linear-gradient(
-    to bottom,
-    var(--color-page) calc(100% - 1.5rem),
-    transparent calc(100% - 1.5rem)
-  );
+.nav-dither {
+  isolation: isolate;
 }
 
-.nav-fade::after {
+.nav-dither::before {
   content: "";
   position: absolute;
-  inset-inline: 0;
-  top: calc(100% - 1.5rem);
-  height: 2.5rem;
+  inset: 0 0 -0.75rem 0;
+  z-index: -1;
   pointer-events: none;
-  background: linear-gradient(to bottom, var(--color-page), transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
-  mask-image: linear-gradient(to bottom, black, transparent);
+  background-color: var(--color-page);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2212%22%20height=%2284%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20fill=%22%23000%22%20d=%22M0%200h3v3h-3zM3%200h3v3h-3zM6%200h3v3h-3zM9%200h3v3h-3zM0%203h3v3h-3zM3%203h3v3h-3zM6%203h3v3h-3zM9%203h3v3h-3zM0%206h3v3h-3zM3%206h3v3h-3zM6%206h3v3h-3zM9%206h3v3h-3zM3%209h3v3h-3zM6%209h3v3h-3zM9%209h3v3h-3zM0%2012h3v3h-3zM3%2012h3v3h-3zM6%2012h3v3h-3zM9%2012h3v3h-3zM0%2015h3v3h-3zM3%2015h3v3h-3zM9%2015h3v3h-3zM0%2018h3v3h-3zM3%2018h3v3h-3zM6%2018h3v3h-3zM9%2018h3v3h-3zM3%2021h3v3h-3zM6%2021h3v3h-3zM9%2021h3v3h-3zM0%2024h3v3h-3zM3%2024h3v3h-3zM6%2024h3v3h-3zM9%2024h3v3h-3zM3%2027h3v3h-3zM9%2027h3v3h-3zM0%2030h3v3h-3zM3%2030h3v3h-3zM6%2030h3v3h-3zM9%2030h3v3h-3zM3%2033h3v3h-3zM9%2033h3v3h-3zM0%2036h3v3h-3zM3%2036h3v3h-3zM6%2036h3v3h-3zM3%2039h3v3h-3zM9%2039h3v3h-3zM0%2042h3v3h-3zM6%2042h3v3h-3zM9%2042h3v3h-3zM3%2045h3v3h-3zM9%2045h3v3h-3zM0%2048h3v3h-3zM6%2048h3v3h-3zM3%2051h3v3h-3zM9%2051h3v3h-3zM0%2054h3v3h-3zM6%2054h3v3h-3zM3%2057h3v3h-3zM9%2057h3v3h-3zM0%2060h3v3h-3zM6%2060h3v3h-3zM0%2066h3v3h-3zM6%2066h3v3h-3zM0%2072h3v3h-3zM6%2078h3v3h-3z%22/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2212%22%20height=%2284%22%20shape-rendering=%22crispEdges%22%3E%3Cpath%20fill=%22%23000%22%20d=%22M0%200h3v3h-3zM3%200h3v3h-3zM6%200h3v3h-3zM9%200h3v3h-3zM0%203h3v3h-3zM3%203h3v3h-3zM6%203h3v3h-3zM9%203h3v3h-3zM0%206h3v3h-3zM3%206h3v3h-3zM6%206h3v3h-3zM9%206h3v3h-3zM3%209h3v3h-3zM6%209h3v3h-3zM9%209h3v3h-3zM0%2012h3v3h-3zM3%2012h3v3h-3zM6%2012h3v3h-3zM9%2012h3v3h-3zM0%2015h3v3h-3zM3%2015h3v3h-3zM9%2015h3v3h-3zM0%2018h3v3h-3zM3%2018h3v3h-3zM6%2018h3v3h-3zM9%2018h3v3h-3zM3%2021h3v3h-3zM6%2021h3v3h-3zM9%2021h3v3h-3zM0%2024h3v3h-3zM3%2024h3v3h-3zM6%2024h3v3h-3zM9%2024h3v3h-3zM3%2027h3v3h-3zM9%2027h3v3h-3zM0%2030h3v3h-3zM3%2030h3v3h-3zM6%2030h3v3h-3zM9%2030h3v3h-3zM3%2033h3v3h-3zM9%2033h3v3h-3zM0%2036h3v3h-3zM3%2036h3v3h-3zM6%2036h3v3h-3zM3%2039h3v3h-3zM9%2039h3v3h-3zM0%2042h3v3h-3zM6%2042h3v3h-3zM9%2042h3v3h-3zM3%2045h3v3h-3zM9%2045h3v3h-3zM0%2048h3v3h-3zM6%2048h3v3h-3zM3%2051h3v3h-3zM9%2051h3v3h-3zM0%2054h3v3h-3zM6%2054h3v3h-3zM3%2057h3v3h-3zM9%2057h3v3h-3zM0%2060h3v3h-3zM6%2060h3v3h-3zM0%2066h3v3h-3zM6%2066h3v3h-3zM0%2072h3v3h-3zM6%2078h3v3h-3z%22/%3E%3C/svg%3E");
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: top left;
+  mask-position: top left;
+  -webkit-mask-size: 12px 84px;
+  mask-size: 12px 84px;
 }
 
 .prose {

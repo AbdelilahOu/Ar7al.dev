@@ -26,15 +26,15 @@
 >
   {#if showImage && project.cover}
     <div
-      class="overflow-hidden rounded-md border border-line"
+      class="aspect-[16/10] w-full max-w-lg overflow-hidden rounded-md border border-line"
       style:view-transition-name="project-{project.slug}-image"
     >
       <ThemedImage
         src={project.cover}
         light={project.coverLight}
         alt={project.imageAlt ?? `Screenshot of ${project.title}`}
-        sizes="(min-width: 50rem) 42rem, calc(100vw - 2rem)"
-        class="h-auto w-full transition-transform duration-500 group-hover:scale-[1.015]"
+        sizes="(min-width: 34rem) 32rem, calc(100vw - 2rem)"
+        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
         eager={eagerImage}
       />
     </div>

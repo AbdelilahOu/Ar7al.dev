@@ -175,17 +175,28 @@
       Mahalli</a
     >.
   </p>
-  <p class="text-sm text-ink-soft md:text-base">
-    Currently working at
-    <a
-      href="https://dev-up.io/"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink-mute"
-    >
-      DEV-UP
-    </a>.
-  </p>
+  <div class="space-y-1.5 text-sm text-ink-soft md:text-base">
+    <p>
+      Currently working at
+      <a
+        href="https://dev-up.io/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink-mute"
+      >
+        DEV-UP</a
+      >.
+    </p>
+    <p class="flex items-center gap-2.5">
+      <span class="relative flex size-2 shrink-0" aria-hidden="true">
+        <span
+          class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:animate-none"
+        ></span>
+        <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
+      </span>
+      Open to new opportunities · Morocco or remote
+    </p>
+  </div>
 </section>
 
 <div class="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-4">

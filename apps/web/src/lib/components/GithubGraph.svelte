@@ -43,6 +43,11 @@
   let popoverWidth = $state(0);
   let scrollLeft = $state(0);
   let hoveredMonth: number | null = $state(null);
+  let revealedKeys: Set<number> = $state(new Set());
+  let daysDone = $state(false);
+  let outlineReady = $state(false);
+  let popoverReady = $state(false);
+  let hasAnimated = false;
 
   let currentMonth = $derived(props.year === today.getFullYear() ? today.getMonth() : 11);
   let activeMonth = $derived(hoveredMonth ?? currentMonth);
@@ -125,7 +130,13 @@
     return "fill-gh-4";
   }
 
+  function isDayRevealed(index: number, contributions: number): boolean {
+    if (contributions <= 0) return true;
+    return daysDone || revealedKeys.has(index);
+  }
+
   function handlePointerOver(event: PointerEvent): void {
+    if (!outlineReady) return;
     const month = (event.target as Element).getAttribute("data-month");
     if (month !== null) hoveredMonth = Number(month);
   }
@@ -140,6 +151,74 @@
     const target = Math.min(Math.max(center - (rootWidth - popoverRoom) / 2, 0), maxScroll);
     scrollContainer.scrollLeft = target;
     scrollLeft = target;
+
+    if (hasAnimated || !props.data) return;
+    hasAnimated = true;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const visibleActive: number[] = [];
+    const offscreenActive: number[] = [];
+
+    for (let i = 0; i < days.length; i++) {
+      if (days[i].contributions <= 0) continue;
+      const xStart = (days[i].col * PITCH + PAD) * scale - target;
+      const xEnd = ((days[i].col + 1) * PITCH + PAD) * scale - target;
+      if (xEnd >= 0 && xStart <= rootWidth) visibleActive.push(i);
+      else offscreenActive.push(i);
+    }
+
+    if (reducedMotion || visibleActive.length === 0) {
+      daysDone = true;
+      outlineReady = true;
+      popoverReady = true;
+      return;
+    }
+
+    // Off-screen days start filled so the visible window animates right away
+    const revealed = new Set<number>(offscreenActive);
+    revealedKeys = new Set(revealed);
+
+    const totalDuration = Math.min(1100, Math.max(500, visibleActive.length * 18));
+    let startTime = 0;
+    let rafId = 0;
+    let outlineTimer: ReturnType<typeof setTimeout> | undefined;
+    let popoverTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const step = (now: number) => {
+      if (!startTime) startTime = now;
+      const progress = Math.min((now - startTime) / totalDuration, 1);
+      const count = Math.ceil(progress * visibleActive.length);
+      let changed = false;
+      for (let k = 0; k < count; k++) {
+        const idx = visibleActive[k];
+        if (!revealed.has(idx)) {
+          revealed.add(idx);
+          changed = true;
+        }
+      }
+      if (changed) revealedKeys = new Set(revealed);
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        daysDone = true;
+        outlineTimer = setTimeout(() => {
+          outlineReady = true;
+          popoverTimer = setTimeout(() => {
+            popoverReady = true;
+          }, 320);
+        }, 120);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (outlineTimer) clearTimeout(outlineTimer);
+      if (popoverTimer) clearTimeout(popoverTimer);
+      if (!popoverReady) hasAnimated = false;
+    };
   });
 </script>
 
@@ -163,7 +242,8 @@
       onpointerover={handlePointerOver}
       onpointerleave={() => (hoveredMonth = null)}
     >
-      {#each days as day}
+      {#each days as day, i}
+        {@const revealed = isDayRevealed(i, day.contributions)}
         <rect
           x={day.col * PITCH}
           y={day.row * PITCH}
@@ -171,29 +251,31 @@
           height={TILE}
           rx="1.5"
           data-month={day.month}
-          class="transition-opacity duration-200 {tileColor(day.contributions)} {day.month !==
-          activeMonth
-            ? 'opacity-35'
-            : ''}"
+          class="transition-[fill,opacity] duration-200 {revealed
+            ? tileColor(day.contributions)
+            : 'fill-raised'} {outlineReady && day.month !== activeMonth ? 'opacity-35' : ''}"
         />
       {/each}
-      <path
-        d={months[activeMonth].outline}
-        fill="none"
-        stroke-width="1"
-        stroke-linejoin="round"
-        pointer-events="none"
-        class="stroke-ink"
-      />
+      {#if outlineReady}
+        <path
+          d={months[activeMonth].outline}
+          pathLength="1"
+          fill="none"
+          stroke-width="1"
+          stroke-linejoin="round"
+          pointer-events="none"
+          class="gh-outline stroke-ink"
+        />
+      {/if}
     </svg>
   </div>
 
-  {#if rootHeight > 0}
+  {#if rootHeight > 0 && popoverReady}
     <div
       class="pointer-events-none absolute top-1/2 z-10 -translate-y-1/2 whitespace-nowrap rounded-md border border-line bg-page px-3 py-2 text-xs shadow-lg"
       style="left: {popoverLeft}px"
       bind:offsetWidth={popoverWidth}
-      transition:fade={{ duration: 150 }}
+      transition:fade={{ duration: 200 }}
     >
       <p class="font-medium text-ink">{MONTHS[activeMonth]} {props.year}</p>
       <p class="mt-0.5 text-ink-soft">
@@ -203,3 +285,26 @@
     </div>
   {/if}
 </div>
+
+<style>
+  .gh-outline {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: gh-draw 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes gh-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gh-outline {
+      animation: none;
+    }
+  }
+</style>
