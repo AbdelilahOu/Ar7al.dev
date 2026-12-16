@@ -59,6 +59,17 @@ const iconFiles: Record<string, string> = {
   "go-sql-driver/mysql": "mysql.svg",
   "modernc.org/sqlite": "sqlite.svg",
   "nuxt i18n": "nuxtjs.svg",
+  "cloudflare workers": "cloudflare-workers.svg",
+  workers: "cloudflare-workers.svg",
+  "workers ai": "workers-ai.svg",
+  queues: "cloudflare-queues.svg",
+  "cloudflare queues": "cloudflare-queues.svg",
+  vectorize: "cloudflare-vectorize.svg",
+  "cloudflare vectorize": "cloudflare-vectorize.svg",
+  d1: "cloudflare-d1.svg",
+  "cloudflare d1": "cloudflare-d1.svg",
+  r2: "cloudflare-r2.svg",
+  "cloudflare r2": "cloudflare-r2.svg",
 };
 
 const monoIcons = new Set([
