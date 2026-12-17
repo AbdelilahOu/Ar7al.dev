@@ -1,5 +1,13 @@
 declare global {
-  namespace App {}
+  namespace App {
+    interface Platform {
+      env: {
+        API: {
+          fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
+        };
+      };
+    }
+  }
 }
 
 export {};

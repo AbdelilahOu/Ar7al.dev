@@ -1,6 +1,5 @@
 <script lang="ts">
   import ContactLinks from "$lib/components/ContactLinks.svelte";
-  import { client } from "$lib/orpc";
   import { SITE_ORIGIN } from "$lib/site";
 
   const title = "Contact — Abdelilah Ouaadouch";
@@ -41,14 +40,26 @@
     errorMessage = "";
 
     try {
-      await client.contact.send({
-        role,
-        name: name.trim(),
-        email: email.trim(),
-        company: company.trim() || undefined,
-        message: message.trim(),
-        website,
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          role,
+          name: name.trim(),
+          email: email.trim(),
+          company: company.trim() || undefined,
+          message: message.trim(),
+          website,
+        }),
       });
+
+      if (!response.ok) {
+        const data = (await response.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(
+          data?.error ||
+            "Could not send your message right now. Please try again or email me@ar7al.dev.",
+        );
+      }
 
       status = "sent";
       name = "";

@@ -5,34 +5,12 @@ import { RPCHandler } from "@orpc/server/fetch";
 import { ZodToJsonSchemaConverter } from "@orpc/zod/zod4";
 import { createContext } from "@portfolio/api/context";
 import { appRouter } from "@portfolio/api/routers/index";
-import { env } from "cloudflare:workers";
 import { Hono } from "hono";
-import { cors } from "hono/cors";
 import { logger } from "hono/logger";
 
 const app = new Hono();
 
-const allowedOrigins = new Set(
-  [...(env.CORS_ORIGINS ?? "").split(","), "https://ar7al.dev", "https://www.ar7al.dev"]
-    .map((o) =>
-      o
-        .trim()
-        .replace(/^["']|["']$/g, "")
-        .replace(/\/+$/, ""),
-    )
-    .filter(Boolean),
-);
-
 app.use(logger());
-app.use(
-  "/*",
-  cors({
-    origin: (origin) => (allowedOrigins.has(origin) ? origin : ""),
-    allowMethods: ["GET", "POST", "OPTIONS"],
-    allowHeaders: ["Content-Type", "Authorization"],
-    credentials: true,
-  }),
-);
 
 export const apiHandler = new OpenAPIHandler(appRouter, {
   plugins: [

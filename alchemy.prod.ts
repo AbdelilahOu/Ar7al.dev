@@ -27,12 +27,11 @@ export const server = await Worker("server", {
   cwd: "apps/server",
   name: "api-portfolio",
   adopt: true,
-  domains: ["api.ar7al.dev"],
+  url: false,
   entrypoint: "src/index.ts",
   compatibility: "node",
   bindings: {
     GH_TOKEN: alchemy.secret(process.env.GH_TOKEN!),
-    CORS_ORIGINS: alchemy.env.CORS_ORIGINS!,
     EMAIL: email,
     CONTACT_RATE_LIMIT: contactRateLimit,
   },
@@ -52,7 +51,7 @@ export const web = await SvelteKit("web", {
     run_worker_first: true,
   },
   bindings: {
-    PUBLIC_SERVER_URL: alchemy.env.PUBLIC_SERVER_URL!,
+    API: server,
   },
 });
 
@@ -138,6 +137,6 @@ await alchemy.run("edge-rules", async (scope) => {
 });
 
 console.log(`Web    -> ${web.url}`);
-console.log(`Server -> ${server.url}`);
+console.log("Server -> private (service binding)");
 
 await app.finalize();

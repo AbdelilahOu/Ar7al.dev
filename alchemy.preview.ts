@@ -14,11 +14,8 @@ if (!previewId) {
   throw new Error("ALCHEMY_PREVIEW_ID is required to deploy or destroy a preview.");
 }
 
-const WORKERS_DEV_SUBDOMAIN = "ar7al";
-
 const webName = `portfolio-pr-${previewId}`;
 const serverName = `api-portfolio-pr-${previewId}`;
-const webUrl = `https://${webName}.${WORKERS_DEV_SUBDOMAIN}.workers.dev`;
 
 const app = await alchemy("Personal-website", {
   password: alchemy.env.SECRET_PASSPHRASE!,
@@ -42,12 +39,11 @@ export const server = await Worker("server", {
   cwd: "apps/server",
   name: serverName,
   adopt: true,
-  url: true,
+  url: false,
   entrypoint: "src/index.ts",
   compatibility: "node",
   bindings: {
     GH_TOKEN: alchemy.secret(process.env.GH_TOKEN!),
-    CORS_ORIGINS: webUrl,
     EMAIL: email,
     CONTACT_RATE_LIMIT: contactRateLimit,
   },
@@ -67,15 +63,18 @@ export const web = await SvelteKit("web", {
     run_worker_first: true,
   },
   bindings: {
-    PUBLIC_SERVER_URL: server.url!,
+    API: server,
   },
 });
 
 console.log(`Web    -> ${web.url}`);
-console.log(`Server -> ${server.url}`);
+console.log("Server -> private (service binding)");
 
 if (process.env.GITHUB_OUTPUT) {
-  appendFileSync(process.env.GITHUB_OUTPUT, `web_url=${web.url}\nserver_url=${server.url}\n`);
+  appendFileSync(
+    process.env.GITHUB_OUTPUT,
+    `web_url=${web.url}\nserver_url=private (service binding)\n`,
+  );
 }
 
 await app.finalize();
