@@ -7,6 +7,7 @@
     { href: "/projects", label: "Projects" },
     { href: "/career", label: "Career" },
     { href: "/blog", label: "Blog" },
+    { href: "/contact", label: "Contact" },
   ];
 </script>
 

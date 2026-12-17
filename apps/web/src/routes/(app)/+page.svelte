@@ -187,14 +187,23 @@
         DEV-UP</a
       >.
     </p>
-    <p class="flex items-center gap-2.5">
-      <span class="relative flex size-2 shrink-0" aria-hidden="true">
+    <p>
+      <a
+        href="/contact"
+        class="group inline-flex items-center gap-2.5 text-ink-soft transition-colors hover:text-ink"
+      >
+        <span class="relative flex size-2 shrink-0" aria-hidden="true">
+          <span
+            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:animate-none"
+          ></span>
+          <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
+        </span>
         <span
-          class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:animate-none"
-        ></span>
-        <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
-      </span>
-      Open to new opportunities · Morocco or remote
+          class="underline decoration-line underline-offset-4 transition-colors group-hover:decoration-ink-mute"
+        >
+          Open to new opportunities · Morocco or remote
+        </span>
+      </a>
     </p>
   </div>
 </section>

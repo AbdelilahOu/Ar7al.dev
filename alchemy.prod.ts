@@ -1,5 +1,5 @@
 import alchemy from "alchemy";
-import { Ruleset, SvelteKit, Worker } from "alchemy/cloudflare";
+import { EmailSender, RateLimit, Ruleset, SvelteKit, Worker } from "alchemy/cloudflare";
 import { config } from "dotenv";
 
 config({ path: "./.env" });
@@ -8,6 +8,19 @@ config({ path: "./apps/server/.env" });
 
 const app = await alchemy("Personal-website", {
   password: alchemy.env.SECRET_PASSPHRASE!,
+});
+
+const email = EmailSender({
+  destinationAddress: "me@ar7al.dev",
+  allowedSenderAddresses: ["contact@ar7al.dev"],
+});
+
+const contactRateLimit = RateLimit({
+  namespace_id: 1001,
+  simple: {
+    limit: 5,
+    period: 60,
+  },
 });
 
 export const server = await Worker("server", {
@@ -20,6 +33,8 @@ export const server = await Worker("server", {
   bindings: {
     GH_TOKEN: alchemy.secret(process.env.GH_TOKEN!),
     CORS_ORIGINS: alchemy.env.CORS_ORIGINS!,
+    EMAIL: email,
+    CONTACT_RATE_LIMIT: contactRateLimit,
   },
   dev: {
     port: 3000,

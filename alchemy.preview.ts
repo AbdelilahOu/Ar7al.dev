@@ -1,7 +1,7 @@
 import { appendFileSync } from "node:fs";
 
 import alchemy from "alchemy";
-import { SvelteKit, Worker } from "alchemy/cloudflare";
+import { EmailSender, RateLimit, SvelteKit, Worker } from "alchemy/cloudflare";
 import { config } from "dotenv";
 
 config({ path: "./.env" });
@@ -25,6 +25,19 @@ const app = await alchemy("Personal-website", {
   stage: `pr-${previewId}`,
 });
 
+const email = EmailSender({
+  destinationAddress: "me@ar7al.dev",
+  allowedSenderAddresses: ["contact@ar7al.dev"],
+});
+
+const contactRateLimit = RateLimit({
+  namespace_id: 1001,
+  simple: {
+    limit: 5,
+    period: 60,
+  },
+});
+
 export const server = await Worker("server", {
   cwd: "apps/server",
   name: serverName,
@@ -35,6 +48,8 @@ export const server = await Worker("server", {
   bindings: {
     GH_TOKEN: alchemy.secret(process.env.GH_TOKEN!),
     CORS_ORIGINS: webUrl,
+    EMAIL: email,
+    CONTACT_RATE_LIMIT: contactRateLimit,
   },
   dev: {
     port: 3000,
