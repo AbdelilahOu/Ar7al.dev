@@ -100,7 +100,16 @@ export const send = procedure
         html,
       });
     } catch (error) {
-      console.error("Cloudflare Email Sending failed:", error);
+      const details =
+        error instanceof Error
+          ? {
+              name: error.name,
+              message: error.message,
+              code: (error as { code?: unknown }).code,
+              cause: (error as { cause?: unknown }).cause,
+            }
+          : { raw: String(error) };
+      console.error("Cloudflare Email Sending failed:", JSON.stringify(details));
       throw new ORPCError("INTERNAL_SERVER_ERROR", {
         message: "Could not send your message right now. Please try again or email me@ar7al.dev.",
       });
