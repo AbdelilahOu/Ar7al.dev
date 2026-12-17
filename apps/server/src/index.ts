@@ -12,11 +12,22 @@ import { logger } from "hono/logger";
 
 const app = new Hono();
 
+const allowedOrigins = new Set(
+  [...(env.CORS_ORIGINS ?? "").split(","), "https://ar7al.dev", "https://www.ar7al.dev"]
+    .map((o) =>
+      o
+        .trim()
+        .replace(/^["']|["']$/g, "")
+        .replace(/\/+$/, ""),
+    )
+    .filter(Boolean),
+);
+
 app.use(logger());
 app.use(
   "/*",
   cors({
-    origin: env.CORS_ORIGINS.split(",").map((o) => o.trim()),
+    origin: (origin) => (allowedOrigins.has(origin) ? origin : ""),
     allowMethods: ["GET", "POST", "OPTIONS"],
     allowHeaders: ["Content-Type", "Authorization"],
     credentials: true,
