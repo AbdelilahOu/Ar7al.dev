@@ -26,7 +26,7 @@ const app = await alchemy("Personal-website", {
 });
 
 const email = EmailSender({
-  destinationAddress: "me@ar7al.dev",
+  destinationAddress: "abdelilah4dev@gmail.com",
   allowedSenderAddresses: ["contact@ar7al.dev"],
 });
 

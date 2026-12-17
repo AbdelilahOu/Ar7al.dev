@@ -93,7 +93,7 @@ export const send = procedure
     try {
       await env.EMAIL.send({
         from: "contact@ar7al.dev",
-        to: "me@ar7al.dev",
+        to: "abdelilah4dev@gmail.com",
         replyTo: input.email,
         subject,
         text,
