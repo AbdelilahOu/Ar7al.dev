@@ -5,7 +5,7 @@ companyWebsite: https://dev-up.io/
 companyUrl: https://www.linkedin.com/company/80668205/
 logo: /logos/dev-up.png
 type: Full-time
-description: "Small remote team shipping client backends in Go and TypeScript, a voice-to-issue AI inspection agent for a Dutch property firm, and 4 Expo apps to the App Store and Play Store."
+description: "Remote team shipping client backends in Go and TypeScript, a voice-to-issue AI inspection agent for a Dutch property firm, and 4 Expo apps to the App Store and Play Store."
 startDate: "2025-04"
 endDate: null
 updatedAt: "2026-12-16"
@@ -18,7 +18,7 @@ technologies:
   - Next.js
   - Expo
   - AI-Agents
-intro: "I work on a small remote team building client products end to end. Because the team is lean, I own features across the stack: Go and TypeScript backends on PostgreSQL, Next.js frontends, and Expo mobile apps."
+intro: "I work on a remote team building client products end to end. Because the team is lean, I own features across the stack: Go and TypeScript backends on PostgreSQL, Next.js frontends, and Expo mobile apps."
 work:
   - name: Voice-and-photo AI inspection agent
     summary: "For a large Dutch property-management company, on-site inspectors used to type up and sort every issue by hand during walkthroughs. I built a mobile flow where they just talk and snap photos of each area; the transcript and photos go to a backend AI agent that creates, labels, and categorizes the issues."
