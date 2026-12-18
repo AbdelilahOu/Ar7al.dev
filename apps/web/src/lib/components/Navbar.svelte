@@ -24,8 +24,11 @@
     </a>
   {/each}
   <a
-    href="/contact"
-    class="group relative inline-block -rotate-2 whitespace-nowrap font-medium text-ink transition-transform duration-200 hover:rotate-0"
+    href="/hire-me"
+    class="group relative inline-block -rotate-2 whitespace-nowrap transition-[color,transform] duration-200 hover:rotate-0 {page
+      .url.pathname === '/hire-me'
+      ? 'text-ink'
+      : 'text-ink-soft hover:text-ink'}"
   >
     Hire me
     <svg

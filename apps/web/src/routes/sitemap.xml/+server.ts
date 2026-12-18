@@ -58,7 +58,7 @@ export async function GET() {
   urls.push(urlEntry(`${origin}/blog`, latestPost));
   urls.push(urlEntry(`${origin}/projects`, latestProject));
   urls.push(urlEntry(`${origin}/career`, latestExperience));
-  urls.push(urlEntry(`${origin}/contact`, "2026-12-17"));
+  urls.push(urlEntry(`${origin}/hire-me`, "2026-12-18"));
 
   for (const post of posts) {
     urls.push(

@@ -189,7 +189,7 @@
     </p>
     <p>
       <a
-        href="/contact"
+        href="/hire-me"
         class="group inline-flex items-center gap-2.5 text-ink-soft transition-colors hover:text-ink"
       >
         <span class="relative flex size-2 shrink-0" aria-hidden="true">
