@@ -3,9 +3,9 @@
   import OgFrame from "./OgFrame.svelte";
 </script>
 
-<OgFrame label="Contact" path="ar7al.dev/contact">
+<OgFrame label="Hire me" path="ar7al.dev/hire-me">
   <div style="display: flex; {serif} font-size: 64px; line-height: 1.05; color: {colors.ink};">
-    Get in touch
+    Hire me
   </div>
 
   <div

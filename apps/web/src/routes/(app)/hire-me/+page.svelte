@@ -2,11 +2,11 @@
   import ContactLinks from "$lib/components/ContactLinks.svelte";
   import { SITE_ORIGIN } from "$lib/site";
 
-  const title = "Contact — Abdelilah Ouaadouch";
+  const title = "Hire Me — Abdelilah Ouaadouch | Senior Go & TypeScript Backend Engineer";
   const description =
-    "Get in touch with Abdelilah Ouaadouch about senior Go & TypeScript backend roles, contracts, freelance projects, or technical advisory. Based in Morocco, available remotely.";
-  const url = `${SITE_ORIGIN}/contact`;
-  const image = `${SITE_ORIGIN}/contact/social.png`;
+    "Hire Abdelilah Ouaadouch for senior Go & TypeScript backend roles, contracts, freelance projects, or technical advisory. Based in Morocco, available remotely.";
+  const url = `${SITE_ORIGIN}/hire-me`;
+  const image = `${SITE_ORIGIN}/hire-me/social.png`;
   const personId = `${SITE_ORIGIN}#person`;
   const websiteId = `${SITE_ORIGIN}#website`;
   const webpageId = `${url}#webpage`;
@@ -161,7 +161,7 @@
           {
             "@type": "ListItem",
             position: 2,
-            name: "Contact",
+            name: "Hire me",
             item: url,
           },
         ],
@@ -172,9 +172,9 @@
 
 <header class="space-y-4">
   <h1 class="font-display text-5xl italic text-ink md:text-6xl">
-    Contact
+    Hire me
     <span class="mt-1 block font-mono text-xl not-italic normal-case text-ink-soft md:text-2xl">
-      Send a message
+      Let's work together
     </span>
   </h1>
   <p class="flex items-center gap-2.5 text-sm text-ink-soft md:text-base">
