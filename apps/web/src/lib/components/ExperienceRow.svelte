@@ -2,7 +2,8 @@
   import CompanyLogo from "$lib/components/CompanyLogo.svelte";
   import ListRow from "$lib/components/ListRow.svelte";
   import TechList from "$lib/components/TechList.svelte";
-  import { type Experience, formatDateRange } from "$lib/data/experiences";
+  import type { Experience } from "$lib/data/experiences";
+  import { formatDateRange } from "$lib/format";
 
   interface Props {
     experience: Experience;

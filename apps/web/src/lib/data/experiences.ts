@@ -28,26 +28,23 @@ export interface Experience extends ExperienceMetadata {
 }
 
 export function getExperiences(): Experience[] {
-  const paths = import.meta.glob<{ metadata: ExperienceMetadata }>("/src/content/career/*.md", {
+  const paths = import.meta.glob<ExperienceMetadata>("/src/content/career/*.md", {
     eager: true,
+    import: "metadata",
   });
 
   const experiences: Experience[] = [];
 
   for (const path in paths) {
-    const file = paths[path];
+    const metadata = paths[path];
     const slug = path.split("/").pop()?.replace(".md", "") ?? "";
 
-    if (file && typeof file === "object" && "metadata" in file && slug) {
-      const metadata = file.metadata as ExperienceMetadata;
-
-      if (metadata.published) {
-        experiences.push({
-          ...metadata,
-          endDate: metadata.endDate ?? null,
-          slug,
-        });
-      }
+    if (metadata && slug && metadata.published) {
+      experiences.push({
+        ...metadata,
+        endDate: metadata.endDate ?? null,
+        slug,
+      });
     }
   }
 
@@ -81,32 +78,4 @@ export function getExperienceBySlug(slug: string): Experience | undefined {
   return getExperiences().find((e) => e.slug === slug);
 }
 
-export function formatDateRange(startDate: string, endDate: string | null): string {
-  const start = new Date(startDate);
-  const end = endDate ? new Date(endDate) : new Date();
-
-  const startStr = start.toLocaleDateString("en-US", { month: "short", year: "numeric" });
-  const endStr = endDate
-    ? end.toLocaleDateString("en-US", { month: "short", year: "numeric" })
-    : "Present";
-
-  return `${startStr} - ${endStr}`;
-}
-
-export function calculateDuration(startDate: string, endDate: string | null): string {
-  const start = new Date(startDate);
-  const end = endDate ? new Date(endDate) : new Date();
-
-  const months =
-    (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
-  const years = Math.floor(months / 12);
-  const remainingMonths = months % 12;
-
-  if (years === 0) {
-    return `${remainingMonths} mo${remainingMonths !== 1 ? "s" : ""}`;
-  } else if (remainingMonths === 0) {
-    return `${years} yr${years !== 1 ? "s" : ""}`;
-  } else {
-    return `${years} yr${years !== 1 ? "s" : ""} ${remainingMonths} mo${remainingMonths !== 1 ? "s" : ""}`;
-  }
-}
+export { calculateDuration, formatDateRange } from "$lib/format";
