@@ -8,6 +8,7 @@ declare global {
       };
     }
   }
+  const __IS_PREVIEW__: boolean;
 }
 
 export {};

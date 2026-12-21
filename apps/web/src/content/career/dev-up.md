@@ -6,6 +6,7 @@ companyUrl: https://www.linkedin.com/company/80668205/
 logo: /logos/dev-up.png
 type: Full-time
 description: "Remote team shipping client backends in Go and TypeScript, a voice-to-issue AI inspection agent for a Dutch property firm, and 4 Expo apps to the App Store and Play Store."
+seoDescription: "Senior Software Engineer at DEV-UP building Go and TypeScript backends, an AI inspection agent, and 4 Expo mobile apps for clients."
 startDate: "2025-04"
 endDate: null
 updatedAt: "2026-12-16"

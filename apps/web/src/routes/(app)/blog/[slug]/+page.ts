@@ -27,6 +27,7 @@ export async function load({ params }) {
       meta: post.metadata,
       cover: postEntry.cover ?? null,
       coverLight: postEntry.coverLight ?? null,
+      wordCount: postEntry.wordCount,
       slug: params.slug,
       relatedPosts,
       relatedProjects,

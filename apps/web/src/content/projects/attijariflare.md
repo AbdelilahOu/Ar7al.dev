@@ -1,8 +1,10 @@
 ---
 title: AttijariFlare
 label: "Solo · Personal tool"
-seoTitle: "AttijariFlare: Personal Finance Tracker for Bank Statements | Abdelilah Ouaadouch"
+seoTitle: "AttijariFlare: Bank Statement Finance Tracker | Ar7al"
 description: "Personal finance tracker that turns monthly Attijariwafa bank PDF statements into a categorized ledger, built entirely on Cloudflare's free tier."
+applicationCategory: FinanceApplication
+operatingSystem: Web
 seoKeywords:
   - personal finance tracker
   - bank statement PDF parser

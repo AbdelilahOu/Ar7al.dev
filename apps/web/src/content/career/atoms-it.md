@@ -5,6 +5,7 @@ companyUrl: https://www.linkedin.com/company/96692614/
 logo: /logos/atoms-it.png
 type: Full-time
 description: "Built the Next.js and Tauri desktop app for Woulouj, an on-premise school management system with RFID attendance, running entirely on the school's local network."
+seoDescription: "Built the Next.js and Tauri desktop app for Woulouj, an on-premise school management system with RFID attendance running on local servers."
 startDate: "2023-01"
 endDate: "2023-04"
 updatedAt: "2026-12-16"

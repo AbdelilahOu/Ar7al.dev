@@ -1,14 +1,26 @@
 <script lang="ts">
   import ContactLinks from "$lib/components/ContactLinks.svelte";
-  import { SITE_ORIGIN } from "$lib/site";
+  import {
+    breadcrumbNode,
+    OG_IMAGE_HEIGHT,
+    OG_IMAGE_TYPE,
+    OG_IMAGE_WIDTH,
+    PERSON_ID,
+    personNode,
+    SITE_EMAIL,
+    SITE_NAME,
+    SITE_ORIGIN,
+    SITE_TWITTER,
+    WEBSITE_ID,
+    websiteNode,
+  } from "$lib/site";
 
-  const title = "Hire Me — Abdelilah Ouaadouch | Senior Go & TypeScript Backend Engineer";
+  const title = "Hire Abdelilah Ouaadouch | Senior Go Backend Engineer";
   const description =
-    "Hire Abdelilah Ouaadouch for senior Go & TypeScript backend roles, contracts, freelance projects, or technical advisory. Based in Morocco, available remotely.";
+    "Hire Abdelilah Ouaadouch for senior Go & TypeScript backend roles, contracts, freelance projects, or technical advisory. Remote or Morocco.";
   const url = `${SITE_ORIGIN}/hire-me`;
   const image = `${SITE_ORIGIN}/hire-me/social.png`;
-  const personId = `${SITE_ORIGIN}#person`;
-  const websiteId = `${SITE_ORIGIN}#website`;
+  const imageAlt = "Hire Abdelilah Ouaadouch — Senior Go and TypeScript Backend Engineer";
   const webpageId = `${url}#webpage`;
   const breadcrumbId = `${url}#breadcrumb`;
 
@@ -57,7 +69,7 @@
         const data = (await response.json().catch(() => null)) as { error?: string } | null;
         throw new Error(
           data?.error ||
-            "Could not send your message right now. Please try again or email me@ar7al.dev.",
+            `Could not send your message right now. Please try again or email ${SITE_EMAIL}.`,
         );
       }
 
@@ -72,7 +84,7 @@
       errorMessage =
         err instanceof Error
           ? err.message
-          : "Something went wrong sending your message. Please email me@ar7al.dev directly.";
+          : `Something went wrong sending your message. Please email ${SITE_EMAIL} directly.`;
     }
   }
 </script>
@@ -87,58 +99,41 @@
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={image} />
-  <meta property="og:site_name" content="Abdelilah Ouaadouch" />
+  <meta property="og:image:type" content={OG_IMAGE_TYPE} />
+  <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+  <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta property="og:site_name" content={SITE_NAME} />
   <meta property="og:locale" content="en_US" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@Abdelilah4dev" />
-  <meta name="twitter:url" content={url} />
+  <meta name="twitter:site" content={SITE_TWITTER} />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={image} />
-  <meta name="twitter:creator" content="@Abdelilah4dev" />
+  <meta name="twitter:image:alt" content={imageAlt} />
+  <meta name="twitter:creator" content={SITE_TWITTER} />
 
   {@html `<${"script"} type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Person",
-        "@id": personId,
-        name: "Abdelilah Ouaadouch",
-        alternateName: "Ar7al",
-        jobTitle: "Senior Backend Engineer",
-        email: "mailto:me@ar7al.dev",
-        url: SITE_ORIGIN,
-        image: `${SITE_ORIGIN}/social.png`,
-        sameAs: [
-          "https://www.linkedin.com/in/ar7al/",
-          "https://github.com/AbdelilahOu",
-          "https://x.com/Abdelilah4dev",
-        ],
-      },
-      {
-        "@type": "WebSite",
-        "@id": websiteId,
-        name: "Abdelilah Ouaadouch - Senior Backend Engineer Portfolio",
-        url: SITE_ORIGIN,
-        publisher: {
-          "@id": personId,
-        },
-      },
+      personNode(),
+      websiteNode(),
       {
         "@type": "ContactPage",
         "@id": webpageId,
         name: title,
-        description: description,
-        url: url,
+        description,
+        url,
+        inLanguage: "en",
         isPartOf: {
-          "@id": websiteId,
+          "@id": WEBSITE_ID,
         },
         about: {
-          "@id": personId,
+          "@id": PERSON_ID,
         },
         mainEntity: {
-          "@id": personId,
+          "@id": PERSON_ID,
         },
         breadcrumb: {
           "@id": breadcrumbId,
@@ -146,26 +141,11 @@
         primaryImageOfPage: {
           "@type": "ImageObject",
           url: image,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": breadcrumbId,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: SITE_ORIGIN,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Hire me",
-            item: url,
-          },
-        ],
-      },
+      breadcrumbNode(breadcrumbId, [{ name: "Hire me", item: url }]),
     ],
   })}</script>`}
 </svelte:head>

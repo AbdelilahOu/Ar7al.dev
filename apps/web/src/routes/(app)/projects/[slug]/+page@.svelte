@@ -7,7 +7,19 @@
   import TechUsageList from "$lib/components/TechUsageList.svelte";
   import ThemedImage from "$lib/components/ThemedImage.svelte";
   import { type Project, type ProjectMetadata, techNames } from "$lib/data/projects";
-  import { SITE_ORIGIN } from "$lib/site";
+  import {
+    breadcrumbNode,
+    OG_IMAGE_HEIGHT,
+    OG_IMAGE_TYPE,
+    OG_IMAGE_WIDTH,
+    PERSON_ID,
+    personNode,
+    SITE_NAME,
+    SITE_ORIGIN,
+    SITE_TWITTER,
+    WEBSITE_ID,
+    websiteNode,
+  } from "$lib/site";
   import type { Post } from "$lib/types";
   import type { Picture } from "@sveltejs/enhanced-img";
   import type { Component } from "svelte";
@@ -27,6 +39,7 @@
   let meta = $derived(props.data.meta);
   let url = $derived(`${SITE_ORIGIN}/projects/${props.data.slug}`);
   let image = $derived(`${SITE_ORIGIN}/projects/${props.data.slug}/social.png`);
+  let imageAlt = $derived(meta.imageAlt ?? `${meta.title} — software project by ${SITE_NAME}`);
   let coverImage = $derived(
     props.data.cover && {
       "@type": "ImageObject",
@@ -36,13 +49,11 @@
       caption: meta.imageAlt ?? `Screenshot of ${meta.title}`,
     },
   );
-  let title = $derived(meta.seoTitle ?? `${meta.title} - Abdelilah Ouaadouch`);
+  let title = $derived(meta.seoTitle ?? `${meta.title} | Ar7al`);
   let description = $derived(meta.seoDescription ?? meta.description);
   let keywords = $derived(
     meta.seoKeywords && meta.seoKeywords.length > 0 ? meta.seoKeywords : techNames(meta.tech),
   );
-  let personId = $derived(`${SITE_ORIGIN}#person`);
-  let websiteId = $derived(`${SITE_ORIGIN}#website`);
   let webpageId = $derived(`${url}#webpage`);
   let breadcrumbId = $derived(`${url}#breadcrumb`);
   let projectId = $derived(`${url}#software`);
@@ -70,86 +81,68 @@
   <meta name="description" content={description} />
   <link rel="canonical" href={url} />
 
-  <meta property="og:type" content="article" />
+  <meta property="og:type" content="website" />
   <meta property="og:url" content={url} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={image} />
-  <meta property="og:site_name" content="Abdelilah Ouaadouch" />
+  <meta property="og:image:type" content={OG_IMAGE_TYPE} />
+  <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+  <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta property="og:site_name" content={SITE_NAME} />
   <meta property="og:locale" content="en_US" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@Abdelilah4dev" />
-  <meta name="twitter:url" content={url} />
+  <meta name="twitter:site" content={SITE_TWITTER} />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={image} />
-  <meta name="twitter:creator" content="@Abdelilah4dev" />
+  <meta name="twitter:image:alt" content={imageAlt} />
+  <meta name="twitter:creator" content={SITE_TWITTER} />
 
   {@html `<${"script"} type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
+      personNode(),
+      websiteNode(),
       {
-        "@type": "Person",
-        "@id": personId,
-        name: "Abdelilah Ouaadouch",
-        alternateName: "Ar7al",
-        jobTitle: "Senior Backend Engineer",
-        url: `${SITE_ORIGIN}`,
-        image: `${SITE_ORIGIN}/social.png`,
-        sameAs: [
-          "https://www.linkedin.com/in/ar7al/",
-          "https://github.com/AbdelilahOu",
-          "https://x.com/Abdelilah4dev",
-        ],
-      },
-      {
-        "@type": "WebSite",
-        "@id": websiteId,
-        name: "Abdelilah Ouaadouch - Senior Backend Engineer Portfolio",
-        url: `${SITE_ORIGIN}`,
-        publisher: {
-          "@id": personId,
-        },
-      },
-      {
-        "@type": "SoftwareApplication",
+        "@type": meta.github
+          ? ["SoftwareApplication", "SoftwareSourceCode"]
+          : "SoftwareApplication",
         "@id": projectId,
         name: meta.title,
-        description: description,
+        description,
         ...(coverImage && { image: coverImage, screenshot: coverImage }),
-        applicationCategory: "DeveloperApplication",
-        operatingSystem: "Cross-platform",
-        url: url,
+        applicationCategory: meta.applicationCategory ?? "DeveloperApplication",
+        operatingSystem: meta.operatingSystem ?? "Cross-platform",
+        url,
+        inLanguage: "en",
         author: {
-          "@id": personId,
+          "@id": PERSON_ID,
         },
         creator: {
-          "@id": personId,
+          "@id": PERSON_ID,
         },
         dateCreated: meta.createdAt,
         ...(meta.updatedAt ? { dateModified: meta.updatedAt } : {}),
-        softwareRequirements: techNames(meta.tech),
-        keywords: keywords,
+        programmingLanguage: techNames(meta.tech),
+        keywords,
         ...(meta.github ? { codeRepository: meta.github } : {}),
         ...(meta.web ? { sameAs: [meta.web] } : {}),
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
       },
       {
         "@type": "WebPage",
         "@id": webpageId,
         name: title,
-        description: description,
-        url: url,
+        description,
+        url,
+        inLanguage: "en",
         isPartOf: {
-          "@id": websiteId,
+          "@id": WEBSITE_ID,
         },
         about: {
-          "@id": personId,
+          "@id": PERSON_ID,
         },
         mainEntity: {
           "@id": projectId,
@@ -160,32 +153,14 @@
         primaryImageOfPage: coverImage ?? {
           "@type": "ImageObject",
           url: image,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": breadcrumbId,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_ORIGIN}`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Projects",
-            item: `${SITE_ORIGIN}/projects`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: meta.title,
-            item: url,
-          },
-        ],
-      },
+      breadcrumbNode(breadcrumbId, [
+        { name: "Projects", item: `${SITE_ORIGIN}/projects` },
+        { name: meta.title, item: url },
+      ]),
     ],
   })}</script>`}
 </svelte:head>
@@ -194,7 +169,7 @@
   <div class="m-auto w-full max-w-3xl">
     <BackLink href="/projects" label="Projects" />
 
-    <div class="space-y-12">
+    <main class="space-y-12">
       <header class="space-y-4">
         <h1
           class="w-fit font-display text-4xl leading-tight italic text-ink md:text-5xl"
@@ -246,10 +221,10 @@
       {/if}
 
       <RelatedLinks heading="Related articles & projects" items={relatedItems} />
+    </main>
 
-      <footer class="border-t border-line pt-10">
-        <SignOff message="Thanks for checking this out." />
-      </footer>
-    </div>
+    <footer class="mt-12 border-t border-line pt-10">
+      <SignOff message="Thanks for checking this out." />
+    </footer>
   </div>
 </div>

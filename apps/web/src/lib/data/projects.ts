@@ -18,6 +18,8 @@ export interface ProjectMetadata {
   description: string;
   seoDescription?: string;
   seoKeywords?: string[];
+  applicationCategory?: string;
+  operatingSystem?: string;
   tech: ProjectTech[];
   image?: string;
   imageAlt?: string;

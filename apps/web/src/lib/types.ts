@@ -2,6 +2,7 @@ import type { Picture } from "@sveltejs/enhanced-img";
 
 export interface Post {
   title: string;
+  seoTitle?: string;
   slug: string;
   description: string;
   image?: string;
@@ -15,12 +16,14 @@ export interface Post {
   tags: string[];
   published: boolean;
   postNumber: string;
+  wordCount: number;
   relatedPosts?: string[];
   relatedProjects?: string[];
 }
 
 export interface PostMetadata {
   title: string;
+  seoTitle?: string;
   description: string;
   image?: string;
   imageAlt?: string;

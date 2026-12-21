@@ -14,6 +14,12 @@ export async function GET() {
   const origin = SITE_ORIGIN;
   const posts = getPosts();
 
+  const latestTimestamp = posts.reduce((max, post) => {
+    const time = new Date(post.updatedAt ?? post.date).getTime();
+    return Number.isNaN(time) ? max : Math.max(max, time);
+  }, 0);
+  const lastBuildDate = latestTimestamp > 0 ? new Date(latestTimestamp).toUTCString() : undefined;
+
   const items = posts
     .map((post) => {
       const link = `${origin}/blog/${post.slug}`;
@@ -24,7 +30,7 @@ export async function GET() {
         `<title>${escapeXml(post.title)}</title>` +
         `<link>${escapeXml(link)}</link>` +
         `<guid isPermaLink="true">${escapeXml(link)}</guid>` +
-        `<description>${escapeXml(post.description)}</description>` +
+        `<description>${escapeXml(post.seoDescription ?? post.description)}</description>` +
         `<pubDate>${pubDate}</pubDate>` +
         categories +
         `</item>`
@@ -39,7 +45,8 @@ export async function GET() {
     `<title>Abdelilah Ouaadouch's Blog</title>` +
     `<link>${escapeXml(`${origin}/blog`)}</link>` +
     `<description>Technical articles about Go, Rust, TypeScript, and backend development.</description>` +
-    `<language>en</language>` +
+    `<language>en-us</language>` +
+    (lastBuildDate ? `<lastBuildDate>${lastBuildDate}</lastBuildDate>` : "") +
     `<atom:link href="${escapeXml(`${origin}/rss.xml`)}" rel="self" type="application/rss+xml"/>` +
     items +
     `</channel>` +

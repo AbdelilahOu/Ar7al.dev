@@ -1,8 +1,10 @@
 ---
 title: Cobracase
 label: "Solo · Full-stack"
-seoTitle: "Cobracase: Custom Phone Case E-Commerce Store | Abdelilah Ouaadouch"
+seoTitle: "Cobracase: Custom Phone Case E-Commerce Store | Ar7al"
 description: "Custom phone case store where customers upload an image, place it on their phone model, pick a color, material and finish, and pay with Stripe."
+applicationCategory: ShoppingApplication
+operatingSystem: Web
 seoKeywords:
   - custom phone case ecommerce
   - Next.js Stripe storefront

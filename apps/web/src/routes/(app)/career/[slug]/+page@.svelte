@@ -12,7 +12,20 @@
     type ExperienceMetadata,
     formatDateRange,
   } from "$lib/data/experiences";
-  import { SITE_ORIGIN } from "$lib/site";
+  import {
+    breadcrumbNode,
+    normalizeIsoDate,
+    OG_IMAGE_HEIGHT,
+    OG_IMAGE_TYPE,
+    OG_IMAGE_WIDTH,
+    PERSON_ID,
+    personNode,
+    SITE_NAME,
+    SITE_ORIGIN,
+    SITE_TWITTER,
+    WEBSITE_ID,
+    websiteNode,
+  } from "$lib/site";
   import type { Component } from "svelte";
 
   let props: {
@@ -28,22 +41,12 @@
   let meta = $derived(props.data.meta);
   let url = $derived(`${SITE_ORIGIN}/career/${props.data.slug}`);
   let image = $derived(`${SITE_ORIGIN}/career/${props.data.slug}/social.png`);
-  let title = $derived(`${meta.title} at ${meta.company} - Abdelilah Ouaadouch`);
-  let description = $derived(meta.description);
-  let personId = $derived(`${SITE_ORIGIN}#person`);
-  let websiteId = $derived(`${SITE_ORIGIN}#website`);
+  let imageAlt = $derived(`${meta.title} at ${meta.company} — career experience of ${SITE_NAME}`);
+  let title = $derived(meta.seoTitle ?? `${meta.title} at ${meta.company} | Ar7al`);
+  let description = $derived(meta.seoDescription ?? meta.description);
   let webpageId = $derived(`${url}#webpage`);
   let breadcrumbId = $derived(`${url}#breadcrumb`);
   let roleId = $derived(`${url}#role`);
-  const normalizeDate = (value: string | null) => {
-    if (!value) return undefined;
-    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
-    if (/^\d{4}-\d{2}$/.test(value)) return `${value}-01`;
-    if (/^\d{4}$/.test(value)) return `${value}-01-01`;
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) return undefined;
-    return parsed.toISOString().slice(0, 10);
-  };
 </script>
 
 <svelte:head>
@@ -51,76 +54,60 @@
   <meta name="description" content={description} />
   <link rel="canonical" href={url} />
 
-  <meta property="og:type" content="article" />
+  <meta property="og:type" content="website" />
   <meta property="og:url" content={url} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={image} />
-  <meta property="og:site_name" content="Abdelilah Ouaadouch" />
+  <meta property="og:image:type" content={OG_IMAGE_TYPE} />
+  <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+  <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta property="og:site_name" content={SITE_NAME} />
   <meta property="og:locale" content="en_US" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@Abdelilah4dev" />
-  <meta name="twitter:url" content={url} />
+  <meta name="twitter:site" content={SITE_TWITTER} />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={image} />
-  <meta name="twitter:creator" content="@Abdelilah4dev" />
+  <meta name="twitter:image:alt" content={imageAlt} />
+  <meta name="twitter:creator" content={SITE_TWITTER} />
 
   {@html `<${"script"} type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Person",
-        "@id": personId,
-        name: "Abdelilah Ouaadouch",
-        alternateName: "Ar7al",
-        jobTitle: "Senior Backend Engineer",
-        url: `${SITE_ORIGIN}`,
-        image: `${SITE_ORIGIN}/social.png`,
-        sameAs: [
-          "https://www.linkedin.com/in/ar7al/",
-          "https://github.com/AbdelilahOu",
-          "https://x.com/Abdelilah4dev",
-        ],
-      },
-      {
-        "@type": "WebSite",
-        "@id": websiteId,
-        name: "Abdelilah Ouaadouch - Senior Backend Engineer Portfolio",
-        url: `${SITE_ORIGIN}`,
-        publisher: {
-          "@id": personId,
+      personNode({
+        worksFor: {
+          "@type": "OrganizationRole",
+          "@id": roleId,
+          roleName: meta.title,
+          description,
+          startDate: normalizeIsoDate(meta.startDate),
+          ...(meta.endDate ? { endDate: normalizeIsoDate(meta.endDate) } : {}),
+          worksFor: {
+            "@type": "Organization",
+            name: meta.company,
+            ...(meta.companyWebsite || meta.companyUrl
+              ? { url: meta.companyWebsite ?? meta.companyUrl }
+              : {}),
+            address: meta.location,
+          },
         },
-      },
-      {
-        "@type": "OrganizationRole",
-        "@id": roleId,
-        roleName: meta.title,
-        description: meta.description,
-        startDate: normalizeDate(meta.startDate),
-        ...(meta.endDate ? { endDate: normalizeDate(meta.endDate) } : {}),
-        memberOf: {
-          "@type": "Organization",
-          name: meta.company,
-          ...(meta.companyUrl ? { url: meta.companyUrl } : {}),
-        },
-        location: {
-          "@type": "Place",
-          address: meta.location,
-        },
-      },
+      }),
+      websiteNode(),
       {
         "@type": "WebPage",
         "@id": webpageId,
         name: title,
-        description: description,
-        url: url,
+        description,
+        url,
+        inLanguage: "en",
         isPartOf: {
-          "@id": websiteId,
+          "@id": WEBSITE_ID,
         },
         about: {
-          "@id": personId,
+          "@id": PERSON_ID,
         },
         mainEntity: {
           "@id": roleId,
@@ -131,32 +118,14 @@
         primaryImageOfPage: {
           "@type": "ImageObject",
           url: image,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": breadcrumbId,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_ORIGIN}`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Career",
-            item: `${SITE_ORIGIN}/career`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: `${meta.title} at ${meta.company}`,
-            item: url,
-          },
-        ],
-      },
+      breadcrumbNode(breadcrumbId, [
+        { name: "Career", item: `${SITE_ORIGIN}/career` },
+        { name: `${meta.title} at ${meta.company}`, item: url },
+      ]),
     ],
   })}</script>`}
 </svelte:head>
@@ -165,25 +134,24 @@
   <div class="m-auto w-full max-w-3xl">
     <BackLink href="/career" label="Career" />
 
-    <div class="space-y-12">
+    <main class="space-y-12">
       <header class="space-y-4">
         <div class="flex items-center gap-4">
           <div style:view-transition-name="career-{props.data.slug}-logo">
             <CompanyLogo company={meta.company} logo={meta.logo} mono={meta.logoMono} size="lg" />
           </div>
           <div class="min-w-0">
-            <h1
-              class="w-fit font-display text-4xl leading-tight italic text-ink md:text-5xl"
-              style:view-transition-name="career-{props.data.slug}"
-            >
-              {meta.company}
+            <h1 class="w-fit font-display text-4xl leading-tight italic text-ink md:text-5xl">
+              <span class="block" style:view-transition-name="career-{props.data.slug}">
+                {meta.company}
+              </span>
+              <span
+                class="mt-1 block font-mono text-base not-italic text-ink-soft"
+                style:view-transition-name="career-{props.data.slug}-role"
+              >
+                {meta.title}
+              </span>
             </h1>
-            <p
-              class="mt-1 text-ink-soft"
-              style:view-transition-name="career-{props.data.slug}-role"
-            >
-              {meta.title}
-            </p>
           </div>
         </div>
         <p class="text-sm text-ink-mute">
@@ -228,21 +196,21 @@
           <p class="max-w-2xl leading-8 text-ink-soft">{meta.takeaway}</p>
         </section>
       {/if}
+    </main>
 
-      <footer class="space-y-10 border-t border-line pt-10">
-        <PrevNext
-          label="More roles"
-          previous={props.data.previous && {
-            href: `/career/${props.data.previous.slug}`,
-            title: props.data.previous.company,
-          }}
-          next={props.data.next && {
-            href: `/career/${props.data.next.slug}`,
-            title: props.data.next.company,
-          }}
-        />
-        <SignOff message="Want to know more about this role?" />
-      </footer>
-    </div>
+    <footer class="mt-12 space-y-10 border-t border-line pt-10">
+      <PrevNext
+        label="More roles"
+        previous={props.data.previous && {
+          href: `/career/${props.data.previous.slug}`,
+          title: props.data.previous.company,
+        }}
+        next={props.data.next && {
+          href: `/career/${props.data.next.slug}`,
+          title: props.data.next.company,
+        }}
+      />
+      <SignOff message="Want to know more about this role?" />
+    </footer>
   </div>
 </div>

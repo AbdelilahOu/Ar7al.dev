@@ -48,7 +48,8 @@ export const web = await SvelteKit("web", {
   spa: false,
   assets: {
     not_found_handling: "404-page",
-    run_worker_first: true,
+    html_handling: "drop-trailing-slash",
+    run_worker_first: ["/", "/__data.json", "/api/*"],
   },
   bindings: {
     API: server,

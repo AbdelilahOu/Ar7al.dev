@@ -2,6 +2,7 @@ import type { NumberedItem } from "$lib/components/NumberedList.svelte";
 
 export interface ExperienceMetadata {
   title: string;
+  seoTitle?: string;
   company: string;
   companyWebsite?: string;
   companyUrl?: string;
@@ -9,6 +10,7 @@ export interface ExperienceMetadata {
   logoMono?: boolean;
   type: "Full-time" | "Part-time" | "Contract" | "Internship";
   description: string;
+  seoDescription?: string;
   startDate: string;
   endDate: string | null;
   updatedAt?: string;

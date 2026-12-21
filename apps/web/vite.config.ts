@@ -16,5 +16,8 @@ export default defineConfig({
     sveltekit(),
     sveltekitOG(),
   ],
+  define: {
+    __IS_PREVIEW__: JSON.stringify(Boolean(process.env.ALCHEMY_PREVIEW_ID)),
+  },
   logLevel: "info",
 });
