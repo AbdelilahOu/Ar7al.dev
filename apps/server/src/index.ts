@@ -42,7 +42,7 @@ app.use("/*", async (c, next) => {
   });
 
   if (rpcResult.matched) {
-    return c.newResponse(rpcResult.response.body, rpcResult.response);
+    return c.newResponse(rpcResult.response?.body, rpcResult.response);
   }
 
   const apiResult = await apiHandler.handle(c.req.raw, {
