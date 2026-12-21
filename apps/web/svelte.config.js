@@ -20,7 +20,11 @@ const config = {
     csp: {
       mode: "auto",
       directives: {
-        "script-src": ["self", "https://static.cloudflareinsights.com"],
+        "script-src": [
+          "self",
+          "https://static.cloudflareinsights.com",
+          "sha256-hMQD3g2cqKxS+liJXMWgfht7dmjKhQKRN/Ms21yQoQo=",
+        ],
         "object-src": ["none"],
         "base-uri": ["self"],
       },

@@ -1,4 +1,5 @@
 import { createApiClient } from "$lib/server/api";
+import { SITE_EMAIL } from "$lib/site";
 import { ORPCError } from "@orpc/client";
 import { json } from "@sveltejs/kit";
 
@@ -9,7 +10,7 @@ export const POST: RequestHandler = async ({ request, platform }) => {
   if (!api) {
     return json(
       {
-        error: "Contact service is temporarily unavailable. Please email abdelilah4dev@gmail.com.",
+        error: `Contact service is temporarily unavailable. Please email ${SITE_EMAIL}.`,
       },
       { status: 503 },
     );

@@ -25,6 +25,10 @@
         <img
           src={icon}
           alt=""
+          width={size === "sm" ? 12 : 14}
+          height={size === "sm" ? 12 : 14}
+          loading="lazy"
+          decoding="async"
           class="shrink-0 object-contain {size === 'sm' ? 'size-3' : 'size-3.5'} {isMonoIcon(name)
             ? 'light:invert'
             : ''}"

@@ -7,7 +7,19 @@
   import SkillList from "$lib/components/SkillList.svelte";
   import type { Experience } from "$lib/data/experiences";
   import type { Project } from "$lib/data/projects";
-  import { SITE_ORIGIN } from "$lib/site";
+  import {
+    OG_IMAGE_HEIGHT,
+    OG_IMAGE_TYPE,
+    OG_IMAGE_WIDTH,
+    PERSON_ID,
+    personNode,
+    SITE_HOME_URL,
+    SITE_NAME,
+    SITE_ORIGIN,
+    SITE_TWITTER,
+    WEBSITE_ID,
+    websiteNode,
+  } from "$lib/site";
   import type { ContributionData, Post } from "$lib/types";
 
   let props: {
@@ -20,13 +32,12 @@
     };
   } = $props();
 
-  const title = "Abdelilah Ouaadouch - Senior Go & TypeScript Backend Engineer";
+  const title = "Abdelilah Ouaadouch | Senior Go & TypeScript Engineer";
   const description =
-    "Senior Go and TypeScript backend engineer with 3+ years of experience building production APIs, event-driven systems, MCP developer tools, and cross-platform apps.";
-  const url = `${SITE_ORIGIN}/`;
+    "Senior Go and TypeScript backend engineer building production APIs, event-driven systems, MCP developer tools, and cross-platform apps.";
+  const url = SITE_HOME_URL;
   const image = `${SITE_ORIGIN}/social.png`;
-  const personId = `${SITE_ORIGIN}#person`;
-  const websiteId = `${SITE_ORIGIN}#website`;
+  const imageAlt = "Abdelilah Ouaadouch — Senior Backend Engineer portfolio card";
   const webpageId = `${url}#webpage`;
 
   const languages = ["Go", "Rust", "TypeScript", "JavaScript", "HTML", "CSS"];
@@ -41,6 +52,7 @@
     "Express.js",
     "Tailwind CSS",
   ];
+  const dataAndCloud = ["PostgreSQL", "MySQL", "SQLite", "Kafka", "Cloudflare Workers", "MCP"];
   const tools = ["Docker", "Git", "GitHub", "Postman"];
 </script>
 
@@ -48,47 +60,32 @@
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={url} />
-  <link
-    rel="alternate"
-    type="application/rss+xml"
-    title="Abdelilah Ouaadouch's Blog"
-    href={`${SITE_ORIGIN}/rss.xml`}
-  />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content={url} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={image} />
-  <meta property="og:site_name" content="Abdelilah Ouaadouch" />
+  <meta property="og:image:type" content={OG_IMAGE_TYPE} />
+  <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+  <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta property="og:site_name" content={SITE_NAME} />
   <meta property="og:locale" content="en_US" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@Abdelilah4dev" />
-  <meta name="twitter:url" content={url} />
+  <meta name="twitter:site" content={SITE_TWITTER} />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={image} />
-  <meta name="twitter:creator" content="@Abdelilah4dev" />
+  <meta name="twitter:image:alt" content={imageAlt} />
+  <meta name="twitter:creator" content={SITE_TWITTER} />
 
   {@html `<${"script"} type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Person",
-        "@id": personId,
-        name: "Abdelilah Ouaadouch",
-        alternateName: "Ar7al",
-        jobTitle: "Senior Backend Engineer",
-        description: description,
-        email: "mailto:abdelilah4dev@gmail.com",
-        url: url,
-        image: image,
-        sameAs: [
-          "https://www.linkedin.com/in/ar7al/",
-          "https://github.com/AbdelilahOu",
-          "https://x.com/Abdelilah4dev",
-        ],
+      personNode({
+        description,
         knowsAbout: [
           "Go",
           "Golang",
@@ -110,36 +107,31 @@
           "MySQL",
           "SQLite",
         ],
-      },
-      {
-        "@type": "WebSite",
-        "@id": websiteId,
-        name: "Abdelilah Ouaadouch - Senior Go Backend Engineer Portfolio",
-        url: url,
-        description:
-          "Portfolio and technical blog of Abdelilah Ouaadouch, a senior Go and TypeScript backend engineer building APIs, MCP servers, and backend systems.",
-        publisher: {
-          "@id": personId,
-        },
-      },
+      }),
+      websiteNode(
+        "Portfolio and technical blog of Abdelilah Ouaadouch, a senior Go and TypeScript backend engineer building APIs, MCP servers, and backend systems.",
+      ),
       {
         "@type": "ProfilePage",
         "@id": webpageId,
         name: title,
-        description: description,
-        url: url,
+        description,
+        url,
+        inLanguage: "en",
         isPartOf: {
-          "@id": websiteId,
+          "@id": WEBSITE_ID,
         },
         about: {
-          "@id": personId,
+          "@id": PERSON_ID,
         },
         mainEntity: {
-          "@id": personId,
+          "@id": PERSON_ID,
         },
         primaryImageOfPage: {
           "@type": "ImageObject",
           url: image,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
         },
       },
     ],
@@ -226,7 +218,7 @@
   <div class="flex items-center justify-between">
     <h2 class="font-display text-3xl italic text-ink md:text-4xl">Experience</h2>
     <a href="/career" class="text-sm text-ink-soft transition-colors hover:text-ink">
-      View all {"->"}
+      All experience {"->"}
     </a>
   </div>
   <ul class="group/list space-y-8">
@@ -240,7 +232,7 @@
   <div class="flex items-center justify-between">
     <h2 class="font-display text-3xl italic text-ink md:text-4xl">Featured Projects</h2>
     <a href="/projects" class="text-sm text-ink-soft transition-colors hover:text-ink">
-      View all {"->"}
+      All projects {"->"}
     </a>
   </div>
   <ul class="group/list space-y-8">
@@ -254,7 +246,7 @@
   <div class="flex items-center justify-between">
     <h2 class="font-display text-3xl italic text-ink md:text-4xl">Latest Posts</h2>
     <a href="/blog" class="text-sm text-ink-soft transition-colors hover:text-ink">
-      View all {"->"}
+      All posts {"->"}
     </a>
   </div>
   {#if props.data.latestPosts.length > 0}
@@ -272,5 +264,6 @@
   <h2 class="font-display text-3xl italic text-ink md:text-4xl">Skills</h2>
   <SkillList label="Languages" skills={languages} />
   <SkillList label="Frameworks" skills={frameworks} />
+  <SkillList label="Data & Cloud" skills={dataAndCloud} />
   <SkillList label="Tools" skills={tools} />
 </section>

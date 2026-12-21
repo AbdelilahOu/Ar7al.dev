@@ -19,6 +19,10 @@
     <img
       src={logo}
       alt=""
+      width={size === "lg" ? 28 : 24}
+      height={size === "lg" ? 28 : 24}
+      loading="lazy"
+      decoding="async"
       class="object-contain grayscale {mono ? 'light:invert' : ''} {size === 'lg'
         ? 'size-7'
         : 'size-5 sm:size-6'}"

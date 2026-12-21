@@ -2,46 +2,67 @@
   import ExperienceRow from "$lib/components/ExperienceRow.svelte";
   import InlineLink from "$lib/components/InlineLink.svelte";
   import type { Experience } from "$lib/data/experiences";
-  import { SITE_ORIGIN } from "$lib/site";
+  import {
+    breadcrumbNode,
+    normalizeIsoDate,
+    OG_IMAGE_HEIGHT,
+    OG_IMAGE_TYPE,
+    OG_IMAGE_WIDTH,
+    PERSON_ID,
+    personNode,
+    SITE_NAME,
+    SITE_ORIGIN,
+    SITE_TWITTER,
+    SOCIAL_URLS,
+    WEBSITE_ID,
+    websiteNode,
+  } from "$lib/site";
 
   let props: { data: { experiences: Experience[] } } = $props();
 
-  const title = "Career & Experience — Senior Go Backend Engineer | Abdelilah Ouaadouch";
+  const title = "Career & Experience | Abdelilah Ouaadouch";
   const description =
-    "Work history of Abdelilah Ouaadouch, a senior Go and TypeScript backend engineer building event-driven services, APIs, and cross-platform apps across healthcare, education, and SaaS.";
+    "Career history of Abdelilah Ouaadouch, a senior Go and TypeScript backend engineer building APIs, event-driven services, and mobile apps.";
   const url = `${SITE_ORIGIN}/career`;
   const image = `${SITE_ORIGIN}/career/social.png`;
-  const personId = `${SITE_ORIGIN}#person`;
-  const websiteId = `${SITE_ORIGIN}#website`;
+  const imageAlt = "Professional career and engineering experience of Abdelilah Ouaadouch";
   const webpageId = `${url}#webpage`;
   const breadcrumbId = `${url}#breadcrumb`;
-  const normalizeDate = (value: string | null) => {
-    if (!value) return undefined;
-    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
-    if (/^\d{4}-\d{2}$/.test(value)) return `${value}-01`;
-    if (/^\d{4}$/.test(value)) return `${value}-01-01`;
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) return undefined;
-    return parsed.toISOString().slice(0, 10);
-  };
-  const experienceItems = props.data.experiences.map((experience, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    item: {
-      "@type": "Role",
+
+  const careerRoles = $derived(
+    props.data.experiences.map((experience) => ({
+      "@type": "OrganizationRole",
+      "@id": `${SITE_ORIGIN}/career/${experience.slug}#role`,
       roleName: experience.title,
-      description: experience.description,
-      startDate: normalizeDate(experience.startDate),
-      ...(experience.endDate ? { endDate: normalizeDate(experience.endDate) } : {}),
-      employmentType: experience.type,
+      description: experience.seoDescription ?? experience.description,
+      startDate: normalizeIsoDate(experience.startDate),
+      ...(experience.endDate ? { endDate: normalizeIsoDate(experience.endDate) } : {}),
       worksFor: {
         "@type": "Organization",
         name: experience.company,
-        ...(experience.companyUrl ? { url: experience.companyUrl } : {}),
+        ...(experience.companyWebsite || experience.companyUrl
+          ? { url: experience.companyWebsite ?? experience.companyUrl }
+          : {}),
+        address: experience.location,
       },
-      location: experience.location,
-    },
-  }));
+    })),
+  );
+
+  const experienceItems = $derived(
+    props.data.experiences.map((experience, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: `${experience.title} at ${experience.company}`,
+      url: `${SITE_ORIGIN}/career/${experience.slug}`,
+      item: {
+        "@type": "WebPage",
+        "@id": `${SITE_ORIGIN}/career/${experience.slug}#webpage`,
+        url: `${SITE_ORIGIN}/career/${experience.slug}`,
+        name: `${experience.title} at ${experience.company}`,
+        description: experience.seoDescription ?? experience.description,
+      },
+    })),
+  );
 </script>
 
 <svelte:head>
@@ -54,43 +75,26 @@
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={image} />
-  <meta property="og:site_name" content="Abdelilah Ouaadouch" />
+  <meta property="og:image:type" content={OG_IMAGE_TYPE} />
+  <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+  <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta property="og:site_name" content={SITE_NAME} />
   <meta property="og:locale" content="en_US" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@Abdelilah4dev" />
-  <meta name="twitter:url" content={url} />
+  <meta name="twitter:site" content={SITE_TWITTER} />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={image} />
-  <meta name="twitter:creator" content="@Abdelilah4dev" />
+  <meta name="twitter:image:alt" content={imageAlt} />
+  <meta name="twitter:creator" content={SITE_TWITTER} />
 
   {@html `<${"script"} type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Person",
-        "@id": personId,
-        name: "Abdelilah Ouaadouch",
-        alternateName: "Ar7al",
-        jobTitle: "Senior Backend Engineer",
-        url: `${SITE_ORIGIN}`,
-        image: `${SITE_ORIGIN}/social.png`,
-        sameAs: [
-          "https://www.linkedin.com/in/ar7al/",
-          "https://github.com/AbdelilahOu",
-          "https://x.com/Abdelilah4dev",
-        ],
-      },
-      {
-        "@type": "WebSite",
-        "@id": websiteId,
-        name: "Abdelilah Ouaadouch - Senior Backend Engineer Portfolio",
-        url: `${SITE_ORIGIN}`,
-        publisher: {
-          "@id": personId,
-        },
-      },
+      personNode({ worksFor: careerRoles }),
+      websiteNode(),
       {
         "@type": "ItemList",
         "@id": `${url}#experience-list`,
@@ -100,13 +104,14 @@
         "@type": "CollectionPage",
         "@id": webpageId,
         name: title,
-        description: description,
-        url: url,
+        description,
+        url,
+        inLanguage: "en",
         isPartOf: {
-          "@id": websiteId,
+          "@id": WEBSITE_ID,
         },
         about: {
-          "@id": personId,
+          "@id": PERSON_ID,
         },
         mainEntity: {
           "@id": `${url}#experience-list`,
@@ -117,26 +122,11 @@
         primaryImageOfPage: {
           "@type": "ImageObject",
           url: image,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": breadcrumbId,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_ORIGIN}`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Career",
-            item: url,
-          },
-        ],
-      },
+      breadcrumbNode(breadcrumbId, [{ name: "Career", item: url }]),
     ],
   })}</script>`}
 </svelte:head>
@@ -165,9 +155,8 @@
     </ul>
 
     <p class="mt-10 text-sm text-ink-mute">
-      Want to connect? Find me on <InlineLink href="https://www.linkedin.com/in/ar7al"
-        >LinkedIn</InlineLink
-      > or check out my <InlineLink href="https://github.com/AbdelilahOu">GitHub</InlineLink>.
+      Want to connect? Find me on <InlineLink href={SOCIAL_URLS.linkedin}>LinkedIn</InlineLink> or check
+      out my <InlineLink href={SOCIAL_URLS.github}>GitHub</InlineLink>.
     </p>
   {:else}
     <p class="text-sm text-ink-soft">No experience entries yet. Check back soon.</p>

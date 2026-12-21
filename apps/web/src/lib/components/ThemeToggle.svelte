@@ -1,12 +1,19 @@
 <script lang="ts">
+  import { themeState } from "$lib/theme.svelte";
+
   function toggleTheme(): void {
     const root = document.documentElement;
     const systemTheme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
     const next = (root.dataset.theme ?? systemTheme) === "light" ? "dark" : "light";
 
     root.classList.add("theme-switching");
-    if (next === systemTheme) delete root.dataset.theme;
-    else root.dataset.theme = next;
+    if (next === systemTheme) {
+      delete root.dataset.theme;
+      themeState.set(null);
+    } else {
+      root.dataset.theme = next;
+      themeState.set(next);
+    }
     requestAnimationFrame(() =>
       requestAnimationFrame(() => root.classList.remove("theme-switching")),
     );

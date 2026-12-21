@@ -2,34 +2,49 @@
   import InlineLink from "$lib/components/InlineLink.svelte";
   import ProjectRow from "$lib/components/ProjectRow.svelte";
   import { type Project, techNames } from "$lib/data/projects";
-  import { SITE_ORIGIN } from "$lib/site";
+  import {
+    breadcrumbNode,
+    OG_IMAGE_HEIGHT,
+    OG_IMAGE_TYPE,
+    OG_IMAGE_WIDTH,
+    PERSON_ID,
+    personNode,
+    SITE_NAME,
+    SITE_ORIGIN,
+    SITE_TWITTER,
+    SOCIAL_URLS,
+    WEBSITE_ID,
+    websiteNode,
+  } from "$lib/site";
 
   let props: { data: { projects: Project[] } } = $props();
 
   const title = "Go, Rust & TypeScript Projects | Abdelilah Ouaadouch";
   const description =
-    "Open-source and personal software projects including a Go database MCP server, Cloudflare Workers personal finance tracker, and local-first Tauri business software.";
+    "Open-source and personal software projects: a Go database MCP server, Cloudflare Workers finance tracker, and local-first Tauri app.";
   const url = `${SITE_ORIGIN}/projects`;
   const image = `${SITE_ORIGIN}/projects/social.png`;
-  const personId = `${SITE_ORIGIN}#person`;
-  const websiteId = `${SITE_ORIGIN}#website`;
+  const imageAlt = "Software projects built by Abdelilah Ouaadouch in Go, Rust, and TypeScript";
   const webpageId = `${url}#webpage`;
   const breadcrumbId = `${url}#breadcrumb`;
-  const projectItems = props.data.projects.map((project, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    item: {
-      "@type": "SoftwareSourceCode",
-      "@id": `${SITE_ORIGIN}/projects/${project.slug}#software`,
-      name: project.title,
-      description: project.description,
+  const projectItems = $derived(
+    props.data.projects.map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
       url: `${SITE_ORIGIN}/projects/${project.slug}`,
-      dateCreated: project.createdAt,
-      programmingLanguage: techNames(project.tech),
-      ...(project.github ? { codeRepository: project.github } : {}),
-      ...(project.web ? { sameAs: [project.web] } : {}),
-    },
-  }));
+      item: {
+        "@type": "SoftwareSourceCode",
+        "@id": `${SITE_ORIGIN}/projects/${project.slug}#software`,
+        name: project.title,
+        description: project.seoDescription ?? project.description,
+        url: `${SITE_ORIGIN}/projects/${project.slug}`,
+        dateCreated: project.createdAt,
+        programmingLanguage: techNames(project.tech),
+        ...(project.github ? { codeRepository: project.github } : {}),
+        ...(project.web ? { sameAs: [project.web] } : {}),
+      },
+    })),
+  );
 </script>
 
 <svelte:head>
@@ -42,43 +57,26 @@
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={image} />
-  <meta property="og:site_name" content="Abdelilah Ouaadouch" />
+  <meta property="og:image:type" content={OG_IMAGE_TYPE} />
+  <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+  <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta property="og:site_name" content={SITE_NAME} />
   <meta property="og:locale" content="en_US" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@Abdelilah4dev" />
-  <meta name="twitter:url" content={url} />
+  <meta name="twitter:site" content={SITE_TWITTER} />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={image} />
-  <meta name="twitter:creator" content="@Abdelilah4dev" />
+  <meta name="twitter:image:alt" content={imageAlt} />
+  <meta name="twitter:creator" content={SITE_TWITTER} />
 
   {@html `<${"script"} type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Person",
-        "@id": personId,
-        name: "Abdelilah Ouaadouch",
-        alternateName: "Ar7al",
-        jobTitle: "Senior Backend Engineer",
-        url: `${SITE_ORIGIN}`,
-        image: `${SITE_ORIGIN}/social.png`,
-        sameAs: [
-          "https://www.linkedin.com/in/ar7al/",
-          "https://github.com/AbdelilahOu",
-          "https://x.com/Abdelilah4dev",
-        ],
-      },
-      {
-        "@type": "WebSite",
-        "@id": websiteId,
-        name: "Abdelilah Ouaadouch - Senior Backend Engineer Portfolio",
-        url: `${SITE_ORIGIN}`,
-        publisher: {
-          "@id": personId,
-        },
-      },
+      personNode(),
+      websiteNode(),
       {
         "@type": "ItemList",
         "@id": `${url}#project-list`,
@@ -88,13 +86,14 @@
         "@type": "CollectionPage",
         "@id": webpageId,
         name: title,
-        description: description,
-        url: url,
+        description,
+        url,
+        inLanguage: "en",
         isPartOf: {
-          "@id": websiteId,
+          "@id": WEBSITE_ID,
         },
         about: {
-          "@id": personId,
+          "@id": PERSON_ID,
         },
         mainEntity: {
           "@id": `${url}#project-list`,
@@ -105,26 +104,11 @@
         primaryImageOfPage: {
           "@type": "ImageObject",
           url: image,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": breadcrumbId,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${SITE_ORIGIN}`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Projects",
-            item: url,
-          },
-        ],
-      },
+      breadcrumbNode(breadcrumbId, [{ name: "Projects", item: url }]),
     ],
   })}</script>`}
 </svelte:head>
@@ -143,7 +127,7 @@
 </header>
 
 <section class="space-y-6">
-  <h2 class="font-display text-3xl italic text-ink md:text-4xl">Projects</h2>
+  <h2 class="font-display text-3xl italic text-ink md:text-4xl">Selected Work</h2>
 
   {#if props.data.projects.length > 0}
     <ul class="group/list space-y-8">
@@ -153,17 +137,15 @@
     </ul>
 
     <p class="mt-10 text-sm text-ink-mute">
-      Want to see more? Check out my <InlineLink href="https://github.com/AbdelilahOu"
-        >GitHub</InlineLink
-      > for additional projects and experiments.
+      Want to see more? Check out my <InlineLink href={SOCIAL_URLS.github}>GitHub</InlineLink> for additional
+      projects and experiments.
     </p>
   {:else}
     <div class="space-y-2 text-sm">
       <p class="text-ink-soft">No projects yet. Check back soon for new additions.</p>
       <p class="text-ink-mute">
-        In the meantime, check out my <InlineLink href="https://github.com/AbdelilahOu"
-          >GitHub</InlineLink
-        > for code and projects.
+        In the meantime, check out my <InlineLink href={SOCIAL_URLS.github}>GitHub</InlineLink> for code
+        and projects.
       </p>
     </div>
   {/if}

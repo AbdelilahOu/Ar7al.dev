@@ -29,7 +29,13 @@
   });
 </script>
 
-<main class="min-h-svh">
+<svelte:head>
+  {#if __IS_PREVIEW__}
+    <meta name="robots" content="noindex, nofollow" />
+  {/if}
+</svelte:head>
+
+<div class="min-h-svh">
   <LoadingIndecator />
   {@render children()}
-</main>
+</div>

@@ -1,30 +1,31 @@
 <script lang="ts">
   import HoverArrow from "$lib/components/HoverArrow.svelte";
+  import { SITE_EMAIL, SOCIAL_URLS } from "$lib/site";
 
   const links = [
     {
       id: "email",
       label: "Email",
-      value: "abdelilah4dev@gmail.com",
-      href: "mailto:abdelilah4dev@gmail.com",
+      value: SITE_EMAIL,
+      href: `mailto:${SITE_EMAIL}`,
     },
     {
       id: "linkedin",
       label: "LinkedIn",
       value: "Abdelilah Ouaadouch",
-      href: "https://www.linkedin.com/in/ar7al/",
+      href: SOCIAL_URLS.linkedin,
     },
     {
       id: "github",
       label: "GitHub",
       value: "@AbdelilahOu",
-      href: "https://github.com/AbdelilahOu",
+      href: SOCIAL_URLS.github,
     },
     {
       id: "x",
       label: "X / Twitter",
       value: "@Abdelilah4dev",
-      href: "https://x.com/Abdelilah4dev",
+      href: SOCIAL_URLS.x,
     },
   ] as const;
 </script>

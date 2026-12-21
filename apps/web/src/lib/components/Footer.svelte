@@ -1,11 +1,12 @@
 <script lang="ts">
   import Arrow from "$lib/components/Arrow.svelte";
+  import { SITE_EMAIL, SOCIAL_URLS } from "$lib/site";
 
   const links = [
-    { label: "GitHub", href: "https://github.com/AbdelilahOu" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/ar7al" },
-    { label: "X / Twitter", href: "https://x.com/Abdelilah4dev" },
-    { label: "Email", href: "mailto:abdelilah4dev@gmail.com" },
+    { label: "GitHub", href: SOCIAL_URLS.github },
+    { label: "LinkedIn", href: SOCIAL_URLS.linkedin },
+    { label: "X / Twitter", href: SOCIAL_URLS.x },
+    { label: "Email", href: `mailto:${SITE_EMAIL}` },
   ];
 </script>
 

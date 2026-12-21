@@ -23,6 +23,10 @@
           <img
             src={icon}
             alt=""
+            width="14"
+            height="14"
+            loading="lazy"
+            decoding="async"
             class="size-3.5 shrink-0 object-contain {isMonoIcon(skill) ? 'light:invert' : ''}"
           />
         {:else}

@@ -20,6 +20,23 @@ function getLightCover(image?: string): Picture | null {
   return getCover(image?.replace(/(\.[a-z]+)$/i, "-light$1"));
 }
 
+const rawPosts = import.meta.glob<string>("/src/content/blog-posts/*.md", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+});
+
+function countWords(raw?: string): number {
+  if (!raw) return 0;
+  const body = raw
+    .replace(/^---[\s\S]*?---\s*/, "")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/[#*_`[\]()>-]/g, " ");
+  const matches = body.match(/\b[\w'-]+\b/g);
+  return matches ? matches.length : 0;
+}
+
 export function getPosts(): Post[] {
   const paths = import.meta.glob<{ metadata: PostMetadata }>("/src/content/blog-posts/*.md", {
     eager: true,
@@ -39,6 +56,7 @@ export function getPosts(): Post[] {
           ...metadata,
           slug,
           postNumber,
+          wordCount: countWords(rawPosts[path]),
           cover: getCover(metadata.image),
           coverLight: getLightCover(metadata.image),
         });

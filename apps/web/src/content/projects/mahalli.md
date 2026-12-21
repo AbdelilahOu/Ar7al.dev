@@ -1,8 +1,10 @@
 ---
 title: Mahalli
 label: "Solo · Local-first desktop"
-seoTitle: "Mahalli: Local-First Business Management Software | Abdelilah Ouaadouch"
+seoTitle: "Mahalli: Local-First B2B Invoicing Software | Ar7al"
 description: "Local-first desktop app for Moroccan B2B businesses that handles the whole document chain, from quotes and orders to invoices, payments and credit notes."
+applicationCategory: BusinessApplication
+operatingSystem: "Windows, macOS, Linux"
 seoKeywords:
   - local-first business management software
   - Tauri Rust desktop app

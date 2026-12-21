@@ -1,7 +1,7 @@
 import { getExperiences } from "$lib/data/experiences";
 import { getPosts } from "$lib/data/posts";
 import { getProjects } from "$lib/data/projects";
-import { SITE_ORIGIN } from "$lib/site";
+import { HIRE_ME_UPDATED_AT, normalizeIsoDate, SITE_HOME_URL, SITE_ORIGIN } from "$lib/site";
 
 function escapeXml(value: string): string {
   return value
@@ -21,16 +21,6 @@ function urlEntry(loc: string, lastmod?: string, image?: string): string {
   return `<url>${locTag}${lastmodTag}${imageTag}</url>`;
 }
 
-function normalizeLastmod(value?: string | null): string | undefined {
-  if (!value) return undefined;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
-  if (/^\d{4}-\d{2}$/.test(value)) return `${value}-01`;
-  if (/^\d{4}$/.test(value)) return `${value}-01-01`;
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) return undefined;
-  return parsed.toISOString().slice(0, 10);
-}
-
 function latestDate(dates: (string | undefined)[]): string | undefined {
   const valid = dates.filter((date): date is string => Boolean(date)).sort();
   return valid.at(-1);
@@ -42,29 +32,34 @@ export async function GET() {
   const projects = getProjects();
   const experiences = getExperiences();
 
-  const latestPost = latestDate(posts.map((post) => normalizeLastmod(post.updatedAt ?? post.date)));
+  const latestPost = latestDate(posts.map((post) => normalizeIsoDate(post.updatedAt ?? post.date)));
   const latestProject = latestDate(
-    projects.map((project) => normalizeLastmod(project.updatedAt ?? project.createdAt)),
+    projects.map((project) => normalizeIsoDate(project.updatedAt ?? project.createdAt)),
   );
   const latestExperience = latestDate(
     experiences.map((experience) =>
-      normalizeLastmod(experience.updatedAt ?? experience.endDate ?? experience.startDate),
+      normalizeIsoDate(experience.updatedAt ?? experience.endDate ?? experience.startDate),
     ),
   );
 
   const urls: string[] = [];
 
-  urls.push(urlEntry(`${origin}/`, latestDate([latestPost, latestProject, latestExperience])));
+  urls.push(
+    urlEntry(
+      SITE_HOME_URL,
+      latestDate([latestPost, latestProject, latestExperience, HIRE_ME_UPDATED_AT]),
+    ),
+  );
   urls.push(urlEntry(`${origin}/blog`, latestPost));
   urls.push(urlEntry(`${origin}/projects`, latestProject));
   urls.push(urlEntry(`${origin}/career`, latestExperience));
-  urls.push(urlEntry(`${origin}/hire-me`, "2026-12-18"));
+  urls.push(urlEntry(`${origin}/hire-me`, HIRE_ME_UPDATED_AT));
 
   for (const post of posts) {
     urls.push(
       urlEntry(
         `${origin}/blog/${post.slug}`,
-        normalizeLastmod(post.updatedAt ?? post.date),
+        normalizeIsoDate(post.updatedAt ?? post.date),
         post.cover ? `${origin}${post.cover.img.src}` : undefined,
       ),
     );
@@ -74,7 +69,7 @@ export async function GET() {
     urls.push(
       urlEntry(
         `${origin}/projects/${project.slug}`,
-        normalizeLastmod(project.updatedAt ?? project.createdAt),
+        normalizeIsoDate(project.updatedAt ?? project.createdAt),
         project.cover ? `${origin}${project.cover.img.src}` : undefined,
       ),
     );
@@ -82,7 +77,7 @@ export async function GET() {
 
   for (const experience of experiences) {
     const lastmod = experience.updatedAt ?? experience.endDate ?? experience.startDate;
-    urls.push(urlEntry(`${origin}/career/${experience.slug}`, normalizeLastmod(lastmod)));
+    urls.push(urlEntry(`${origin}/career/${experience.slug}`, normalizeIsoDate(lastmod)));
   }
 
   const body =
