@@ -1,15 +1,13 @@
+import { type ProjectTech, techNames } from "$lib/format";
 import type { Picture } from "@sveltejs/enhanced-img";
+
+export { type ProjectTech, techNames };
 
 const images = import.meta.glob<Picture>("/src/content/projects/images/*.{png,jpg,jpeg,webp}", {
   eager: true,
   import: "default",
   query: { enhanced: true },
 });
-
-export interface ProjectTech {
-  name: string;
-  use: string;
-}
 
 export interface ProjectMetadata {
   title: string;
@@ -38,10 +36,6 @@ export interface Project extends ProjectMetadata {
   coverLight: Picture | null;
 }
 
-export function techNames(tech: ProjectTech[] = []): string[] {
-  return tech.map((t) => t.name);
-}
-
 function getCover(image?: string): Picture | null {
   if (!image) return null;
   return images[`/src/content/projects/${image.replace(/^\.\//, "")}`] ?? null;
@@ -52,27 +46,24 @@ function getLightCover(image?: string): Picture | null {
 }
 
 export function getProjects(): Project[] {
-  const paths = import.meta.glob<{ metadata: ProjectMetadata }>("/src/content/projects/*.md", {
+  const paths = import.meta.glob<ProjectMetadata>("/src/content/projects/*.md", {
     eager: true,
+    import: "metadata",
   });
 
   const projects: Project[] = [];
 
   for (const path in paths) {
-    const file = paths[path];
+    const metadata = paths[path];
     const slug = path.split("/").pop()?.replace(".md", "") ?? "";
 
-    if (file && typeof file === "object" && "metadata" in file && slug) {
-      const metadata = file.metadata as ProjectMetadata;
-
-      if (metadata.published) {
-        projects.push({
-          ...metadata,
-          slug,
-          cover: getCover(metadata.image),
-          coverLight: getLightCover(metadata.image),
-        });
-      }
+    if (metadata && slug && metadata.published) {
+      projects.push({
+        ...metadata,
+        slug,
+        cover: getCover(metadata.image),
+        coverLight: getLightCover(metadata.image),
+      });
     }
   }
 

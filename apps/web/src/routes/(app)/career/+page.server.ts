@@ -1,7 +1,9 @@
 import { getExperiences } from "$lib/data/experiences";
 
+import type { PageServerLoad } from "./$types";
+
 export const prerender = true;
 
-export function load() {
+export const load: PageServerLoad = async () => {
   return { experiences: getExperiences() };
-}
+};

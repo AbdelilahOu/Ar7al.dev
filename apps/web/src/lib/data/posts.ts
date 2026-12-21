@@ -38,29 +38,26 @@ function countWords(raw?: string): number {
 }
 
 export function getPosts(): Post[] {
-  const paths = import.meta.glob<{ metadata: PostMetadata }>("/src/content/blog-posts/*.md", {
+  const paths = import.meta.glob<PostMetadata>("/src/content/blog-posts/*.md", {
     eager: true,
+    import: "metadata",
   });
 
   const posts: Post[] = [];
 
   for (const path in paths) {
-    const file = paths[path];
+    const metadata = paths[path];
     const [postNumber, slug] = path.split("/").pop()?.replace(".md", "").split(".") ?? ["", ""];
 
-    if (file && typeof file === "object" && "metadata" in file && slug) {
-      const metadata = file.metadata as PostMetadata;
-
-      if (metadata.published) {
-        posts.push({
-          ...metadata,
-          slug,
-          postNumber,
-          wordCount: countWords(rawPosts[path]),
-          cover: getCover(metadata.image),
-          coverLight: getLightCover(metadata.image),
-        });
-      }
+    if (metadata && slug && metadata.published) {
+      posts.push({
+        ...metadata,
+        slug,
+        postNumber,
+        wordCount: countWords(rawPosts[path]),
+        cover: getCover(metadata.image),
+        coverLight: getLightCover(metadata.image),
+      });
     }
   }
 

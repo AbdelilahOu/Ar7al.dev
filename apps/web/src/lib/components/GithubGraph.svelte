@@ -1,9 +1,14 @@
-<script lang="ts">
+<script module lang="ts">
   import type { ContributionData } from "$lib/types";
+
+  const contributionsCache = new Map<number, ContributionData>();
+</script>
+
+<script lang="ts">
   import { fade } from "svelte/transition";
 
   interface Props {
-    data: ContributionData | null;
+    data?: ContributionData | null;
     year: number;
   }
 
@@ -37,18 +42,22 @@
 
   const today = new Date();
 
+  let fetchedData: ContributionData | null = $state(null);
   let scrollContainer: HTMLDivElement | null = $state(null);
   let rootWidth = $state(0);
   let rootHeight = $state(0);
   let popoverWidth = $state(0);
   let scrollLeft = $state(0);
   let hoveredMonth: number | null = $state(null);
-  let revealedKeys: Set<number> = $state(new Set());
-  let daysDone = $state(false);
+  let revealDelays: Map<number, number> = $state(new Map());
+  let animating = $state(false);
   let outlineReady = $state(false);
   let popoverReady = $state(false);
   let hasAnimated = false;
 
+  let resolvedData = $derived(
+    props.data ?? fetchedData ?? contributionsCache.get(props.year) ?? null,
+  );
   let currentMonth = $derived(props.year === today.getFullYear() ? today.getMonth() : 11);
   let activeMonth = $derived(hoveredMonth ?? currentMonth);
 
@@ -64,7 +73,7 @@
         month: date.getUTCMonth(),
         contributions: isFuture
           ? -1
-          : (props.data?.cal[date.toISOString().slice(0, 10)]?.github ?? 0),
+          : (resolvedData?.cal[date.toISOString().slice(0, 10)]?.github ?? 0),
       });
       date.setUTCDate(date.getUTCDate() + 1);
     }
@@ -130,16 +139,37 @@
     return "fill-gh-4";
   }
 
-  function isDayRevealed(index: number, contributions: number): boolean {
-    if (contributions <= 0) return true;
-    return daysDone || revealedKeys.has(index);
-  }
-
   function handlePointerOver(event: PointerEvent): void {
     if (!outlineReady) return;
     const month = (event.target as Element).getAttribute("data-month");
     if (month !== null) hoveredMonth = Number(month);
   }
+
+  $effect(() => {
+    const year = props.year;
+    if (props.data) {
+      contributionsCache.set(year, props.data);
+      return;
+    }
+    const cached = contributionsCache.get(year);
+    if (cached) {
+      fetchedData = cached;
+      return;
+    }
+
+    const controller = new AbortController();
+    fetch(`/api/github/contributions?year=${year}`, { signal: controller.signal })
+      .then((res) => (res.ok ? (res.json() as Promise<ContributionData | null>) : null))
+      .then((data) => {
+        if (data) {
+          contributionsCache.set(year, data);
+          fetchedData = data;
+        }
+      })
+      .catch(() => {});
+
+    return () => controller.abort();
+  });
 
   $effect(() => {
     if (!scrollContainer || rootHeight === 0 || rootWidth === 0) return;
@@ -152,71 +182,46 @@
     scrollContainer.scrollLeft = target;
     scrollLeft = target;
 
-    if (hasAnimated || !props.data) return;
+    if (hasAnimated || !resolvedData) return;
     hasAnimated = true;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const visibleActive: number[] = [];
-    const offscreenActive: number[] = [];
 
     for (let i = 0; i < days.length; i++) {
       if (days[i].contributions <= 0) continue;
       const xStart = (days[i].col * PITCH + PAD) * scale - target;
       const xEnd = ((days[i].col + 1) * PITCH + PAD) * scale - target;
       if (xEnd >= 0 && xStart <= rootWidth) visibleActive.push(i);
-      else offscreenActive.push(i);
     }
 
     if (reducedMotion || visibleActive.length === 0) {
-      daysDone = true;
       outlineReady = true;
       popoverReady = true;
       return;
     }
 
-    // Off-screen days start filled so the visible window animates right away
-    const revealed = new Set<number>(offscreenActive);
-    revealedKeys = new Set(revealed);
+    const totalDuration = Math.min(900, Math.max(400, visibleActive.length * 14));
+    const delays = new Map<number, number>();
+    const step = totalDuration / visibleActive.length;
+    for (let k = 0; k < visibleActive.length; k++) {
+      delays.set(visibleActive[k], Math.round(k * step));
+    }
+    revealDelays = delays;
+    animating = true;
 
-    const totalDuration = Math.min(1100, Math.max(500, visibleActive.length * 18));
-    let startTime = 0;
-    let rafId = 0;
-    let outlineTimer: ReturnType<typeof setTimeout> | undefined;
-    let popoverTimer: ReturnType<typeof setTimeout> | undefined;
+    const outlineTimer = setTimeout(() => {
+      animating = false;
+      outlineReady = true;
+    }, totalDuration + 160);
 
-    const step = (now: number) => {
-      if (!startTime) startTime = now;
-      const progress = Math.min((now - startTime) / totalDuration, 1);
-      const count = Math.ceil(progress * visibleActive.length);
-      let changed = false;
-      for (let k = 0; k < count; k++) {
-        const idx = visibleActive[k];
-        if (!revealed.has(idx)) {
-          revealed.add(idx);
-          changed = true;
-        }
-      }
-      if (changed) revealedKeys = new Set(revealed);
-
-      if (progress < 1) {
-        rafId = requestAnimationFrame(step);
-      } else {
-        daysDone = true;
-        outlineTimer = setTimeout(() => {
-          outlineReady = true;
-          popoverTimer = setTimeout(() => {
-            popoverReady = true;
-          }, 320);
-        }, 120);
-      }
-    };
-
-    rafId = requestAnimationFrame(step);
+    const popoverTimer = setTimeout(() => {
+      popoverReady = true;
+    }, totalDuration + 440);
 
     return () => {
-      cancelAnimationFrame(rafId);
-      if (outlineTimer) clearTimeout(outlineTimer);
-      if (popoverTimer) clearTimeout(popoverTimer);
+      clearTimeout(outlineTimer);
+      clearTimeout(popoverTimer);
       if (!popoverReady) hasAnimated = false;
     };
   });
@@ -243,7 +248,7 @@
       onpointerleave={() => (hoveredMonth = null)}
     >
       {#each days as day, i}
-        {@const revealed = isDayRevealed(i, day.contributions)}
+        {@const delay = animating ? revealDelays.get(i) : undefined}
         <rect
           x={day.col * PITCH}
           y={day.row * PITCH}
@@ -251,9 +256,11 @@
           height={TILE}
           rx="1.5"
           data-month={day.month}
-          class="transition-[fill,opacity] duration-200 {revealed
-            ? tileColor(day.contributions)
-            : 'fill-raised'} {outlineReady && day.month !== activeMonth ? 'opacity-35' : ''}"
+          style:animation-delay={delay !== undefined ? `${delay}ms` : undefined}
+          class="transition-[fill,opacity] duration-200 {tileColor(day.contributions)} {delay !==
+          undefined
+            ? 'gh-tile-reveal'
+            : ''} {outlineReady && day.month !== activeMonth ? 'opacity-35' : ''}"
         />
       {/each}
       {#if outlineReady}
@@ -287,6 +294,16 @@
 </div>
 
 <style>
+  .gh-tile-reveal {
+    animation: gh-tile-in 200ms ease-out both;
+  }
+
+  @keyframes gh-tile-in {
+    from {
+      fill: var(--color-raised);
+    }
+  }
+
   .gh-outline {
     stroke-dasharray: 1;
     stroke-dashoffset: 0;
@@ -303,6 +320,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .gh-tile-reveal,
     .gh-outline {
       animation: none;
     }

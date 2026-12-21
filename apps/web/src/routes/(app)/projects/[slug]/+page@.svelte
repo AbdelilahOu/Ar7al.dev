@@ -6,7 +6,8 @@
   import TechList from "$lib/components/TechList.svelte";
   import TechUsageList from "$lib/components/TechUsageList.svelte";
   import ThemedImage from "$lib/components/ThemedImage.svelte";
-  import { type Project, type ProjectMetadata, techNames } from "$lib/data/projects";
+  import type { Project, ProjectMetadata } from "$lib/data/projects";
+  import { techNames } from "$lib/format";
   import {
     breadcrumbNode,
     OG_IMAGE_HEIGHT,

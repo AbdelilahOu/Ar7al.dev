@@ -20,14 +20,13 @@
     WEBSITE_ID,
     websiteNode,
   } from "$lib/site";
-  import type { ContributionData, Post } from "$lib/types";
+  import type { Post } from "$lib/types";
 
   let props: {
     data: {
       experiences: Experience[];
       featuredProjects: Project[];
       latestPosts: Post[];
-      githubContributions: ContributionData | null;
       year: number;
     };
   } = $props();
@@ -209,7 +208,7 @@
   <section class="flex flex-col gap-4">
     <h2 class="font-display text-3xl italic text-ink md:text-4xl">GitHub Activity</h2>
     <div class="h-28 md:h-auto md:flex-1">
-      <GithubGraph data={props.data.githubContributions} year={props.data.year} />
+      <GithubGraph year={props.data.year} />
     </div>
   </section>
 </div>
