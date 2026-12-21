@@ -2,7 +2,8 @@
   import HoverArrow from "$lib/components/HoverArrow.svelte";
   import TechList from "$lib/components/TechList.svelte";
   import ThemedImage from "$lib/components/ThemedImage.svelte";
-  import { type Project, techNames } from "$lib/data/projects";
+  import type { Project } from "$lib/data/projects";
+  import { techNames } from "$lib/format";
 
   interface Props {
     project: Project;

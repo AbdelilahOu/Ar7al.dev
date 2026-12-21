@@ -1,26 +1,15 @@
-import { getAdjacentExperiences, getExperiences } from "$lib/data/experiences";
 import { error } from "@sveltejs/kit";
 
-export const prerender = true;
+import type { PageLoad } from "./$types";
 
-export function entries() {
-  return getExperiences().map((e) => ({ slug: e.slug }));
-}
-
-export async function load({ params }) {
+export const load: PageLoad = async ({ data, params }) => {
   try {
-    const post = await import(`@career/${params.slug}.md`);
-
-    const { previous, next } = getAdjacentExperiences(params.slug);
-
+    const entry = await import(`@career/${params.slug}.md`);
     return {
-      content: post.default,
-      meta: post.metadata,
-      slug: params.slug,
-      previous,
-      next,
+      ...data,
+      content: entry.default,
     };
   } catch {
     throw error(404, `Experience not found: ${params.slug}`);
   }
-}
+};

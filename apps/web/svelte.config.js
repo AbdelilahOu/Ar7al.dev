@@ -8,7 +8,6 @@ const config = {
 
   kit: {
     adapter: alchemy(),
-    inlineStyleThreshold: Infinity,
     alias: {
       "@posts": "src/content/blog-posts",
       "@projects": "src/content/projects",

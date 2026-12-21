@@ -6,12 +6,8 @@
   import PrevNext from "$lib/components/PrevNext.svelte";
   import SignOff from "$lib/components/SignOff.svelte";
   import TechList from "$lib/components/TechList.svelte";
-  import {
-    calculateDuration,
-    type Experience,
-    type ExperienceMetadata,
-    formatDateRange,
-  } from "$lib/data/experiences";
+  import type { Experience, ExperienceMetadata } from "$lib/data/experiences";
+  import { calculateDuration, formatDateRange } from "$lib/format";
   import {
     breadcrumbNode,
     normalizeIsoDate,

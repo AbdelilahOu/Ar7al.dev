@@ -1,7 +1,8 @@
 <script lang="ts">
   import InlineLink from "$lib/components/InlineLink.svelte";
   import ProjectRow from "$lib/components/ProjectRow.svelte";
-  import { type Project, techNames } from "$lib/data/projects";
+  import type { Project } from "$lib/data/projects";
+  import { techNames } from "$lib/format";
   import {
     breadcrumbNode,
     OG_IMAGE_HEIGHT,
