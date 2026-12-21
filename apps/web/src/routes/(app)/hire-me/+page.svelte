@@ -169,10 +169,10 @@
   <p class="max-w-xl text-base text-ink-soft">
     Pick what you're reaching out about and leave a message. It goes straight to my inbox at
     <a
-      href="mailto:me@ar7al.dev"
+      href="mailto:{SITE_EMAIL}"
       class="text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink-mute"
     >
-      me@ar7al.dev</a
+      {SITE_EMAIL}</a
     >.
   </p>
 </header>

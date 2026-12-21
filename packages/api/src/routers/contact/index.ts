@@ -111,7 +111,8 @@ export const send = procedure
           : { raw: String(error) };
       console.error("Cloudflare Email Sending failed:", JSON.stringify(details));
       throw new ORPCError("INTERNAL_SERVER_ERROR", {
-        message: "Could not send your message right now. Please try again or email me@ar7al.dev.",
+        message:
+          "Could not send your message right now. Please try again or email abdelilah4dev@gmail.com.",
       });
     }
 

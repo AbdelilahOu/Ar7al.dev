@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { SITE_EMAIL } from "$lib/site";
+
   import { colors, serif } from "./og";
   import OgFrame from "./OgFrame.svelte";
 </script>
@@ -24,6 +26,6 @@
     <span style="display: flex;">·</span>
     <span style="display: flex;">Freelance</span>
     <span style="display: flex;">·</span>
-    <span style="display: flex;">me@ar7al.dev</span>
+    <span style="display: flex;">{SITE_EMAIL}</span>
   </div>
 </OgFrame>

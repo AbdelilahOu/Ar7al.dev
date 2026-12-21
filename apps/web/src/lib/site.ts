@@ -2,7 +2,7 @@ export const SITE_ORIGIN = "https://ar7al.dev";
 export const SITE_HOME_URL = `${SITE_ORIGIN}/`;
 export const SITE_NAME = "Abdelilah Ouaadouch";
 export const SITE_WEBSITE_NAME = "Abdelilah Ouaadouch — Senior Go & TypeScript Backend Engineer";
-export const SITE_EMAIL = "me@ar7al.dev";
+export const SITE_EMAIL = "abdelilah4dev@gmail.com";
 export const SITE_TWITTER = "@Abdelilah4dev";
 export const HIRE_ME_UPDATED_AT = "2026-12-21";
 
