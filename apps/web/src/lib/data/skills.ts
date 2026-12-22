@@ -70,6 +70,15 @@ const iconFiles: Record<string, string> = {
   "cloudflare d1": "cloudflare-d1.svg",
   r2: "cloudflare-r2.svg",
   "cloudflare r2": "cloudflare-r2.svg",
+  workflows: "cloudflare-workflows.svg",
+  "cloudflare workflows": "cloudflare-workflows.svg",
+  artifacts: "cloudflare-artifacts.svg",
+  "cloudflare artifacts": "cloudflare-artifacts.svg",
+  kv: "cloudflare-kv.svg",
+  "workers kv": "cloudflare-kv.svg",
+  "cloudflare kv": "cloudflare-kv.svg",
+  "email service": "cloudflare-email-service.svg",
+  "cloudflare email service": "cloudflare-email-service.svg",
 };
 
 const monoIcons = new Set([
