@@ -157,14 +157,8 @@
       Let's work together
     </span>
   </h1>
-  <p class="flex items-center gap-2.5 text-sm text-ink-soft md:text-base">
-    <span class="relative flex size-2 shrink-0" aria-hidden="true">
-      <span
-        class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:animate-none"
-      ></span>
-      <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
-    </span>
-    Open to new opportunities · Morocco or remote
+  <p class="text-sm text-ink-mute md:text-base">
+    Morocco or remote · Full-time, contract, or freelance
   </p>
   <p class="max-w-xl text-base text-ink-soft">
     Pick what you're reaching out about and leave a message. It goes straight to my inbox at

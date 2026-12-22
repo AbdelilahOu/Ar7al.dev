@@ -181,18 +181,31 @@
     <p>
       <a
         href="/hire-me"
-        class="group inline-flex items-center gap-2.5 text-ink-soft transition-colors hover:text-ink"
+        class="group inline-flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 text-ink-soft transition-colors"
       >
-        <span class="relative flex size-2 shrink-0" aria-hidden="true">
-          <span
-            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:animate-none"
-          ></span>
-          <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
+        <span class="relative inline-block pb-0.5 text-ink">
+          Open to new opportunities
+          <svg
+            viewBox="0 0 180 8"
+            fill="none"
+            aria-hidden="true"
+            preserveAspectRatio="none"
+            class="pointer-events-none absolute -bottom-1 left-0 h-2 w-full text-accent transition-transform duration-200 group-hover:scale-x-[1.03] group-hover:-translate-y-0.5"
+          >
+            <path
+              d="M2 5.5 Q45 1.5 92 4.8 T178 3.2"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
         </span>
+        <span class="transition-colors group-hover:text-ink">· Morocco or remote</span>
         <span
-          class="underline decoration-line underline-offset-4 transition-colors group-hover:decoration-ink-mute"
+          aria-hidden="true"
+          class="inline-block text-ink-mute transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
         >
-          Open to new opportunities · Morocco or remote
+          ↗
         </span>
       </a>
     </p>
