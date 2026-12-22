@@ -1,5 +1,15 @@
 import { getPosts } from "$lib/data/posts";
+import { getProjects, techNames } from "$lib/data/projects";
 import { SITE_ORIGIN } from "$lib/site";
+
+interface FeedItem {
+  title: string;
+  link: string;
+  description: string;
+  date: string;
+  updatedAt: string;
+  categories: string[];
+}
 
 function escapeXml(value: string): string {
   return value
@@ -13,24 +23,45 @@ function escapeXml(value: string): string {
 export async function GET() {
   const origin = SITE_ORIGIN;
   const posts = getPosts();
+  const projects = getProjects();
 
-  const latestTimestamp = posts.reduce((max, post) => {
-    const time = new Date(post.updatedAt ?? post.date).getTime();
+  const entries: FeedItem[] = [
+    ...posts.map((post) => ({
+      title: post.title,
+      link: `${origin}/blog/${post.slug}`,
+      description: post.seoDescription ?? post.description,
+      date: post.date,
+      updatedAt: post.updatedAt ?? post.date,
+      categories: ["Blog", ...post.tags],
+    })),
+    ...projects.map((project) => ({
+      title: project.title,
+      link: `${origin}/projects/${project.slug}`,
+      description: project.seoDescription ?? project.description,
+      date: project.createdAt,
+      updatedAt: project.updatedAt ?? project.createdAt,
+      categories: ["Project", ...techNames(project.tech).slice(0, 5)],
+    })),
+  ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+  const latestTimestamp = entries.reduce((max, item) => {
+    const time = new Date(item.updatedAt).getTime();
     return Number.isNaN(time) ? max : Math.max(max, time);
   }, 0);
   const lastBuildDate = latestTimestamp > 0 ? new Date(latestTimestamp).toUTCString() : undefined;
 
-  const items = posts
-    .map((post) => {
-      const link = `${origin}/blog/${post.slug}`;
-      const pubDate = new Date(post.date).toUTCString();
-      const categories = post.tags.map((tag) => `<category>${escapeXml(tag)}</category>`).join("");
+  const items = entries
+    .map((item) => {
+      const pubDate = new Date(item.date).toUTCString();
+      const categories = item.categories
+        .map((category) => `<category>${escapeXml(category)}</category>`)
+        .join("");
       return (
         `<item>` +
-        `<title>${escapeXml(post.title)}</title>` +
-        `<link>${escapeXml(link)}</link>` +
-        `<guid isPermaLink="true">${escapeXml(link)}</guid>` +
-        `<description>${escapeXml(post.seoDescription ?? post.description)}</description>` +
+        `<title>${escapeXml(item.title)}</title>` +
+        `<link>${escapeXml(item.link)}</link>` +
+        `<guid isPermaLink="true">${escapeXml(item.link)}</guid>` +
+        `<description>${escapeXml(item.description)}</description>` +
         `<pubDate>${pubDate}</pubDate>` +
         categories +
         `</item>`
@@ -42,9 +73,9 @@ export async function GET() {
     `<?xml version="1.0" encoding="UTF-8"?>` +
     `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">` +
     `<channel>` +
-    `<title>Abdelilah Ouaadouch's Blog</title>` +
-    `<link>${escapeXml(`${origin}/blog`)}</link>` +
-    `<description>Technical articles about Go, Rust, TypeScript, and backend development.</description>` +
+    `<title>${escapeXml("Abdelilah Ouaadouch — Blog & Projects")}</title>` +
+    `<link>${escapeXml(origin)}</link>` +
+    `<description>Technical articles and software projects in Go, Rust, TypeScript, and Cloudflare Workers.</description>` +
     `<language>en-us</language>` +
     (lastBuildDate ? `<lastBuildDate>${lastBuildDate}</lastBuildDate>` : "") +
     `<atom:link href="${escapeXml(`${origin}/rss.xml`)}" rel="self" type="application/rss+xml"/>` +
