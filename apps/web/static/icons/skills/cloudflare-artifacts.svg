@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="88 104 336 336">
-  <path stroke="#f6821f" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M112 144h160l48 48h80v176a32 32 0 0 1-32 32H144a32 32 0 0 1-32-32z"/>
-  <path stroke="#f6821f" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M272 144v48h48m-144 56h80m-80 72h160m-160-72v72m80-72v72"/>
+  <path stroke="#f6821f" stroke-linecap="round" stroke-linejoin="round" stroke-width="21" d="M112 144h160l48 48h80v176a32 32 0 0 1-32 32H144a32 32 0 0 1-32-32z"/>
+  <path stroke="#f6821f" stroke-linecap="round" stroke-linejoin="round" stroke-width="21" d="M272 144v48h48m-144 56h80m-80 72h160m-160-72v72m80-72v72"/>
 </svg>
