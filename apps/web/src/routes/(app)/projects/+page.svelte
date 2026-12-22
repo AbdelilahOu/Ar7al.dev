@@ -22,7 +22,7 @@
 
   const title = "Go, Rust & TypeScript Projects | Abdelilah Ouaadouch";
   const description =
-    "Open-source and personal software projects: a Go database MCP server, Cloudflare Workers finance tracker, and local-first Tauri app.";
+    "Open-source and personal software projects: a Cloudflare Workers auto-fix agent, Go database MCP server, finance tracker, and local-first Tauri app.";
   const url = `${SITE_ORIGIN}/projects`;
   const image = `${SITE_ORIGIN}/projects/social.png`;
   const imageAlt = "Software projects built by Abdelilah Ouaadouch in Go, Rust, and TypeScript";

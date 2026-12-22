@@ -42,8 +42,8 @@ relatedPosts:
   - ai-agents-remote-control-for-dummies
   - the-concurrent-map-with-sharded-locks
 relatedProjects:
+  - juryrigg
   - attijariflare
-  - mahalli
 ---
 
 DBMcp is a Model Context Protocol (MCP) server I built solo in Go that lets AI assistants like Claude Code and Cursor inspect and query PostgreSQL, MySQL, and SQLite databases. It started as a PostgreSQL-only tool and grew to support all three engines behind one `connections.json` file, letting the assistant switch databases mid-session without restarting.

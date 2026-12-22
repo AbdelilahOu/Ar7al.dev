@@ -52,8 +52,8 @@ relatedPosts:
   - go-driver-interface-pattern
   - ai-agents-remote-control-for-dummies
 relatedProjects:
+  - juryrigg
   - dbmcp
-  - mahalli
 ---
 
 AttijariFlare reads the monthly PDF statements from my Moroccan bank and turns them into a ledger I can trust. My bank only gives me a PDF each month, with no export and no API, and every budgeting app wants a bank connection that doesn't exist for it. I built it solo to work from the PDF I already get: upload it, let AI extract the rows, catch any mistakes automatically, split cash withdrawals, and read the totals. Sign-ups are closed since it's a personal tool, so the live URL is a landing page with the app behind sign-in.
