@@ -6,7 +6,7 @@
     Document chain &amp; dual SQLite
   </h2>
 
-  <div class="overflow-x-auto rounded-md border border-line bg-card p-3 sm:p-4">
+  <div class="overflow-x-auto rounded-xs border border-line bg-card p-3 sm:p-4">
     <svg
       class="block h-auto w-full min-w-[600px]"
       viewBox="0 0 720 318"

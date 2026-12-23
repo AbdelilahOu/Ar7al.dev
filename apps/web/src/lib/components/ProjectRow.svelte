@@ -42,7 +42,7 @@
 
   {#if showImage && project.cover}
     <div
-      class="mt-4 w-full max-w-xl overflow-hidden rounded-md border border-line"
+      class="mt-4 w-full max-w-xl overflow-hidden rounded-xs border border-line"
       style:view-transition-name="project-{project.slug}-image"
     >
       <ThemedImage

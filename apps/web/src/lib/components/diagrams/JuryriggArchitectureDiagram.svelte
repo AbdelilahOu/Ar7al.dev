@@ -18,32 +18,32 @@
     >
       <label
         for="jr-stage-all"
-        class="jr-pill cursor-pointer rounded border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
+        class="jr-pill cursor-pointer rounded-xs border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
       >
         Full flow
       </label>
       <label
         for="jr-stage-ingest"
-        class="jr-pill cursor-pointer rounded border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
+        class="jr-pill cursor-pointer rounded-xs border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
       >
         01 Ingest
       </label>
       <label
         for="jr-stage-triage"
-        class="jr-pill cursor-pointer rounded border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
+        class="jr-pill cursor-pointer rounded-xs border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
       >
         02 Triage &amp; AI
       </label>
       <label
         for="jr-stage-approval"
-        class="jr-pill cursor-pointer rounded border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
+        class="jr-pill cursor-pointer rounded-xs border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
       >
         03 Approval &amp; PR
       </label>
     </div>
   </div>
 
-  <div class="jr-canvas overflow-x-auto rounded-md border border-line bg-card p-3 sm:p-4">
+  <div class="jr-canvas overflow-x-auto rounded-xs border border-line bg-card p-3 sm:p-4">
     <svg
       class="block h-auto w-full min-w-[600px]"
       viewBox="0 0 720 468"

@@ -173,7 +173,7 @@
 
 <section class="max-w-xl">
   {#if status === "sent"}
-    <div class="space-y-4 rounded-md border border-line bg-card p-6">
+    <div class="space-y-4 rounded-xs border border-line bg-card p-6">
       <p class="font-display text-3xl italic text-ink">Message sent</p>
       <p class="text-sm leading-6 text-ink-soft">
         Thanks for reaching out. I've received your message and will reply to your email soon.
@@ -181,7 +181,7 @@
       <button
         type="button"
         onclick={() => (status = "idle")}
-        class="inline-flex items-center rounded border border-line bg-page px-3.5 py-2 text-xs text-ink transition-colors hover:border-ink-mute"
+        class="inline-flex items-center rounded-xs border border-line bg-page px-3.5 py-2 text-xs text-ink transition-colors hover:border-ink-mute"
       >
         Send another message
       </button>
@@ -193,7 +193,7 @@
         <div class="flex flex-wrap gap-2">
           {#each roles as item}
             <label
-              class="cursor-pointer rounded border px-3 py-1.5 text-xs transition-colors {role ===
+              class="cursor-pointer rounded-xs border px-3 py-1.5 text-xs transition-colors {role ===
               item.id
                 ? 'border-ink bg-raised text-ink'
                 : 'border-line bg-card text-ink-soft hover:border-ink-mute hover:text-ink'}"
@@ -218,7 +218,7 @@
             autocomplete="name"
             bind:value={name}
             placeholder="Your name"
-            class="w-full rounded-md border border-line bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-mute focus:border-ink focus:outline-none"
+            class="w-full rounded-xs border border-line bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-mute focus:border-ink focus:outline-none"
           />
         </div>
 
@@ -234,7 +234,7 @@
             autocomplete="email"
             bind:value={email}
             placeholder="you@company.com"
-            class="w-full rounded-md border border-line bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-mute focus:border-ink focus:outline-none"
+            class="w-full rounded-xs border border-line bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-mute focus:border-ink focus:outline-none"
           />
         </div>
       </div>
@@ -250,7 +250,7 @@
           autocomplete="organization"
           bind:value={company}
           placeholder="Where you work"
-          class="w-full rounded-md border border-line bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-mute focus:border-ink focus:outline-none"
+          class="w-full rounded-xs border border-line bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-mute focus:border-ink focus:outline-none"
         />
       </div>
 
@@ -266,7 +266,7 @@
           maxlength="4000"
           bind:value={message}
           placeholder="Tell me about the role, team, or project..."
-          class="w-full resize-y rounded-md border border-line bg-card px-3.5 py-2.5 text-sm leading-6 text-ink placeholder:text-ink-mute focus:border-ink focus:outline-none"
+          class="w-full resize-y rounded-xs border border-line bg-card px-3.5 py-2.5 text-sm leading-6 text-ink placeholder:text-ink-mute focus:border-ink focus:outline-none"
         ></textarea>
       </div>
 
@@ -285,7 +285,7 @@
       {#if status === "error" && errorMessage}
         <p
           role="alert"
-          class="rounded-md border border-line bg-card px-3.5 py-2.5 text-xs text-ink"
+          class="rounded-xs border border-line bg-card px-3.5 py-2.5 text-xs text-ink"
         >
           {errorMessage}
         </p>
@@ -295,7 +295,7 @@
         <button
           type="submit"
           disabled={status === "submitting"}
-          class="inline-flex cursor-pointer items-center rounded-md border border-ink bg-ink px-4 py-2.5 text-xs font-medium text-page transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50"
+          class="inline-flex cursor-pointer items-center rounded-xs border border-ink bg-ink px-4 py-2.5 text-xs font-medium text-page transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {status === "submitting" ? "Sending..." : "Send message"}
         </button>

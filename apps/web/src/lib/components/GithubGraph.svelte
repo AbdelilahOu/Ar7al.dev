@@ -279,7 +279,7 @@
 
   {#if rootHeight > 0 && popoverReady}
     <div
-      class="pointer-events-none absolute top-1/2 z-10 -translate-y-1/2 whitespace-nowrap rounded-md border border-line bg-page px-3 py-2 text-xs shadow-lg"
+      class="pointer-events-none absolute top-1/2 z-10 -translate-y-1/2 whitespace-nowrap rounded-xs border border-line bg-page px-3 py-2 text-xs shadow-lg"
       style="left: {popoverLeft}px"
       bind:offsetWidth={popoverWidth}
       transition:fade={{ duration: 200 }}

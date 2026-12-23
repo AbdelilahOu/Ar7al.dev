@@ -212,7 +212,7 @@
               src={props.data.cover}
               light={props.data.coverLight}
               alt={meta.imageAlt ?? meta.title}
-              class="h-auto w-full rounded-md border border-line"
+              class="h-auto w-full rounded-xs border border-line"
               eager
             />
           </div>
