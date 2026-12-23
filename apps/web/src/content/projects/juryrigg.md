@@ -58,6 +58,10 @@ relatedProjects:
   - attijariflare
 ---
 
+<script>
+  import JuryriggArchitectureDiagram from "$lib/components/diagrams/JuryriggArchitectureDiagram.svelte";
+</script>
+
 Juryrigg is an open-source observability and auto-fix agent running completely on Cloudflare Workers. I built it to try out Cloudflare's newer features (Workflows, Artifacts, Clef 2, Email Service, and private Service Bindings) in one real app. It listens to GitHub webhooks and Cloudflare Logpush, drops noise early, writes a tested patch, and waits for an email click before opening a PR.
 
 ## The interesting parts
@@ -89,3 +93,5 @@ Shows deduplicated incidents, occurrence counts, Clef 2 triage notes, step-by-st
 ### Repo picker, policies & self-hosting docs
 
 Includes a one-click GitHub repo picker, per-user settings for approval email and Clef 2 thresholds, and a `/docs` guide to self-host with just a Cloudflare and GitHub account.
+
+<JuryriggArchitectureDiagram />

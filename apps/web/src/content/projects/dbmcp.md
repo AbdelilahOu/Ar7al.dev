@@ -43,6 +43,10 @@ relatedProjects:
   - mahalli
 ---
 
+<script>
+  import DbMcpToolMatrix from "$lib/components/diagrams/DbMcpToolMatrix.svelte";
+</script>
+
 DBMcp is a Go MCP server that lets AI assistants like Claude Code and Cursor inspect and query PostgreSQL, MySQL, and SQLite databases. It started as a Postgres-only tool and grew to handle all three engines from one `connections.json` file, with mid-session database switching.
 
 ## The interesting parts
@@ -114,6 +118,4 @@ Point your client's `.mcp.json` at the compiled `DBMcp` binary running in `stdio
 }
 ```
 
-### Available MCP tools
-
-The 10 core tools cover connection management (`list_connections`, `switch_connection`, `test_connection`), discovery (`get_db_info`, `list_schemas`, `list_tables`, `describe_table`), guarded queries (`select_query`, `execute_query`), and ID generation (`generate_id`). Enabling `advanced: true` adds 17 deeper introspection tools for foreign keys and table relationships, constraints, `find_column`, views and materialized views, triggers, stored functions, sequences, PostgreSQL enums, `analyze_table`, and `show_query`.
+<DbMcpToolMatrix />

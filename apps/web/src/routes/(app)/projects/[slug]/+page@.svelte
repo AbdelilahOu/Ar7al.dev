@@ -4,7 +4,6 @@
   import RelatedLinks, { type RelatedItem } from "$lib/components/RelatedLinks.svelte";
   import SignOff from "$lib/components/SignOff.svelte";
   import TechList from "$lib/components/TechList.svelte";
-  import TechUsageList from "$lib/components/TechUsageList.svelte";
   import ThemedImage from "$lib/components/ThemedImage.svelte";
   import type { Project, ProjectMetadata } from "$lib/data/projects";
   import { techNames } from "$lib/format";
@@ -217,13 +216,6 @@
       <article class="project-body">
         <props.data.content />
       </article>
-
-      {#if meta.tech?.length}
-        <section class="space-y-8">
-          <h2 class="font-display text-3xl italic text-ink md:text-4xl">Built with</h2>
-          <TechUsageList tech={meta.tech} />
-        </section>
-      {/if}
 
       <RelatedLinks heading="Related articles & projects" items={relatedItems} />
     </main>

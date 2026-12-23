@@ -53,6 +53,10 @@ relatedProjects:
   - dbmcp
 ---
 
+<script>
+  import MahalliLifecycleDiagram from "$lib/components/diagrams/MahalliLifecycleDiagram.svelte";
+</script>
+
 Mahalli (Arabic for "local") is a local-first desktop app for inventory and B2B invoicing in Morocco. Small businesses need invoicing that works offline without a monthly server, so I built it on Tauri v2, Nuxt 4, Rust, SeaORM, and SQLite. It ships as signed installers for Windows, macOS, and Linux.
 
 ## The interesting parts
@@ -74,3 +78,5 @@ Pairing Tauri v2 with `tauri-specta` generates TypeScript bindings directly from
 ### Inventory, clients & dashboard
 
 Tracks stock and products, groups each client's documents and unpaid balances, and renders a multi-language dashboard with Unovis charts.
+
+<MahalliLifecycleDiagram />

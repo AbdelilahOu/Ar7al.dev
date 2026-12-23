@@ -54,6 +54,10 @@ relatedProjects:
   - juryrigg
 ---
 
+<script>
+  import AttijariFlarePipelineDiagram from "$lib/components/diagrams/AttijariFlarePipelineDiagram.svelte";
+</script>
+
 AttijariFlare turns the monthly PDF statements from my Moroccan bank into a ledger I can actually trust. My bank has no CSV export and no API, so I built a personal tool around the PDF I already get: upload it, extract the rows with AI, verify the math, split cash withdrawals, and check the totals. Sign-ups are closed, so the live link is a landing page with the app behind login.
 
 ## The interesting parts
@@ -87,3 +91,5 @@ Any cash withdrawal or debit can be split into parts with its own category and n
 ### Dashboard & review queue
 
 Shows money in, money out, net, and closing balance across any month range, plus a review queue for uncategorized rows, low-confidence matches, unsplit cash, and flagged statements.
+
+<AttijariFlarePipelineDiagram />

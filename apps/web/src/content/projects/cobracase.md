@@ -44,6 +44,10 @@ relatedProjects:
   - attijariflare
 ---
 
+<script>
+  import CobracaseFlowDiagram from "$lib/components/diagrams/CobracaseFlowDiagram.svelte";
+</script>
+
 Cobracase is a custom phone case store built with Next.js, PostgreSQL via Drizzle ORM, Kinde, and Stripe. Customers upload an image, place it on their phone model, pick a color, material, and finish, and check out.
 
 ## The interesting parts
@@ -61,3 +65,5 @@ Trusting a Stripe success redirect breaks if a customer closes the tab right aft
 ### Admin dashboard
 
 A Kinde-gated view lists every paid order, updates fulfillment status, and tracks weekly and monthly revenue against a target.
+
+<CobracaseFlowDiagram />
