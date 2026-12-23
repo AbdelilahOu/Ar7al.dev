@@ -88,6 +88,9 @@
       "version": "0.0.0",
     },
   },
+  "patchedDependencies": {
+    "alchemy@0.94.0": "patches/alchemy@0.94.0.patch",
+  },
   "catalog": {
     "@cloudflare/workers-types": "^4.20260702.1",
     "@orpc/client": "^1.16.4",

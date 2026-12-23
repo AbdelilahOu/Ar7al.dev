@@ -292,7 +292,7 @@ body {
 .project-body h3 ~ p,
 .project-body h3 ~ ul,
 .project-body h3 ~ ol {
-  @apply mt-2 max-w-[calc(36rem+2.25rem)] pl-9 text-[15px] leading-7 sm:max-w-[calc(36rem+3rem)] sm:pl-12;
+  @apply mt-2 pl-9 text-[15px] leading-7 sm:pl-12;
 }
 
 .project-body a {

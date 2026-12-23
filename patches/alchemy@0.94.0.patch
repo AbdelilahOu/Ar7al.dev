@@ -1,0 +1,62 @@
+diff --git a/lib/cloudflare/miniflare/build-worker-options.js b/lib/cloudflare/miniflare/build-worker-options.js
+index 87ec2f695b809b12a4c6e32aed8497e5934dcd35..562d945c2f711bd5747816a94dd7515e1148499b 100644
+--- a/lib/cloudflare/miniflare/build-worker-options.js
++++ b/lib/cloudflare/miniflare/build-worker-options.js
+@@ -231,6 +231,7 @@ export const buildWorkerOptions = async (input) => {
+             }
+             case "ratelimit": {
+                 (options.ratelimits ??= {})[key] = {
++                    namespace_id: binding.namespace_id.toString(),
+                     simple: binding.simple,
+                 };
+                 break;
+@@ -242,9 +243,15 @@ export const buildWorkerOptions = async (input) => {
+             case "send_email": {
+                 const config = {
+                     name: key,
+-                    destination_address: binding.destinationAddress,
+-                    allowed_destination_addresses: binding.allowedDestinationAddresses,
+-                    allowed_sender_addresses: binding.allowedSenderAddresses,
++                    ...(binding.destinationAddress !== undefined
++                        ? { destination_address: binding.destinationAddress }
++                        : {}),
++                    ...(binding.allowedDestinationAddresses !== undefined
++                        ? { allowed_destination_addresses: binding.allowedDestinationAddresses }
++                        : {}),
++                    ...(binding.allowedSenderAddresses !== undefined
++                        ? { allowed_sender_addresses: binding.allowedSenderAddresses }
++                        : {}),
+                 };
+                 if (isRemoteBinding(binding)) {
+                     remoteBindings.push({
+diff --git a/src/cloudflare/miniflare/build-worker-options.ts b/src/cloudflare/miniflare/build-worker-options.ts
+index 5cb26ab6aed68e7a6961cd77906499428587a8c9..b9e52ca191ff13e7f35c56d2b86cbb1490c0360b 100644
+--- a/src/cloudflare/miniflare/build-worker-options.ts
++++ b/src/cloudflare/miniflare/build-worker-options.ts
+@@ -303,6 +303,7 @@ export const buildWorkerOptions = async (
+       }
+       case "ratelimit": {
+         (options.ratelimits ??= {})[key] = {
++          namespace_id: binding.namespace_id.toString(),
+           simple: binding.simple,
+         };
+         break;
+@@ -314,9 +315,15 @@ export const buildWorkerOptions = async (
+       case "send_email": {
+         const config = {
+           name: key,
+-          destination_address: binding.destinationAddress,
+-          allowed_destination_addresses: binding.allowedDestinationAddresses,
+-          allowed_sender_addresses: binding.allowedSenderAddresses,
++          ...(binding.destinationAddress !== undefined
++            ? { destination_address: binding.destinationAddress }
++            : {}),
++          ...(binding.allowedDestinationAddresses !== undefined
++            ? { allowed_destination_addresses: binding.allowedDestinationAddresses }
++            : {}),
++          ...(binding.allowedSenderAddresses !== undefined
++            ? { allowed_sender_addresses: binding.allowedSenderAddresses }
++            : {}),
+         };
+         if (isRemoteBinding(binding)) {
+           remoteBindings.push({
