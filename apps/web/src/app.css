@@ -200,7 +200,7 @@ body {
 }
 
 .prose code {
-  border-radius: 0.25rem;
+  border-radius: 2px;
   background-color: var(--color-raised);
   padding: 0.125rem 0.375rem;
   font-size: 0.875em;
@@ -211,7 +211,7 @@ body {
   margin-bottom: 1.25rem;
   overflow-x: auto;
   border: 1px solid var(--color-line);
-  border-radius: 0.375rem;
+  border-radius: 2px;
   background-color: var(--color-card) !important;
   padding: 1.25rem;
   line-height: 1.6;
@@ -227,7 +227,7 @@ body {
   width: auto;
   max-height: 30rem;
   border: 1px solid var(--color-line);
-  border-radius: 0.375rem;
+  border-radius: 2px;
 }
 
 .prose blockquote {
@@ -267,7 +267,7 @@ body {
 }
 
 .project-body img {
-  @apply h-auto w-full rounded-md border border-line;
+  @apply h-auto w-full rounded-xs border border-line;
 }
 
 .project-body h2 {
@@ -300,11 +300,11 @@ body {
 }
 
 .project-body code {
-  @apply rounded bg-raised px-1.5 py-0.5 text-[0.9em] text-ink;
+  @apply rounded-xs bg-raised px-1.5 py-0.5 text-[0.9em] text-ink;
 }
 
 .project-body pre {
-  @apply mt-4 mb-2 ml-9 overflow-x-auto rounded-md border border-line bg-card p-5 text-sm leading-relaxed sm:ml-12;
+  @apply mt-4 mb-2 ml-9 overflow-x-auto rounded-xs border border-line bg-card p-5 text-sm leading-relaxed sm:ml-12;
 }
 
 .project-body pre code {

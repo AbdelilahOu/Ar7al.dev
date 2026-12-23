@@ -13,19 +13,19 @@
     <div class="flex flex-wrap gap-1.5 text-[11px]" role="group" aria-label="Switch DBMcp view">
       <label
         for="db-tab-engines"
-        class="cursor-pointer rounded border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
+        class="cursor-pointer rounded-xs border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
       >
         Engine matrix
       </label>
       <label
         for="db-tab-core"
-        class="cursor-pointer rounded border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
+        class="cursor-pointer rounded-xs border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
       >
         Core (10)
       </label>
       <label
         for="db-tab-advanced"
-        class="cursor-pointer rounded border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
+        class="cursor-pointer rounded-xs border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
       >
         Advanced (+17)
       </label>
@@ -33,7 +33,7 @@
   </div>
 
   <!-- Panel 1: Driver Capability Matrix -->
-  <div class="db-panel db-panel-engines overflow-x-auto rounded-md border border-line bg-card">
+  <div class="db-panel db-panel-engines overflow-x-auto rounded-xs border border-line bg-card">
     <table class="w-full min-w-[460px] border-collapse text-left text-xs">
       <thead>
         <tr class="border-b border-line text-[11px] uppercase tracking-wider text-ink-mute">
@@ -92,9 +92,9 @@
 
   <!-- Panel 2: Core 10 Tools -->
   <div
-    class="db-panel db-panel-core grid gap-3 rounded-md border border-line bg-card p-4 sm:grid-cols-2"
+    class="db-panel db-panel-core grid gap-3 rounded-xs border border-line bg-card p-4 sm:grid-cols-2"
   >
-    <div class="space-y-2 rounded border border-line bg-page p-3.5">
+    <div class="space-y-2 rounded-xs border border-line bg-page p-3.5">
       <div class="text-[11px] uppercase tracking-wider text-ink-mute">Connections (3)</div>
       <div class="flex flex-wrap gap-1.5 text-xs">
         <code>list_connections</code>
@@ -102,7 +102,7 @@
         <code>test_connection</code>
       </div>
     </div>
-    <div class="space-y-2 rounded border border-line bg-page p-3.5">
+    <div class="space-y-2 rounded-xs border border-line bg-page p-3.5">
       <div class="text-[11px] uppercase tracking-wider text-ink-mute">Discovery (4)</div>
       <div class="flex flex-wrap gap-1.5 text-xs">
         <code>get_db_info</code>
@@ -111,14 +111,14 @@
         <code>describe_table</code>
       </div>
     </div>
-    <div class="space-y-2 rounded border border-line bg-page p-3.5">
+    <div class="space-y-2 rounded-xs border border-line bg-page p-3.5">
       <div class="text-[11px] uppercase tracking-wider text-ink-mute">Guarded queries (2)</div>
       <div class="flex flex-wrap gap-1.5 text-xs">
         <code>select_query</code>
         <code>execute_query</code>
       </div>
     </div>
-    <div class="space-y-2 rounded border border-line bg-page p-3.5">
+    <div class="space-y-2 rounded-xs border border-line bg-page p-3.5">
       <div class="text-[11px] uppercase tracking-wider text-ink-mute">Utilities (1)</div>
       <div class="flex flex-wrap gap-1.5 text-xs">
         <code>generate_id</code>
@@ -127,7 +127,7 @@
   </div>
 
   <!-- Panel 3: Advanced +17 Tools -->
-  <div class="db-panel db-panel-advanced space-y-3 rounded-md border border-line bg-card p-4">
+  <div class="db-panel db-panel-advanced space-y-3 rounded-xs border border-line bg-card p-4">
     <div class="text-xs text-ink-soft">
       Enabled when <code>settings.advanced</code> is <code>true</code> (default). Capability flags return
       clean responses on engines without sequences or enums.

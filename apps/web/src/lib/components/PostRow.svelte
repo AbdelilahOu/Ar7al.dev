@@ -23,7 +23,7 @@
 {#snippet cover()}
   {#if post.cover}
     <div
-      class="w-full max-w-xl overflow-hidden rounded-md border border-line"
+      class="w-full max-w-xl overflow-hidden rounded-xs border border-line"
       style:view-transition-name="post-{post.slug}-image"
     >
       <ThemedImage

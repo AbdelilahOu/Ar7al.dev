@@ -17,26 +17,26 @@
     >
       <label
         for="af-stage-all"
-        class="cursor-pointer rounded border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
+        class="cursor-pointer rounded-xs border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
       >
         Full flow
       </label>
       <label
         for="af-stage-extract"
-        class="cursor-pointer rounded border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
+        class="cursor-pointer rounded-xs border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
       >
         01 Extract &amp; verify
       </label>
       <label
         for="af-stage-enrich"
-        class="cursor-pointer rounded border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
+        class="cursor-pointer rounded-xs border border-line bg-card px-2.5 py-1 text-ink-soft transition-colors hover:border-ink-mute hover:text-ink"
       >
         02 Vectorize &amp; ledger
       </label>
     </div>
   </div>
 
-  <div class="af-canvas overflow-x-auto rounded-md border border-line bg-card p-3 sm:p-4">
+  <div class="af-canvas overflow-x-auto rounded-xs border border-line bg-card p-3 sm:p-4">
     <svg
       class="block h-auto w-full min-w-[600px]"
       viewBox="0 0 720 330"

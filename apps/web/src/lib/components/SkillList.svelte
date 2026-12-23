@@ -17,7 +17,7 @@
     {#each skills as skill}
       {@const icon = skillIcon(skill)}
       <li
-        class="inline-flex items-center gap-2 rounded border border-line bg-card px-2.5 py-1 text-xs text-ink"
+        class="inline-flex items-center gap-2 rounded-xs border border-line bg-card px-2.5 py-1 text-xs text-ink"
       >
         {#if icon}
           <img
@@ -31,7 +31,7 @@
           />
         {:else}
           <span
-            class="flex size-3.5 shrink-0 items-center justify-center rounded-sm border border-line text-[9px] text-ink-mute"
+            class="flex size-3.5 shrink-0 items-center justify-center rounded-xs border border-line text-[9px] text-ink-mute"
           >
             {skill.charAt(0)}
           </span>

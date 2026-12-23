@@ -16,7 +16,7 @@
   {#each tech as name}
     {@const icon = skillIcon(name)}
     <li
-      class="inline-flex items-center whitespace-nowrap rounded border border-line bg-card {size ===
+      class="inline-flex items-center whitespace-nowrap rounded-xs border border-line bg-card {size ===
       'sm'
         ? 'gap-1.5 px-2 py-0.5 text-[11px] text-ink-soft'
         : 'gap-1.5 px-2.5 py-1 text-xs text-ink'}"

@@ -10,7 +10,7 @@
 </script>
 
 <span
-  class="flex shrink-0 items-center justify-center rounded-lg border border-line bg-card {size ===
+  class="flex shrink-0 items-center justify-center rounded-xs border border-line bg-card {size ===
   'lg'
     ? 'size-12'
     : 'size-9 sm:size-10'}"

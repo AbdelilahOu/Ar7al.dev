@@ -1,5 +1,5 @@
 <figure class="afv-mini mt-4 pl-9 sm:pl-12">
-  <div class="overflow-x-auto rounded-md border border-line bg-card p-3">
+  <div class="overflow-x-auto rounded-xs border border-line bg-card p-3">
     <svg
       class="block h-auto w-full min-w-[540px]"
       viewBox="0 0 660 144"
