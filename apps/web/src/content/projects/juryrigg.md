@@ -59,7 +59,10 @@ relatedProjects:
 ---
 
 <script>
+  import JuryriggApprovalSafeDiagram from "$lib/components/diagrams/JuryriggApprovalSafeDiagram.svelte";
   import JuryriggArchitectureDiagram from "$lib/components/diagrams/JuryriggArchitectureDiagram.svelte";
+  import JuryriggArtifactsQuotaDiagram from "$lib/components/diagrams/JuryriggArtifactsQuotaDiagram.svelte";
+  import JuryriggClefGateDiagram from "$lib/components/diagrams/JuryriggClefGateDiagram.svelte";
 </script>
 
 Juryrigg is an open-source observability and auto-fix agent running completely on Cloudflare Workers. I built it to try out Cloudflare's newer features (Workflows, Artifacts, Clef 2, Email Service, and private Service Bindings) in one real app. It listens to GitHub webhooks and Cloudflare Logpush, drops noise early, writes a tested patch, and waits for an email click before opening a PR.
@@ -68,21 +71,21 @@ Juryrigg is an open-source observability and auto-fix agent running completely o
 
 ### Filtering out noise with Clef 2 first
 
-Most production alerts and broken CI runs aren't code bugs. They're random timeouts, missing env vars, or bad secrets. Calling a 32B coding model on every failure wastes quota and produces useless diffs.
+Most production alerts and broken CI runs aren't code bugs — they're timeouts, missing env vars, or bad secrets. Calling a 32B coding model on every failure wastes quota and drafts bad diffs, so Clef 2 (`@cf/cloudflare/clef-2`) gates every alert before any file is opened.
 
-Every webhook gets HMAC-verified, fingerprinted, and deduplicated in KV and D1 first. Then Clef 2 (`@cf/cloudflare/clef-2`) scores whether the failure is actually patchable in code. If it's a config issue or a transient blip, the workflow stops right there with zero file reads and zero LLM calls.
+<JuryriggClefGateDiagram />
 
 ### Staying inside Artifacts' free tier
 
-Cloudflare Artifacts caps the free tier at 100 MB total storage, 32 MB per repo, and 1,000 weighted ops a day. Cloning a repo on every incident would burn through that immediately.
+Cloudflare Artifacts caps the free tier at 100 MB total storage, 32 MB per repo, and 1,000 weighted ops a day. Cloning on every alert burns through that fast, so Juryrigg reads only stack-trace files first and never creates a fork until you approve.
 
-Instead, Juryrigg reads only the files from the stack trace using `repo.readFile()` (0.01 ops each). Qwen 2.5 Coder 32B verifies the bug, drafts a unified diff, and dry-runs it in memory before emailing anyone. Only after approval does it create a shallow fork, apply the patch with `isomorphic-git` on a `juryrigg/fix-*` branch, open the PR, and delete the fork in `finally`.
+<JuryriggArtifactsQuotaDiagram />
 
 ### Human approval with zero idle CPU
 
-Waiting on a human can take hours, and letting an agent push straight to `main` is a bad idea. Email scanners also prefetch links, which breaks naive one-click approve URLs.
+Waiting on a human can take hours, and email scanners routinely prefetch links (breaking naive one-click approve URLs). Each incident hibernates on `step.waitForEvent()` and separates safe `GET` previews from nonce-verified `POST` approvals.
 
-Each incident runs in a Cloudflare Workflow that sends a signed email and sleeps on `step.waitForEvent()`, using zero CPU while waiting. `GET /approvals/:token` only shows a confirmation page. The workflow only resumes on an explicit `POST` with a single-use KV nonce, and never touches `main`.
+<JuryriggApprovalSafeDiagram />
 
 ## Also in the app
 

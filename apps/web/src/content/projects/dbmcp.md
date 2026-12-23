@@ -44,6 +44,8 @@ relatedProjects:
 ---
 
 <script>
+  import DbMcpDriverPatternDiagram from "$lib/components/diagrams/DbMcpDriverPatternDiagram.svelte";
+  import DbMcpGuardrailsDiagram from "$lib/components/diagrams/DbMcpGuardrailsDiagram.svelte";
   import DbMcpToolMatrix from "$lib/components/diagrams/DbMcpToolMatrix.svelte";
 </script>
 
@@ -53,13 +55,15 @@ DBMcp is a Go MCP server that lets AI assistants like Claude Code and Cursor ins
 
 ### One Driver interface instead of scattered branches
 
-The first version stored the database type as a string and branched with `if dbType == ...` inside every handler. Adding MySQL and SQLite that way meant leaking engine quirks across all 27 tools.
+The first version branched with `if dbType == ...` inside every handler, leaking engine quirks across all 27 tools. Moving every dialect behind one `Driver` interface with capability flags turned adding a new engine into a single file (full write-up in [Go Driver Interface Pattern: Refactoring DBMcp](/blog/go-driver-interface-pattern)).
 
-I moved every engine-specific query behind a single `Driver` interface with capability flags (like SQLite having no enums or sequences). Adding another SQL dialect now takes one file. Full write-up in [Go Driver Interface Pattern: Refactoring DBMcp](/blog/go-driver-interface-pattern).
+<DbMcpDriverPatternDiagram />
 
 ### Keeping LLM queries safe and focused
 
-`select_query` only allows `SELECT` and `WITH`, adds `LIMIT 100` by default, and times out after 30 seconds. `execute_query` blocks destructive DDL (`DROP DATABASE`, `DROP SCHEMA`, `TRUNCATE`). Setting `advanced: false` trims the 27 tools down to 10 core ones so the model has less noise to pick from.
+Raw database access fails when an agent runs unbounded queries or gets lost in too many tool schemas. DBMcp enforces read/write guardrails at the tool layer and lets you toggle the tool surface down to 10 core tools.
+
+<DbMcpGuardrailsDiagram />
 
 ### One static binary over stdio
 

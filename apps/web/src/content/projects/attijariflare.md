@@ -55,7 +55,10 @@ relatedProjects:
 ---
 
 <script>
+  import AttijariBalanceCheckDiagram from "$lib/components/diagrams/AttijariBalanceCheckDiagram.svelte";
   import AttijariFlarePipelineDiagram from "$lib/components/diagrams/AttijariFlarePipelineDiagram.svelte";
+  import AttijariQueueIsolationDiagram from "$lib/components/diagrams/AttijariQueueIsolationDiagram.svelte";
+  import AttijariVectorMatchDiagram from "$lib/components/diagrams/AttijariVectorMatchDiagram.svelte";
 </script>
 
 AttijariFlare turns the monthly PDF statements from my Moroccan bank into a ledger I can actually trust. My bank has no CSV export and no API, so I built a personal tool around the PDF I already get: upload it, extract the rows with AI, verify the math, split cash withdrawals, and check the totals. Sign-ups are closed, so the live link is a landing page with the app behind login.
@@ -64,23 +67,25 @@ AttijariFlare turns the monthly PDF statements from my Moroccan bank into a ledg
 
 ### Catching LLM mistakes before they ruin balances
 
-You can't trust an LLM blindly with money. If Llama 3.3 70B drops one row or flips a sign, every monthly total goes wrong silently.
+You can't trust an LLM blindly with money — if Llama 3.3 70B drops one row or flips a sign, every monthly total drifts silently. Every extracted chunk has to pass two balance checks before it touches D1.
 
-After converting the PDF to markdown and extracting chunks in JSON mode, the app checks two rules: opening balance plus all rows must equal the closing balance, and each row's running balance must line up with the previous one. Bad chunks bisect and retry on their own, and any mismatch flags the statement for review.
+<AttijariBalanceCheckDiagram />
 
 ### Categorizing French & Arabic merchants cheaply
 
-Running a 70B model on every transaction is slow and eats through Cloudflare's free neuron quota. Moroccan statements also mix French and Arabic names, which breaks simple keyword matching.
+Calling a 70B model on every transaction burns free neuron quota, and mixed French/Arabic merchant strings break keyword rules. Confirmed merchants live in Vectorize so repeat spending skips the LLM completely.
 
-Instead, I embed merchant names with `bge-m3` and check Vectorize against confirmed merchants first. Close matches categorize immediately; only unseen merchants fall back to the LLM. Fixing a category updates that merchant's vector and lets me backfill older rows.
+<AttijariVectorMatchDiagram />
 
 ### Keeping one bad PDF from stalling the queue
 
-Statements are deduplicated by file hash, saved in R2, and tracked across explicit states (`queued`, `extracting`, `parsed`, `needs review`, `failed`). Extraction and enrichment run on separate Cloudflare Queues with their own dead-letter queues, so one broken PDF never blocks the rest.
+Extraction and enrichment run on separate Cloudflare Queues with their own dead-letter queues, so a malformed statement gets isolated without holding up other statements.
+
+<AttijariQueueIsolationDiagram />
 
 ### Running dev, PR previews, and prod for $0
 
-Everything sits inside Cloudflare's free tier: the Hono + oRPC API, both queue consumers, Solid 2 frontend, EU D1 and R2, Workers AI, and Vectorize. Alchemy defines all three stages in TypeScript, and GitHub Actions spins up an isolated preview with a fresh database for every PR.
+Everything sits inside Cloudflare's free tier (Hono + oRPC API, both queue consumers, Solid 2 frontend, EU D1 and R2, Workers AI, and Vectorize). Alchemy defines all three stages in TypeScript, and GitHub Actions spins up an isolated preview with a fresh database for every PR.
 
 ## Also in the app
 

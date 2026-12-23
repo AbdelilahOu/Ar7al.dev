@@ -45,6 +45,7 @@ relatedProjects:
 ---
 
 <script>
+  import CobracaseCanvasCropDiagram from "$lib/components/diagrams/CobracaseCanvasCropDiagram.svelte";
   import CobracaseFlowDiagram from "$lib/components/diagrams/CobracaseFlowDiagram.svelte";
 </script>
 
@@ -54,7 +55,9 @@ Cobracase is a custom phone case store built with Next.js, PostgreSQL via Drizzl
 
 ### Cropping the print file in the browser
 
-Customers drag and resize their image over a phone mockup with `react-rnd`. Instead of processing images on serverless functions, the configurator redraws the image onto an HTML canvas at the exact chosen scale, crops it to the case bounds in the browser, and uploads the print-ready file through UploadThing.
+Instead of burning serverless compute on image manipulation, the configurator crops the design directly on an HTML canvas in the browser before uploading.
+
+<CobracaseCanvasCropDiagram />
 
 ### Webhook-driven fulfillment
 
