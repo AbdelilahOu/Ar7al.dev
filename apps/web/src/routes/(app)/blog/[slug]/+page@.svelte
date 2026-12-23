@@ -63,12 +63,14 @@
       title: project.title,
       description: project.description,
       kind: "Project" as const,
+      date: project.createdAt,
     })),
     ...props.data.relatedPosts.map((post) => ({
       href: `/blog/${post.slug}`,
       title: post.title,
       description: post.description,
       kind: "Article" as const,
+      date: post.date,
     })),
   ]);
 

@@ -6,6 +6,7 @@
     title: string;
     description: string;
     kind: "Article" | "Project";
+    date?: string;
   }
 
   interface Props {
@@ -14,26 +15,41 @@
   }
 
   let { heading = "Related", items }: Props = $props();
+
+  function shortDate(value?: string): string | null {
+    if (!value) return null;
+    const parsed = new Date(value);
+    if (Number.isNaN(parsed.getTime())) return null;
+    return parsed.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  }
 </script>
 
 {#if items.length > 0}
-  <section class="space-y-6" aria-label={heading}>
+  <section class="space-y-5" aria-label={heading}>
     <h2 class="font-display text-3xl italic text-ink md:text-4xl">{heading}</h2>
-    <ul class="group/list space-y-6">
+    <ul class="group/list divide-y divide-line border-y border-line">
       {#each items as item}
+        {@const formattedDate = shortDate(item.date)}
         <li>
           <a
             href={item.href}
-            class="group block transition-opacity duration-300 group-hover/list:opacity-40 hover:opacity-100"
+            title="{item.title} — {item.description}"
+            class="group flex items-baseline gap-3 py-3.5 transition-opacity duration-300 group-hover/list:opacity-40 hover:opacity-100"
           >
-            <div class="flex items-center gap-3">
-              <span class="text-xs uppercase tracking-widest text-ink-mute">{item.kind}</span>
-            </div>
-            <div class="mt-1 flex items-center gap-3">
-              <h3 class="text-lg leading-snug text-ink sm:text-xl">{item.title}</h3>
+            <span class="flex shrink-0 items-center gap-1.5 text-sm text-ink sm:text-[15px]">
+              <span>{item.title}</span>
               <HoverArrow />
-            </div>
-            <p class="mt-2 max-w-xl text-sm leading-6 text-ink-soft">{item.description}</p>
+            </span>
+            <span class="min-w-0 flex-1 truncate text-xs text-ink-soft sm:text-sm">
+              {item.description}
+            </span>
+            {#if formattedDate}
+              <span
+                class="hidden shrink-0 text-xs whitespace-nowrap text-ink-mute tabular-nums sm:inline"
+              >
+                {formattedDate}
+              </span>
+            {/if}
           </a>
         </li>
       {/each}

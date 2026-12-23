@@ -61,20 +61,24 @@
   let created = $derived(
     new Date(meta.createdAt).toLocaleDateString("en-US", { month: "long", year: "numeric" }),
   );
-  let relatedItems = $derived<RelatedItem[]>([
-    ...props.data.relatedPosts.map((post) => ({
-      href: `/blog/${post.slug}`,
-      title: post.title,
-      description: post.description,
-      kind: "Article" as const,
-    })),
-    ...props.data.relatedProjects.map((project) => ({
-      href: `/projects/${project.slug}`,
-      title: project.title,
-      description: project.description,
-      kind: "Project" as const,
-    })),
-  ]);
+  let relatedItems = $derived<RelatedItem[]>(
+    [
+      ...props.data.relatedProjects.map((project) => ({
+        href: `/projects/${project.slug}`,
+        title: project.title,
+        description: project.description,
+        kind: "Project" as const,
+        date: project.createdAt,
+      })),
+      ...props.data.relatedPosts.map((post) => ({
+        href: `/blog/${post.slug}`,
+        title: post.title,
+        description: post.description,
+        kind: "Article" as const,
+        date: post.date,
+      })),
+    ].slice(0, 2),
+  );
 </script>
 
 <svelte:head>
