@@ -27,14 +27,14 @@
 {#if items.length > 0}
   <section class="space-y-5" aria-label={heading}>
     <h2 class="font-display text-3xl italic text-ink md:text-4xl">{heading}</h2>
-    <ul class="group/list divide-y divide-line border-y border-line">
+    <ul class="group/list space-y-4">
       {#each items as item}
         {@const formattedDate = shortDate(item.date)}
         <li>
           <a
             href={item.href}
             title="{item.title} — {item.description}"
-            class="group flex items-baseline gap-3 py-3.5 transition-opacity duration-300 group-hover/list:opacity-40 hover:opacity-100"
+            class="group flex items-baseline gap-3 transition-opacity duration-300 group-hover/list:opacity-40 hover:opacity-100"
           >
             <span class="flex shrink-0 items-center gap-1.5 text-sm text-ink sm:text-[15px]">
               <span>{item.title}</span>
