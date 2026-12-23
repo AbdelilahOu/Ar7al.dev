@@ -80,10 +80,6 @@ Waiting on a human can take hours, and letting an agent push straight to `main` 
 
 Each incident runs in a Cloudflare Workflow that sends a signed email and sleeps on `step.waitForEvent()`, using zero CPU while waiting. `GET /approvals/:token` only shows a confirmation page. The workflow only resumes on an explicit `POST` with a single-use KV nonce, and never touches `main`.
 
-### Private API Worker behind a Service Binding
-
-`apps/server` deploys with `workersDev: false` and no public domain. It connects privately to `apps/web` over a Cloudflare Service Binding, so all auth, webhook, and approval traffic stays on `juryrigg.ar7al.dev`.
-
 ## Also in the app
 
 ### Incident console & diff viewer
