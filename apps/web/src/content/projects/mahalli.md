@@ -77,6 +77,6 @@ Pairing Tauri v2 with `tauri-specta` generates TypeScript bindings directly from
 
 ### Inventory, clients & dashboard
 
-Tracks stock and products, groups each client's documents and unpaid balances, and renders a multi-language dashboard with Unovis charts.
+The app also tracks stock and products, groups each client's documents and unpaid balances, and renders a multi-language dashboard with Unovis charts.
 
 <MahalliLifecycleDiagram />

@@ -71,19 +71,19 @@ Juryrigg is an open-source observability and auto-fix agent running completely o
 
 ### Filtering out noise with Clef 2 first
 
-Most production alerts and broken CI runs aren't code bugs — they're timeouts, missing env vars, or bad secrets. Calling a 32B coding model on every failure wastes quota and drafts bad diffs, so Clef 2 (`@cf/cloudflare/clef-2`) gates every alert before any file is opened.
+Most production alerts and broken CI runs aren't code bugs; they're timeouts, missing env vars, or bad secrets. Calling a 32B coding model on every failure wastes quota and produces bad diffs, so Clef 2 (`@cf/cloudflare/clef-2`) checks every alert before any file is opened.
 
 <JuryriggClefGateDiagram />
 
 ### Staying inside Artifacts' free tier
 
-Cloudflare Artifacts caps the free tier at 100 MB total storage, 32 MB per repo, and 1,000 weighted ops a day. Cloning on every alert burns through that fast, so Juryrigg reads only stack-trace files first and never creates a fork until you approve.
+Cloudflare Artifacts caps the free tier at 100 MB total storage, 32 MB per repo, and 1,000 weighted ops a day. Cloning on every alert burns through that fast, so Juryrigg only reads the files mentioned in the stack trace first and doesn't create a fork until you approve.
 
 <JuryriggArtifactsQuotaDiagram />
 
 ### Human approval with zero idle CPU
 
-Waiting on a human can take hours, and email scanners routinely prefetch links (breaking naive one-click approve URLs). Each incident hibernates on `step.waitForEvent()` and separates safe `GET` previews from nonce-verified `POST` approvals.
+Waiting on a human can take hours, and email scanners routinely prefetch links, which breaks naive one-click approve URLs. Each incident pauses on `step.waitForEvent()` and separates safe `GET` previews from nonce-verified `POST` approvals.
 
 <JuryriggApprovalSafeDiagram />
 
@@ -91,10 +91,10 @@ Waiting on a human can take hours, and email scanners routinely prefetch links (
 
 ### Incident console & diff viewer
 
-Shows deduplicated incidents, occurrence counts, Clef 2 triage notes, step-by-step workflow timelines, and the generated diff with a link to the PR.
+You can browse deduplicated incidents with occurrence counts, Clef 2 triage notes, step-by-step workflow timelines, and the generated diff alongside a link to the PR.
 
 ### Repo picker, policies & self-hosting docs
 
-Includes a one-click GitHub repo picker, per-user settings for approval email and Clef 2 thresholds, and a `/docs` guide to self-host with just a Cloudflare and GitHub account.
+There is a one-click GitHub repo picker, per-user settings for your approval email and Clef 2 thresholds, and a `/docs` guide for self-hosting with just a Cloudflare and GitHub account.
 
 <JuryriggArchitectureDiagram />

@@ -49,25 +49,25 @@ relatedProjects:
   import DbMcpToolMatrix from "$lib/components/diagrams/DbMcpToolMatrix.svelte";
 </script>
 
-DBMcp is a Go MCP server that lets AI assistants like Claude Code and Cursor inspect and query PostgreSQL, MySQL, and SQLite databases. It started as a Postgres-only tool and grew to handle all three engines from one `connections.json` file, with mid-session database switching.
+DBMcp is a Go MCP server that lets AI assistants like Claude Code and Cursor inspect and query PostgreSQL, MySQL, and SQLite databases. It started as a Postgres-only tool and grew to handle all three engines from one `connections.json` file, letting the assistant switch databases mid-session.
 
 ## The interesting parts
 
 ### One Driver interface instead of scattered branches
 
-The first version branched with `if dbType == ...` inside every handler, leaking engine quirks across all 27 tools. Moving every dialect behind one `Driver` interface with capability flags turned adding a new engine into a single file (full write-up in [Go Driver Interface Pattern: Refactoring DBMcp](/blog/go-driver-interface-pattern)).
+The first version had `if dbType == ...` branches inside every handler, so engine quirks leaked across all 27 tools. Putting each dialect behind one `Driver` interface with capability flags meant adding a new engine only takes a single file (full write-up in [Go Driver Interface Pattern: Refactoring DBMcp](/blog/go-driver-interface-pattern)).
 
 <DbMcpDriverPatternDiagram />
 
 ### Keeping LLM queries safe and focused
 
-Raw database access fails when an agent runs unbounded queries or gets lost in too many tool schemas. DBMcp enforces read/write guardrails at the tool layer and lets you toggle the tool surface down to 10 core tools.
+Raw database access goes wrong fast when an agent runs unbounded queries or gets lost in too many tool schemas. DBMcp enforces read/write guardrails at the tool layer and lets you cut the exposed list down to 10 core tools.
 
 <DbMcpGuardrailsDiagram />
 
 ### One static binary over stdio
 
-AI clients spawn local MCP servers on every session, so startup speed matters. Building in Go with `modernc.org/sqlite` gives one cross-compiled binary with no cgo and no Node or Python runtime. Named connections live in `connections.json`, and the assistant can switch between them live.
+AI clients spawn local MCP servers on every session, so startup speed matters. Building in Go with `modernc.org/sqlite` gives one cross-compiled binary with no cgo and no Node or Python runtime. Connections are defined in `connections.json`, and the assistant can switch between them on the fly.
 
 ## Quickstart and configuration
 

@@ -67,34 +67,34 @@ AttijariFlare turns the monthly PDF statements from my Moroccan bank into a ledg
 
 ### Catching LLM mistakes before they ruin balances
 
-You can't trust an LLM blindly with money — if Llama 3.3 70B drops one row or flips a sign, every monthly total drifts silently. Every extracted chunk has to pass two balance checks before it touches D1.
+You can't trust an LLM with money. If Llama 3.3 70B drops a row or flips a sign, every monthly total drifts silently. Each extracted chunk has to pass two balance checks before it touches D1.
 
 <AttijariBalanceCheckDiagram />
 
 ### Categorizing French & Arabic merchants cheaply
 
-Calling a 70B model on every transaction burns free neuron quota, and mixed French/Arabic merchant strings break keyword rules. Confirmed merchants live in Vectorize so repeat spending skips the LLM completely.
+Calling a 70B model on every transaction burns through the free neuron quota, and mixed French/Arabic merchant names break keyword rules. Once I confirm a merchant, it gets stored in Vectorize so repeat transactions skip the LLM.
 
 <AttijariVectorMatchDiagram />
 
 ### Keeping one bad PDF from stalling the queue
 
-Extraction and enrichment run on separate Cloudflare Queues with their own dead-letter queues, so a malformed statement gets isolated without holding up other statements.
+Extraction and enrichment run on separate Cloudflare Queues, each with its own dead-letter queue, so one bad PDF gets set aside without holding up the rest.
 
 <AttijariQueueIsolationDiagram />
 
 ### Running dev, PR previews, and prod for $0
 
-Everything sits inside Cloudflare's free tier (Hono + oRPC API, both queue consumers, Solid 2 frontend, EU D1 and R2, Workers AI, and Vectorize). Alchemy defines all three stages in TypeScript, and GitHub Actions spins up an isolated preview with a fresh database for every PR.
+Everything runs on Cloudflare's free tier: the Hono and oRPC API, both queue consumers, the Solid 2 frontend, EU D1 and R2, Workers AI, and Vectorize. Alchemy defines all three stages in TypeScript, and GitHub Actions spins up an isolated preview with a fresh database for every PR.
 
 ## Also in the app
 
 ### Split cash withdrawals
 
-Any cash withdrawal or debit can be split into parts with its own category and note. Reports count the parts instead of the lump sum so I can see where the cash went.
+Any cash withdrawal or debit can be split into parts, each with its own category and note. Reports count the parts instead of the lump sum so I can see where the cash went.
 
 ### Dashboard & review queue
 
-Shows money in, money out, net, and closing balance across any month range, plus a review queue for uncategorized rows, low-confidence matches, unsplit cash, and flagged statements.
+The dashboard shows money in, money out, net, and closing balance across any month range. There is also a review queue for uncategorized rows, low-confidence matches, unsplit cash, and flagged statements.
 
 <AttijariFlarePipelineDiagram />

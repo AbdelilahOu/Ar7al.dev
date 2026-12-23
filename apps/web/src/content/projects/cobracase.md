@@ -49,24 +49,24 @@ relatedProjects:
   import CobracaseFlowDiagram from "$lib/components/diagrams/CobracaseFlowDiagram.svelte";
 </script>
 
-Cobracase is a custom phone case store built with Next.js, PostgreSQL via Drizzle ORM, Kinde, and Stripe. Customers upload an image, place it on their phone model, pick a color, material, and finish, and check out.
+Cobracase is a custom phone case store built with Next.js, PostgreSQL via Drizzle ORM, Kinde, and Stripe. Customers upload an image, place it on their phone model, pick a color, material, and finish, then check out.
 
 ## The interesting parts
 
 ### Cropping the print file in the browser
 
-Instead of burning serverless compute on image manipulation, the configurator crops the design directly on an HTML canvas in the browser before uploading.
+Instead of cropping images on the server, the configurator draws and crops the design on an HTML canvas in the browser before uploading.
 
 <CobracaseCanvasCropDiagram />
 
 ### Webhook-driven fulfillment
 
-Trusting a Stripe success redirect breaks if a customer closes the tab right after paying. A verified Stripe webhook handles the state change instead: it marks the order paid, saves shipping and billing addresses to Postgres, and sends the confirmation email through Resend.
+Trusting a Stripe success redirect breaks if a customer closes the tab right after paying. A verified Stripe webhook handles it instead: it marks the order paid, saves the shipping and billing addresses to Postgres, and sends the confirmation email through Resend.
 
 ## Also in the app
 
 ### Admin dashboard
 
-A Kinde-gated view lists every paid order, updates fulfillment status, and tracks weekly and monthly revenue against a target.
+Behind Kinde auth, there is a view that lists every paid order, lets you update fulfillment status, and tracks weekly and monthly revenue against a target.
 
 <CobracaseFlowDiagram />
