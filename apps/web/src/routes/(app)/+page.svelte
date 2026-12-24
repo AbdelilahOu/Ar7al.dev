@@ -179,12 +179,12 @@
       >.
     </p>
     <p>
-      Open to new opportunities
+      Open to new opportunities ·
       <a
         href="/hire-me"
         class="text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink-mute"
       >
-        <span class="transition-colors group-hover:text-ink">· Morocco or remote</span>
+        <span class="transition-colors group-hover:text-ink">Morocco or remote</span>
         <span
           aria-hidden="true"
           class="inline-block text-ink-mute transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
