@@ -1,12 +1,12 @@
 <script lang="ts">
   import { SITE_EMAIL } from "$lib/site";
 
-  import { colors, serif } from "./og";
+  import { colors, display } from "./og";
   import OgFrame from "./OgFrame.svelte";
 </script>
 
 <OgFrame label="Hire me" path="ar7al.dev/hire-me">
-  <div style="display: flex; {serif} font-size: 64px; line-height: 1.05; color: {colors.ink};">
+  <div style="display: flex; {display} font-size: 64px; line-height: 1.05; color: {colors.ink};">
     Hire me
   </div>
 

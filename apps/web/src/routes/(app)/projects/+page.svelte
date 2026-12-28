@@ -115,9 +115,11 @@
 </svelte:head>
 
 <header class="space-y-4">
-  <h1 class="font-display text-5xl italic text-ink md:text-6xl">
+  <h1 class="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
     Projects
-    <span class="mt-1 block font-mono text-xl not-italic normal-case text-ink-soft md:text-2xl">
+    <span
+      class="mt-1 block font-mono text-xl font-normal tracking-normal normal-case text-ink-soft md:text-2xl"
+    >
       Software I've Built
     </span>
   </h1>
@@ -128,7 +130,9 @@
 </header>
 
 <section class="space-y-6">
-  <h2 class="font-display text-3xl italic text-ink md:text-4xl">Selected Work</h2>
+  <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+    Selected Work
+  </h2>
 
   {#if props.data.projects.length > 0}
     <ul class="group/list space-y-8">

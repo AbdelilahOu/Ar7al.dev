@@ -14,12 +14,12 @@
 }
 
 @font-face {
-  font-family: "Instrument Serif";
-  font-style: italic;
+  font-family: "Space Grotesk Variable";
+  font-style: normal;
   font-display: swap;
-  font-weight: 400;
-  src: url("@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2")
-    format("woff2");
+  font-weight: 300 700;
+  src: url("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2")
+    format("woff2-variations");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -27,7 +27,7 @@
 
 @theme {
   --color-accent: #10b981;
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", monospace;
 }
 
@@ -272,7 +272,7 @@ body {
 
 .project-body h2 {
   counter-set: item 0;
-  @apply mt-12 mb-8 font-display text-3xl text-ink italic md:text-4xl;
+  @apply mt-12 mb-8 font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl;
 }
 
 .project-body h3 {

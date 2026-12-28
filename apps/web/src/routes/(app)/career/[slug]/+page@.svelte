@@ -137,12 +137,14 @@
             <CompanyLogo company={meta.company} logo={meta.logo} mono={meta.logoMono} size="lg" />
           </div>
           <div class="min-w-0">
-            <h1 class="w-fit font-display text-4xl leading-tight italic text-ink md:text-5xl">
+            <h1
+              class="w-fit font-display text-3xl font-bold leading-tight tracking-tight text-ink md:text-4xl"
+            >
               <span class="block" style:view-transition-name="career-{props.data.slug}">
                 {meta.company}
               </span>
               <span
-                class="mt-1 block font-mono text-base not-italic text-ink-soft"
+                class="mt-1 block font-mono text-base font-normal tracking-normal text-ink-soft"
                 style:view-transition-name="career-{props.data.slug}-role"
               >
                 {meta.title}
@@ -177,7 +179,9 @@
 
       {#if meta.work?.length}
         <section class="space-y-8">
-          <h2 class="font-display text-3xl italic text-ink md:text-4xl">What I worked on</h2>
+          <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+            What I worked on
+          </h2>
           <NumberedList items={meta.work} />
         </section>
       {/if}
@@ -188,7 +192,9 @@
 
       {#if meta.takeaway}
         <section class="space-y-4">
-          <h2 class="font-display text-3xl italic text-ink md:text-4xl">What I took away</h2>
+          <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+            What I took away
+          </h2>
           <p class="max-w-2xl leading-8 text-ink-soft">{meta.takeaway}</p>
         </section>
       {/if}

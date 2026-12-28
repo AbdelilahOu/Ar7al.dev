@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { colors, serif, truncate } from "./og";
+  import { colors, display, truncate } from "./og";
   import OgFrame from "./OgFrame.svelte";
   import OgLogo from "./OgLogo.svelte";
 
@@ -19,7 +19,7 @@
   <div style="display: flex; align-items: center; gap: 24px;">
     <OgLogo {company} {logo} size={72} />
     <div style="display: flex; flex-direction: column;">
-      <span style="display: flex; {serif} font-size: 64px; line-height: 1; color: {colors.ink};"
+      <span style="display: flex; {display} font-size: 64px; line-height: 1; color: {colors.ink};"
         >{company}</span
       >
       <span style="display: flex; margin-top: 8px; font-size: 24px; color: {colors.inkSoft};"

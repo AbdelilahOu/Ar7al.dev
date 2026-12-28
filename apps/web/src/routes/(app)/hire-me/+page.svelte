@@ -151,9 +151,11 @@
 </svelte:head>
 
 <header class="space-y-4">
-  <h1 class="font-display text-5xl italic text-ink md:text-6xl">
+  <h1 class="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
     Hire me
-    <span class="mt-1 block font-mono text-xl not-italic normal-case text-ink-soft md:text-2xl">
+    <span
+      class="mt-1 block font-mono text-xl font-normal tracking-normal normal-case text-ink-soft md:text-2xl"
+    >
       Let's work together
     </span>
   </h1>
@@ -174,7 +176,7 @@
 <section class="max-w-xl">
   {#if status === "sent"}
     <div class="space-y-4 rounded-xs border border-line bg-card p-6">
-      <p class="font-display text-3xl italic text-ink">Message sent</p>
+      <p class="font-display text-2xl font-semibold tracking-tight text-ink">Message sent</p>
       <p class="text-sm leading-6 text-ink-soft">
         Thanks for reaching out. I've received your message and will reply to your email soon.
       </p>
@@ -306,6 +308,6 @@
 </section>
 
 <section class="space-y-4 border-t border-line pt-10">
-  <h2 class="font-display text-3xl italic text-ink md:text-4xl">Elsewhere</h2>
+  <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">Elsewhere</h2>
   <ContactLinks />
 </section>

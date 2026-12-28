@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { colors, serif } from "./og";
+  import { colors, display } from "./og";
   import OgFrame from "./OgFrame.svelte";
 
   const stack = ["Go", "TypeScript", "PostgreSQL", "Docker", "Next.js", "Tauri"];
 </script>
 
 <OgFrame label="Portfolio" path="ar7al.dev" showName={false}>
-  <div style="display: flex; {serif} font-size: 92px; line-height: 1; color: {colors.ink};">
+  <div style="display: flex; {display} font-size: 74px; line-height: 1.05; color: {colors.ink};">
     Abdelilah Ouaadouch
   </div>
   <div style="display: flex; margin-top: 22px; font-size: 32px; color: {colors.inkSoft};">

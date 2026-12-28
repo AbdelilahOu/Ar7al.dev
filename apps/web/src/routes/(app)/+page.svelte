@@ -138,9 +138,11 @@
 </svelte:head>
 
 <section class="space-y-4">
-  <h1 class="font-display text-5xl italic text-ink md:text-6xl">
+  <h1 class="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
     Abdelilah Ouaadouch
-    <span class="mt-1 block font-mono text-xl not-italic normal-case text-ink-soft md:text-2xl">
+    <span
+      class="mt-1 block font-mono text-xl font-normal tracking-normal normal-case text-ink-soft md:text-2xl"
+    >
       Senior Backend Engineer
     </span>
   </h1>
@@ -198,12 +200,14 @@
 
 <div class="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-4">
   <section class="space-y-4">
-    <h2 class="font-display text-3xl italic text-ink md:text-4xl">Contact</h2>
+    <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">Contact</h2>
     <ContactLinks />
   </section>
 
   <section class="flex flex-col gap-4">
-    <h2 class="font-display text-3xl italic text-ink md:text-4xl">GitHub Activity</h2>
+    <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+      GitHub Activity
+    </h2>
     <div class="h-28 md:h-auto md:flex-1">
       <GithubGraph year={props.data.year} />
     </div>
@@ -212,7 +216,9 @@
 
 <section class="space-y-6">
   <div class="flex items-center justify-between">
-    <h2 class="font-display text-3xl italic text-ink md:text-4xl">Experience</h2>
+    <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+      Experience
+    </h2>
     <a href="/career" class="text-sm text-ink-soft transition-colors hover:text-ink">
       All experience {"->"}
     </a>
@@ -226,7 +232,9 @@
 
 <section class="space-y-6">
   <div class="flex items-center justify-between">
-    <h2 class="font-display text-3xl italic text-ink md:text-4xl">Featured Projects</h2>
+    <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+      Featured Projects
+    </h2>
     <a href="/projects" class="text-sm text-ink-soft transition-colors hover:text-ink">
       All projects {"->"}
     </a>
@@ -240,7 +248,9 @@
 
 <section class="space-y-6">
   <div class="flex items-center justify-between">
-    <h2 class="font-display text-3xl italic text-ink md:text-4xl">Latest Posts</h2>
+    <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+      Latest Posts
+    </h2>
     <a href="/blog" class="text-sm text-ink-soft transition-colors hover:text-ink">
       All posts {"->"}
     </a>
@@ -257,7 +267,7 @@
 </section>
 
 <section class="space-y-6">
-  <h2 class="font-display text-3xl italic text-ink md:text-4xl">Skills</h2>
+  <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">Skills</h2>
   <SkillList label="Languages" skills={languages} />
   <SkillList label="Frameworks" skills={frameworks} />
   <SkillList label="Data & Cloud" skills={dataAndCloud} />

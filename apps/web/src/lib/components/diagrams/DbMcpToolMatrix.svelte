@@ -6,7 +6,7 @@
   <div class="flex flex-wrap items-end justify-between gap-3">
     <h2
       id="dbmcp-matrix-heading"
-      class="!m-0 font-display text-3xl leading-tight italic text-ink md:text-4xl"
+      class="!m-0 font-display text-2xl font-semibold leading-tight tracking-tight text-ink md:text-3xl"
     >
       Drivers &amp; tool map
     </h2>

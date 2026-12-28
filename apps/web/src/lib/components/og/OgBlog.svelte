@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { colors, serif, titleSize, truncate } from "./og";
+  import { colors, display, titleSize, truncate } from "./og";
   import OgFrame from "./OgFrame.svelte";
 
   interface Props {
@@ -14,7 +14,7 @@
 
 <OgFrame label="Blog post" path="ar7al.dev/blog">
   <div
-    style="display: flex; {serif} font-size: {titleSize(
+    style="display: flex; {display} font-size: {titleSize(
       title,
     )}px; line-height: 1.05; color: {colors.ink};"
   >

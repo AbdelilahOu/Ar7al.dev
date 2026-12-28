@@ -176,7 +176,7 @@
     <main class="space-y-12">
       <header class="space-y-4">
         <h1
-          class="w-fit font-display text-4xl leading-tight italic text-ink md:text-5xl"
+          class="w-fit font-display text-3xl font-bold leading-tight tracking-tight text-ink md:text-4xl"
           style:view-transition-name="project-{props.data.slug}"
         >
           {meta.title}

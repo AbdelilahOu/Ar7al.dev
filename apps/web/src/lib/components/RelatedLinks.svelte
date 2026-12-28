@@ -26,7 +26,9 @@
 
 {#if items.length > 0}
   <section class="space-y-5" aria-label={heading}>
-    <h2 class="font-display text-3xl italic text-ink md:text-4xl">{heading}</h2>
+    <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+      {heading}
+    </h2>
     <ul class="group/list space-y-4">
       {#each items as item}
         {@const formattedDate = shortDate(item.date)}

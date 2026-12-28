@@ -19,7 +19,7 @@ export const colors = {
   inkMute: "#67645d",
 };
 
-export const serif = "font-family: InstrumentSerif; font-style: italic;";
+export const display = "font-family: SpaceGrotesk; font-weight: 700; letter-spacing: -0.03em;";
 
 export function truncate(text: string, max: number) {
   if (text.length <= max) return text;
@@ -30,7 +30,7 @@ export function truncate(text: string, max: number) {
 }
 
 export function titleSize(title: string) {
-  if (title.length > 60) return 54;
-  if (title.length > 36) return 62;
-  return 72;
+  if (title.length > 60) return 44;
+  if (title.length > 36) return 52;
+  return 62;
 }

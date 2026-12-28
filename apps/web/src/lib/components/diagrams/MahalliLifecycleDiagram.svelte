@@ -1,7 +1,7 @@
 <section class="mh-diag mt-12 space-y-5" aria-labelledby="mahalli-lifecycle-heading">
   <h2
     id="mahalli-lifecycle-heading"
-    class="!m-0 font-display text-3xl leading-tight italic text-ink md:text-4xl"
+    class="!m-0 font-display text-2xl font-semibold leading-tight tracking-tight text-ink md:text-3xl"
   >
     Document chain &amp; dual SQLite
   </h2>

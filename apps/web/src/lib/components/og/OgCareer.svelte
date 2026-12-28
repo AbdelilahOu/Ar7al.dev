@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { colors, serif } from "./og";
+  import { colors, display } from "./og";
   import OgFrame from "./OgFrame.svelte";
   import OgLogo from "./OgLogo.svelte";
 
@@ -11,7 +11,7 @@
 </script>
 
 <OgFrame label="Career" path="ar7al.dev/career">
-  <div style="display: flex; {serif} font-size: 58px; line-height: 1.05; color: {colors.ink};">
+  <div style="display: flex; {display} font-size: 58px; line-height: 1.05; color: {colors.ink};">
     Professional experience
   </div>
 
