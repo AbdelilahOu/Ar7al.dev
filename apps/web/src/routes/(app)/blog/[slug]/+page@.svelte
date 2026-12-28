@@ -194,14 +194,14 @@
   })}</script>`}
 </svelte:head>
 
-<div class="min-h-screen w-full bg-page px-4 pb-8">
+<div class="min-h-screen w-full bg-page px-4 pb-phi-lg">
   <div class="m-auto w-full max-w-3xl">
     <BackLink href="/blog" label="Blog" />
 
-    <main class="space-y-12">
-      <header class="space-y-4">
+    <main class="mt-phi-md space-y-phi-xl md:mt-phi-lg">
+      <header class="space-y-phi-sm">
         <h1
-          class="w-fit font-display text-4xl leading-tight italic text-ink md:text-5xl"
+          class="w-fit font-display text-3xl font-bold leading-tight tracking-tight text-ink md:text-4xl"
           style:view-transition-name="post-{props.data.slug}"
         >
           {meta.title}
@@ -233,7 +233,7 @@
       <RelatedLinks heading="Related reading & projects" items={relatedItems} />
     </main>
 
-    <footer class="mt-12 border-t border-line pt-10">
+    <footer class="mt-phi-xl border-t border-line pt-phi-lg">
       <SignOff message="Thanks for reading." />
     </footer>
   </div>

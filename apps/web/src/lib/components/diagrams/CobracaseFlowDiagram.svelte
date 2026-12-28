@@ -1,7 +1,7 @@
-<section class="cc-flow mt-12 space-y-5" aria-labelledby="cobracase-flow-heading">
+<section class="cc-flow mt-phi-xl space-y-phi-md" aria-labelledby="cobracase-flow-heading">
   <h2
     id="cobracase-flow-heading"
-    class="!m-0 font-display text-3xl leading-tight italic text-ink md:text-4xl"
+    class="!m-0 font-display text-2xl font-semibold leading-tight tracking-tight text-ink md:text-3xl"
   >
     Order &amp; fulfillment flow
   </h2>

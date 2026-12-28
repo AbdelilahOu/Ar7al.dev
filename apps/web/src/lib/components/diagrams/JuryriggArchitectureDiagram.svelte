@@ -1,4 +1,4 @@
-<section class="jr-arch mt-12 space-y-5" aria-labelledby="juryrigg-arch-heading">
+<section class="jr-arch mt-phi-xl space-y-phi-md" aria-labelledby="juryrigg-arch-heading">
   <input id="jr-stage-all" type="radio" name="jr-stage" class="sr-only" checked />
   <input id="jr-stage-ingest" type="radio" name="jr-stage" class="sr-only" />
   <input id="jr-stage-triage" type="radio" name="jr-stage" class="sr-only" />
@@ -7,7 +7,7 @@
   <div class="flex flex-wrap items-end justify-between gap-3">
     <h2
       id="juryrigg-arch-heading"
-      class="!m-0 font-display text-3xl leading-tight italic text-ink md:text-4xl"
+      class="!m-0 font-display text-2xl font-semibold leading-tight tracking-tight text-ink md:text-3xl"
     >
       Architecture
     </h2>

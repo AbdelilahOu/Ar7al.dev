@@ -123,10 +123,12 @@
   })}</script>`}
 </svelte:head>
 
-<header class="space-y-4">
-  <h1 class="font-display text-5xl italic text-ink md:text-6xl">
+<header class="space-y-phi-sm">
+  <h1 class="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
     Blog
-    <span class="mt-1 block font-mono text-xl not-italic normal-case text-ink-soft md:text-2xl">
+    <span
+      class="mt-1 block font-mono text-xl font-normal tracking-normal normal-case text-ink-soft md:text-2xl"
+    >
       Technical Articles & Tutorials
     </span>
   </h1>
@@ -136,11 +138,13 @@
   </p>
 </header>
 
-<section class="space-y-6">
-  <h2 class="font-display text-3xl italic text-ink md:text-4xl">Latest Articles</h2>
+<section class="space-y-phi-md">
+  <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+    Latest Articles
+  </h2>
 
   {#if props.data.posts.length > 0}
-    <ul class="group/list space-y-8">
+    <ul class="group/list space-y-phi-lg">
       {#each props.data.posts as post, index}
         <li><PostRow {post} showImage={index === 0} eagerImage={index === 0} /></li>
       {/each}
@@ -158,8 +162,8 @@
   {/if}
 </section>
 
-<section class="space-y-4">
-  <h2 class="font-display text-3xl italic text-ink md:text-4xl">Topics</h2>
+<section class="space-y-phi-md">
+  <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">Topics</h2>
   <SkillList
     skills={[
       "Go/Golang",

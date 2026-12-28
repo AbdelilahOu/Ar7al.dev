@@ -150,10 +150,12 @@
   })}</script>`}
 </svelte:head>
 
-<header class="space-y-4">
-  <h1 class="font-display text-5xl italic text-ink md:text-6xl">
+<header class="space-y-phi-sm">
+  <h1 class="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
     Hire me
-    <span class="mt-1 block font-mono text-xl not-italic normal-case text-ink-soft md:text-2xl">
+    <span
+      class="mt-1 block font-mono text-xl font-normal tracking-normal normal-case text-ink-soft md:text-2xl"
+    >
       Let's work together
     </span>
   </h1>
@@ -173,8 +175,8 @@
 
 <section class="max-w-xl">
   {#if status === "sent"}
-    <div class="space-y-4 rounded-xs border border-line bg-card p-6">
-      <p class="font-display text-3xl italic text-ink">Message sent</p>
+    <div class="space-y-phi-sm rounded-xs border border-line bg-card p-6">
+      <p class="font-display text-2xl font-semibold tracking-tight text-ink">Message sent</p>
       <p class="text-sm leading-6 text-ink-soft">
         Thanks for reaching out. I've received your message and will reply to your email soon.
       </p>
@@ -187,8 +189,8 @@
       </button>
     </div>
   {:else}
-    <form class="space-y-6" onsubmit={handleSubmit}>
-      <fieldset class="space-y-2.5">
+    <form class="space-y-phi-md" onsubmit={handleSubmit}>
+      <fieldset class="space-y-phi-xs">
         <legend class="text-xs uppercase tracking-widest text-ink-mute">What's this about?</legend>
         <div class="flex flex-wrap gap-2">
           {#each roles as item}
@@ -205,7 +207,7 @@
         </div>
       </fieldset>
 
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid gap-phi-sm sm:grid-cols-2">
         <div class="space-y-1.5">
           <label for="contact-name" class="block text-xs uppercase tracking-widest text-ink-mute">
             Name
@@ -305,7 +307,7 @@
   {/if}
 </section>
 
-<section class="space-y-4 border-t border-line pt-10">
-  <h2 class="font-display text-3xl italic text-ink md:text-4xl">Elsewhere</h2>
+<section class="space-y-phi-md border-t border-line pt-phi-xl">
+  <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">Elsewhere</h2>
   <ContactLinks />
 </section>

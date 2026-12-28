@@ -17,7 +17,7 @@
   let { items }: Props = $props();
 </script>
 
-<ol class="space-y-10">
+<ol class="space-y-phi-lg">
   {#each items as item, index}
     <li class="grid grid-cols-[2.25rem_1fr] sm:grid-cols-[3rem_1fr]">
       <span aria-hidden="true" class="pt-1 text-sm text-ink-mute tabular-nums">
@@ -42,9 +42,9 @@
             {item.name}
           {/if}
         </h3>
-        <p class="mt-2 max-w-xl text-[15px] leading-7 text-ink-soft">{item.summary}</p>
+        <p class="mt-phi-xs max-w-xl text-[15px] leading-7 text-ink-soft">{item.summary}</p>
         {#if item.tech?.length}
-          <p class="mt-3 text-xs text-ink-mute">{item.tech.join(" · ")}</p>
+          <p class="mt-phi-xs text-xs text-ink-mute">{item.tech.join(" · ")}</p>
         {/if}
       </div>
     </li>

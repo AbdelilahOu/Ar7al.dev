@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { colors, serif, truncate } from "./og";
+  import { colors, display, truncate } from "./og";
   import OgFrame from "./OgFrame.svelte";
 
   interface Props {
@@ -10,7 +10,7 @@
 </script>
 
 <OgFrame label="Projects" path="ar7al.dev/projects">
-  <div style="display: flex; {serif} font-size: 64px; line-height: 1.05; color: {colors.ink};">
+  <div style="display: flex; {display} font-size: 64px; line-height: 1.05; color: {colors.ink};">
     Software I've built
   </div>
   <div style="display: flex; margin-top: 12px; font-size: 22px; color: {colors.inkSoft};">

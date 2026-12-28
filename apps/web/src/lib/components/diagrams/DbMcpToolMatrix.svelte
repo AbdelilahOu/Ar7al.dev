@@ -1,4 +1,4 @@
-<section class="db-matrix mt-12 space-y-5" aria-labelledby="dbmcp-matrix-heading">
+<section class="db-matrix mt-phi-xl space-y-phi-md" aria-labelledby="dbmcp-matrix-heading">
   <input id="db-tab-engines" type="radio" name="db-tab" class="sr-only" checked />
   <input id="db-tab-core" type="radio" name="db-tab" class="sr-only" />
   <input id="db-tab-advanced" type="radio" name="db-tab" class="sr-only" />
@@ -6,7 +6,7 @@
   <div class="flex flex-wrap items-end justify-between gap-3">
     <h2
       id="dbmcp-matrix-heading"
-      class="!m-0 font-display text-3xl leading-tight italic text-ink md:text-4xl"
+      class="!m-0 font-display text-2xl font-semibold leading-tight tracking-tight text-ink md:text-3xl"
     >
       Drivers &amp; tool map
     </h2>

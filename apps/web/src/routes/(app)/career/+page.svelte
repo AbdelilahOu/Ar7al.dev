@@ -131,10 +131,12 @@
   })}</script>`}
 </svelte:head>
 
-<header class="space-y-4">
-  <h1 class="font-display text-5xl italic text-ink md:text-6xl">
+<header class="space-y-phi-sm">
+  <h1 class="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
     Career
-    <span class="mt-1 block font-mono text-xl not-italic normal-case text-ink-soft md:text-2xl">
+    <span
+      class="mt-1 block font-mono text-xl font-normal tracking-normal normal-case text-ink-soft md:text-2xl"
+    >
       Professional Experience
     </span>
   </h1>
@@ -144,17 +146,19 @@
   </p>
 </header>
 
-<section class="space-y-6">
-  <h2 class="font-display text-3xl italic text-ink md:text-4xl">Work Experience</h2>
+<section class="space-y-phi-md">
+  <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+    Work Experience
+  </h2>
 
   {#if props.data.experiences.length > 0}
-    <ul class="group/list space-y-8">
+    <ul class="group/list space-y-phi-lg">
       {#each props.data.experiences as experience}
         <li><ExperienceRow {experience} /></li>
       {/each}
     </ul>
 
-    <p class="mt-10 text-sm text-ink-mute">
+    <p class="mt-phi-lg text-sm text-ink-mute">
       Want to connect? Find me on <InlineLink href={SOCIAL_URLS.linkedin}>LinkedIn</InlineLink> or check
       out my <InlineLink href={SOCIAL_URLS.github}>GitHub</InlineLink>.
     </p>
