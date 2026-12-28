@@ -114,7 +114,7 @@
   })}</script>`}
 </svelte:head>
 
-<header class="space-y-4">
+<header class="space-y-phi-sm">
   <h1 class="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
     Projects
     <span
@@ -129,19 +129,19 @@
   </p>
 </header>
 
-<section class="space-y-6">
+<section class="space-y-phi-md">
   <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
     Selected Work
   </h2>
 
   {#if props.data.projects.length > 0}
-    <ul class="group/list space-y-8">
+    <ul class="group/list space-y-phi-lg">
       {#each props.data.projects as project, index}
         <li><ProjectRow {project} showImage={index === 0} eagerImage={index === 0} /></li>
       {/each}
     </ul>
 
-    <p class="mt-10 text-sm text-ink-mute">
+    <p class="mt-phi-lg text-sm text-ink-mute">
       Want to see more? Check out my <InlineLink href={SOCIAL_URLS.github}>GitHub</InlineLink> for additional
       projects and experiments.
     </p>

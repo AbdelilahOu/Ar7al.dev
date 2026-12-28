@@ -1,4 +1,4 @@
-<section class="af-pipe mt-12 space-y-5" aria-labelledby="attijari-pipeline-heading">
+<section class="af-pipe mt-phi-xl space-y-phi-md" aria-labelledby="attijari-pipeline-heading">
   <input id="af-stage-all" type="radio" name="af-stage" class="sr-only" checked />
   <input id="af-stage-extract" type="radio" name="af-stage" class="sr-only" />
   <input id="af-stage-enrich" type="radio" name="af-stage" class="sr-only" />

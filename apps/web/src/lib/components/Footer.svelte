@@ -11,7 +11,7 @@
 </script>
 
 <footer
-  class="flex flex-col gap-5 border-t border-line py-8 text-xs uppercase tracking-widest text-ink-mute sm:flex-row sm:items-center sm:justify-between"
+  class="flex flex-col gap-5 border-t border-line py-phi-lg text-xs uppercase tracking-widest text-ink-mute sm:flex-row sm:items-center sm:justify-between"
 >
   <p>&copy; {new Date().getFullYear()} · Abdelilah Ouaadouch</p>
   <nav aria-label="Elsewhere" class="flex flex-wrap gap-x-5 gap-y-2">

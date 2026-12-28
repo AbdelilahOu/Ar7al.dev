@@ -137,7 +137,7 @@
   })}</script>`}
 </svelte:head>
 
-<section class="space-y-4">
+<section class="space-y-phi-sm">
   <h1 class="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
     Abdelilah Ouaadouch
     <span
@@ -198,13 +198,13 @@
   </div>
 </section>
 
-<div class="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-4">
-  <section class="space-y-4">
+<div class="grid grid-cols-1 gap-phi-xl md:grid-cols-2 md:gap-phi-lg">
+  <section class="space-y-phi-md">
     <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">Contact</h2>
     <ContactLinks />
   </section>
 
-  <section class="flex flex-col gap-4">
+  <section class="flex flex-col gap-phi-md">
     <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
       GitHub Activity
     </h2>
@@ -214,7 +214,7 @@
   </section>
 </div>
 
-<section class="space-y-6">
+<section class="space-y-phi-md">
   <div class="flex items-center justify-between">
     <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
       Experience
@@ -223,14 +223,14 @@
       All experience {"->"}
     </a>
   </div>
-  <ul class="group/list space-y-8">
+  <ul class="group/list space-y-phi-lg">
     {#each props.data.experiences as experience}
       <li><ExperienceRow {experience} /></li>
     {/each}
   </ul>
 </section>
 
-<section class="space-y-6">
+<section class="space-y-phi-md">
   <div class="flex items-center justify-between">
     <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
       Featured Projects
@@ -239,14 +239,14 @@
       All projects {"->"}
     </a>
   </div>
-  <ul class="group/list space-y-8">
+  <ul class="group/list space-y-phi-lg">
     {#each props.data.featuredProjects as project}
       <li><ProjectRow {project} showImage /></li>
     {/each}
   </ul>
 </section>
 
-<section class="space-y-6">
+<section class="space-y-phi-md">
   <div class="flex items-center justify-between">
     <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
       Latest Posts
@@ -256,7 +256,7 @@
     </a>
   </div>
   {#if props.data.latestPosts.length > 0}
-    <ul class="group/list space-y-8">
+    <ul class="group/list space-y-phi-lg">
       {#each props.data.latestPosts as post}
         <li><PostRow {post} showImage /></li>
       {/each}
@@ -266,10 +266,12 @@
   {/if}
 </section>
 
-<section class="space-y-6">
+<section class="space-y-phi-md">
   <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">Skills</h2>
-  <SkillList label="Languages" skills={languages} />
-  <SkillList label="Frameworks" skills={frameworks} />
-  <SkillList label="Data & Cloud" skills={dataAndCloud} />
-  <SkillList label="Tools" skills={tools} />
+  <div class="space-y-phi-sm">
+    <SkillList label="Languages" skills={languages} />
+    <SkillList label="Frameworks" skills={frameworks} />
+    <SkillList label="Data & Cloud" skills={dataAndCloud} />
+    <SkillList label="Tools" skills={tools} />
+  </div>
 </section>

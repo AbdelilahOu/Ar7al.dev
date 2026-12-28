@@ -42,7 +42,7 @@
 
   {#if showImage && project.cover}
     <div
-      class="mt-4 w-full max-w-xl overflow-hidden rounded-xs border border-line"
+      class="mt-phi-sm w-full max-w-xl overflow-hidden rounded-xs border border-line"
       style:view-transition-name="project-{project.slug}-image"
     >
       <ThemedImage
@@ -56,10 +56,10 @@
     </div>
   {/if}
 
-  <p class="mt-3 max-w-xl text-[15px] leading-6 text-ink-soft">{project.description}</p>
+  <p class="mt-phi-xs max-w-xl text-[15px] leading-6 text-ink-soft">{project.description}</p>
 
   {#if cardTech.length > 0}
-    <div class="mt-3">
+    <div class="mt-phi-xs">
       <TechList tech={cardTech} size="sm" />
     </div>
   {/if}

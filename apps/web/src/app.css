@@ -29,6 +29,14 @@
   --color-accent: #10b981;
   --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", monospace;
+
+  /* Golden-ratio modular spacing scale (base 1rem = 16px, φ ≈ 1.618) */
+  --spacing-phi-xs: 0.625rem;
+  --spacing-phi-sm: 1rem;
+  --spacing-phi-md: 1.625rem;
+  --spacing-phi-lg: 2.625rem;
+  --spacing-phi-xl: 4.25rem;
+  --spacing-phi-2xl: 6.875rem;
 }
 
 @custom-variant light {
@@ -131,8 +139,12 @@ body {
   line-height: 1.8;
 }
 
+.prose > :first-child {
+  margin-top: 0;
+}
+
 .prose h2 {
-  margin: 2.75rem 0 1rem;
+  margin: var(--spacing-phi-xl) 0 var(--spacing-phi-sm);
   font-size: 1.375rem;
   font-weight: 600;
   line-height: 1.35;
@@ -141,7 +153,7 @@ body {
 }
 
 .prose h3 {
-  margin: 2rem 0 0.75rem;
+  margin: var(--spacing-phi-lg) 0 var(--spacing-phi-xs);
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--color-ink);
@@ -151,7 +163,7 @@ body {
 .prose p,
 .prose ul,
 .prose ol {
-  margin-bottom: 1.25rem;
+  margin-bottom: var(--spacing-phi-sm);
 }
 
 .prose ul,
@@ -208,7 +220,7 @@ body {
 }
 
 .prose pre {
-  margin-bottom: 1.25rem;
+  margin: var(--spacing-phi-md) 0;
   overflow-x: auto;
   border: 1px solid var(--color-line);
   border-radius: 2px;
@@ -223,7 +235,7 @@ body {
 }
 
 .prose img {
-  margin: 1.75rem auto;
+  margin: var(--spacing-phi-md) auto;
   width: auto;
   max-height: 30rem;
   border: 1px solid var(--color-line);
@@ -231,20 +243,20 @@ body {
 }
 
 .prose blockquote {
-  margin-bottom: 1.25rem;
+  margin: var(--spacing-phi-md) 0;
   border-left: 2px solid var(--color-line);
   padding-left: 1rem;
   font-style: italic;
 }
 
 .prose hr {
-  margin: 2.5rem 0;
+  margin: var(--spacing-phi-lg) 0;
   border-color: var(--color-line);
 }
 
 .prose svg {
   display: block;
-  margin: 2rem 0;
+  margin: var(--spacing-phi-md) 0;
   max-width: 100%;
 
   @variant light {
@@ -263,7 +275,7 @@ body {
 
 .project-body p:has(> picture),
 .project-body p:has(> img) {
-  @apply mt-12;
+  @apply mt-phi-lg;
 }
 
 .project-body img {
@@ -272,12 +284,12 @@ body {
 
 .project-body h2 {
   counter-set: item 0;
-  @apply mt-12 mb-8 font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl;
+  @apply mt-phi-xl mb-phi-md font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl;
 }
 
 .project-body h3 {
   counter-increment: item;
-  @apply relative mt-10 pl-9 text-lg leading-snug text-ink sm:pl-12 sm:text-xl;
+  @apply relative mt-phi-lg pl-9 text-lg leading-snug text-ink sm:pl-12 sm:text-xl;
 }
 
 .project-body h2 + h3 {
@@ -292,7 +304,7 @@ body {
 .project-body h3 ~ p,
 .project-body h3 ~ ul,
 .project-body h3 ~ ol {
-  @apply mt-2 pl-9 text-[15px] leading-7 sm:pl-12;
+  @apply mt-phi-xs pl-9 text-[15px] leading-7 sm:pl-12;
 }
 
 .project-body a {
@@ -304,7 +316,7 @@ body {
 }
 
 .project-body pre {
-  @apply mt-4 mb-2 ml-9 overflow-x-auto rounded-xs border border-line bg-card p-5 text-sm leading-relaxed sm:ml-12;
+  @apply mt-phi-sm mb-phi-xs ml-9 overflow-x-auto rounded-xs border border-line bg-card p-5 text-sm leading-relaxed sm:ml-12;
 }
 
 .project-body pre code {

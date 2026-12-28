@@ -55,12 +55,15 @@
         <HoverArrow />
       </div>
       {#if media}
-        <div class="mt-4">
+        <div class="mt-phi-sm">
           {@render media()}
         </div>
       {/if}
       {#if subtitle}
-        <p class="mt-3 text-sm text-ink-soft" style:view-transition-name={subtitleTransitionName}>
+        <p
+          class="mt-phi-xs text-sm text-ink-soft"
+          style:view-transition-name={subtitleTransitionName}
+        >
           {subtitle}
         </p>
       {/if}
@@ -68,10 +71,10 @@
         <p class="mt-1 text-xs text-ink-mute sm:hidden">{meta}</p>
       {/if}
       {#if description}
-        <p class="mt-3 max-w-xl text-[15px] leading-6 text-ink-soft">{description}</p>
+        <p class="mt-phi-xs max-w-xl text-[15px] leading-6 text-ink-soft">{description}</p>
       {/if}
       {#if footer}
-        <div class="mt-3">
+        <div class="mt-phi-xs">
           {@render footer()}
         </div>
       {/if}

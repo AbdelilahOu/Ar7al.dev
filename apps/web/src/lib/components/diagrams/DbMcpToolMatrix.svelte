@@ -1,4 +1,4 @@
-<section class="db-matrix mt-12 space-y-5" aria-labelledby="dbmcp-matrix-heading">
+<section class="db-matrix mt-phi-xl space-y-phi-md" aria-labelledby="dbmcp-matrix-heading">
   <input id="db-tab-engines" type="radio" name="db-tab" class="sr-only" checked />
   <input id="db-tab-core" type="radio" name="db-tab" class="sr-only" />
   <input id="db-tab-advanced" type="radio" name="db-tab" class="sr-only" />

@@ -126,12 +126,12 @@
   })}</script>`}
 </svelte:head>
 
-<div class="min-h-screen w-full bg-page px-4 pb-8">
+<div class="min-h-screen w-full bg-page px-4 pb-phi-lg">
   <div class="m-auto w-full max-w-3xl">
     <BackLink href="/career" label="Career" />
 
-    <main class="space-y-12">
-      <header class="space-y-4">
+    <main class="mt-phi-md space-y-phi-xl md:mt-phi-lg">
+      <header class="space-y-phi-sm">
         <div class="flex items-center gap-4">
           <div style:view-transition-name="career-{props.data.slug}-logo">
             <CompanyLogo company={meta.company} logo={meta.logo} mono={meta.logoMono} size="lg" />
@@ -158,7 +158,7 @@
             meta.endDate,
           )} · {meta.type} · {meta.location} · {meta.locationType}
         </p>
-        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pt-2">
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pt-phi-xs">
           <TechList tech={meta.technologies} />
           {#if meta.companyWebsite || meta.companyUrl}
             <div class="flex items-center gap-5">
@@ -178,7 +178,7 @@
       {/if}
 
       {#if meta.work?.length}
-        <section class="space-y-8">
+        <section class="space-y-phi-md">
           <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
             What I worked on
           </h2>
@@ -191,7 +191,7 @@
       </article>
 
       {#if meta.takeaway}
-        <section class="space-y-4">
+        <section class="space-y-phi-md">
           <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
             What I took away
           </h2>
@@ -200,7 +200,7 @@
       {/if}
     </main>
 
-    <footer class="mt-12 space-y-10 border-t border-line pt-10">
+    <footer class="mt-phi-xl space-y-phi-lg border-t border-line pt-phi-lg">
       <PrevNext
         label="More roles"
         previous={props.data.previous && {

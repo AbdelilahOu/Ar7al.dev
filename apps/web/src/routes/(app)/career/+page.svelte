@@ -131,7 +131,7 @@
   })}</script>`}
 </svelte:head>
 
-<header class="space-y-4">
+<header class="space-y-phi-sm">
   <h1 class="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
     Career
     <span
@@ -146,19 +146,19 @@
   </p>
 </header>
 
-<section class="space-y-6">
+<section class="space-y-phi-md">
   <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
     Work Experience
   </h2>
 
   {#if props.data.experiences.length > 0}
-    <ul class="group/list space-y-8">
+    <ul class="group/list space-y-phi-lg">
       {#each props.data.experiences as experience}
         <li><ExperienceRow {experience} /></li>
       {/each}
     </ul>
 
-    <p class="mt-10 text-sm text-ink-mute">
+    <p class="mt-phi-lg text-sm text-ink-mute">
       Want to connect? Find me on <InlineLink href={SOCIAL_URLS.linkedin}>LinkedIn</InlineLink> or check
       out my <InlineLink href={SOCIAL_URLS.github}>GitHub</InlineLink>.
     </p>

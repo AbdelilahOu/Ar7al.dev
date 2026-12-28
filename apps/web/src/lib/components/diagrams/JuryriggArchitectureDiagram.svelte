@@ -1,4 +1,4 @@
-<section class="jr-arch mt-12 space-y-5" aria-labelledby="juryrigg-arch-heading">
+<section class="jr-arch mt-phi-xl space-y-phi-md" aria-labelledby="juryrigg-arch-heading">
   <input id="jr-stage-all" type="radio" name="jr-stage" class="sr-only" checked />
   <input id="jr-stage-ingest" type="radio" name="jr-stage" class="sr-only" />
   <input id="jr-stage-triage" type="radio" name="jr-stage" class="sr-only" />

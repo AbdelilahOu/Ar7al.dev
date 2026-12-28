@@ -25,11 +25,11 @@
 </script>
 
 {#if items.length > 0}
-  <section class="space-y-5" aria-label={heading}>
+  <section class="space-y-phi-md" aria-label={heading}>
     <h2 class="font-display text-2xl font-semibold tracking-tight text-ink md:text-3xl">
       {heading}
     </h2>
-    <ul class="group/list space-y-4">
+    <ul class="group/list space-y-phi-sm">
       {#each items as item}
         {@const formattedDate = shortDate(item.date)}
         <li>
