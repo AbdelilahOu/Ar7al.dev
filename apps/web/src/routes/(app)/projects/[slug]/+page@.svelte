@@ -28,6 +28,7 @@
     data: {
       content: Component;
       meta: ProjectMetadata;
+      icon: Picture | null;
       cover: Picture | null;
       coverLight: Picture | null;
       slug: string;
@@ -175,12 +176,23 @@
 
     <main class="mt-phi-md space-y-phi-xl md:mt-phi-lg">
       <header class="space-y-phi-sm">
-        <h1
-          class="w-fit font-display text-3xl font-bold leading-tight tracking-tight text-ink md:text-4xl"
-          style:view-transition-name="project-{props.data.slug}"
-        >
-          {meta.title}
-        </h1>
+        <div class="flex items-center gap-3.5">
+          {#if props.data.icon}
+            <ThemedImage
+              src={props.data.icon}
+              alt="{meta.title} app icon"
+              sizes="48px"
+              class="size-11 shrink-0 md:size-12"
+              eager
+            />
+          {/if}
+          <h1
+            class="w-fit font-display text-3xl font-bold leading-tight tracking-tight text-ink md:text-4xl"
+            style:view-transition-name="project-{props.data.slug}"
+          >
+            {meta.title}
+          </h1>
+        </div>
         {#if props.data.cover}
           <div style:view-transition-name="project-{props.data.slug}-image">
             <ThemedImage
@@ -197,16 +209,18 @@
           {/if}<time datetime={meta.createdAt}>{created}</time>
         </p>
         <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pt-phi-xs">
-          {#if meta.tech?.length}
+          {#if meta.badges?.length}
+            <TechList tech={meta.badges} label="App highlights" />
+          {:else if meta.tech?.length}
             <TechList tech={techNames(meta.tech).slice(0, 6)} />
           {/if}
           {#if meta.github || meta.web}
             <div class="flex items-center gap-5">
+              {#if meta.web}
+                <ActionLink href={meta.web}>{meta.webLabel ?? "Live demo"}</ActionLink>
+              {/if}
               {#if meta.github}
                 <ActionLink href={meta.github}>GitHub</ActionLink>
-              {/if}
-              {#if meta.web}
-                <ActionLink href={meta.web}>Live demo</ActionLink>
               {/if}
             </div>
           {/if}

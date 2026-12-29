@@ -307,6 +307,19 @@ body {
   @apply mt-phi-xs pl-9 text-[15px] leading-7 sm:pl-12;
 }
 
+.project-body strong {
+  @apply font-semibold text-ink;
+}
+
+.project-body ul > li {
+  @apply mt-2;
+}
+
+.project-body ul > li::before {
+  content: "- ";
+  @apply mr-1 text-ink-mute;
+}
+
 .project-body a {
   @apply text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink-mute;
 }

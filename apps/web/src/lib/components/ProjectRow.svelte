@@ -27,6 +27,14 @@
 >
   <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
     <div class="flex items-center gap-3">
+      {#if project.iconImage}
+        <ThemedImage
+          src={project.iconImage}
+          alt=""
+          sizes="28px"
+          class="size-6 shrink-0 sm:size-7"
+        />
+      {/if}
       <h3
         class="text-xl leading-snug text-ink sm:text-2xl"
         style:view-transition-name="project-{project.slug}"

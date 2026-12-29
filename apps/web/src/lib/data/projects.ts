@@ -19,10 +19,13 @@ export interface ProjectMetadata {
   applicationCategory?: string;
   operatingSystem?: string;
   tech: ProjectTech[];
+  badges?: string[];
+  icon?: string;
   image?: string;
   imageAlt?: string;
   github?: string;
   web?: string;
+  webLabel?: string;
   createdAt: string;
   updatedAt?: string;
   published: boolean;
@@ -32,6 +35,7 @@ export interface ProjectMetadata {
 
 export interface Project extends ProjectMetadata {
   slug: string;
+  iconImage: Picture | null;
   cover: Picture | null;
   coverLight: Picture | null;
 }
@@ -61,6 +65,7 @@ export function getProjects(): Project[] {
       projects.push({
         ...metadata,
         slug,
+        iconImage: getCover(metadata.icon),
         cover: getCover(metadata.image),
         coverLight: getLightCover(metadata.image),
       });

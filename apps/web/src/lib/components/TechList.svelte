@@ -4,15 +4,13 @@
   interface Props {
     tech: string[];
     size?: "sm" | "md";
+    label?: string;
   }
 
-  let { tech, size = "md" }: Props = $props();
+  let { tech, size = "md", label = "Tech stack" }: Props = $props();
 </script>
 
-<ul
-  class="flex flex-wrap items-center {size === 'sm' ? 'gap-1.5' : 'gap-2'}"
-  aria-label="Tech stack"
->
+<ul class="flex flex-wrap items-center {size === 'sm' ? 'gap-1.5' : 'gap-2'}" aria-label={label}>
   {#each tech as name}
     {@const icon = skillIcon(name)}
     <li

@@ -16,7 +16,7 @@ export const load: PageServerLoad = async ({ params }) => {
     throw error(404, `Project not found: ${params.slug}`);
   }
 
-  const { cover, coverLight, slug, ...meta } = projectEntry;
+  const { iconImage, cover, coverLight, slug, ...meta } = projectEntry;
   const relatedPosts = getPostsBySlugs(meta.relatedPosts);
   const relatedProjects = getProjectsBySlugs(meta.relatedProjects).filter(
     (related) => related.slug !== params.slug,
@@ -24,6 +24,7 @@ export const load: PageServerLoad = async ({ params }) => {
 
   return {
     meta,
+    icon: iconImage ?? null,
     cover: cover ?? null,
     coverLight: coverLight ?? null,
     slug,
