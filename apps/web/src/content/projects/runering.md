@@ -33,7 +33,7 @@ badges:
   - Free & open source
 icon: ./images/runering-icon.png
 image: ./images/RuneRing.png
-imageAlt: "RuneRing's circular Glass wheel opened over a photo with quick actions for Compress, Convert, Resize, Remove BG, Share Safely, and QR Decode"
+imageAlt: "RuneRing's marketing homepage hero showing the app icon, headline 'One ring for every file. Zero dialogs. Zero uploads.', supported file categories, and download buttons"
 web: https://ring.ar7al.dev
 webLabel: Website
 github: https://github.com/AbdelilahOu/RuneRing
