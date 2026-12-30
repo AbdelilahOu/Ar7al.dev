@@ -41,12 +41,13 @@ tech:
     use: "TypeScript IaC for local dev, PR previews, and prod"
   - name: GitHub Actions
     use: "Deploys PR previews and pushes to main automatically"
+icon: ./images/attijariflare-icon.png
 image: ./images/AttijariFlare.png
-imageAlt: "AttijariFlare's dashboard with sample data, showing money in, money out, net and closing balance for October 2026, a monthly totals chart, and spending by category in MAD"
+imageAlt: "AttijariFlare's redesigned homepage hero showing the new brand icon, headline 'Your bank statement, turned into clarity in MAD.', and sign-in and self-hosting actions"
 web: https://finance.ar7al.dev
 github: https://github.com/AbdelilahOu/AttijariFlare
 createdAt: "2026-11-25"
-updatedAt: "2026-12-23"
+updatedAt: "2026-12-30"
 published: true
 relatedPosts:
   - ai-agents-remote-control-for-dummies
